@@ -6,7 +6,7 @@
 
 ## 2.1 Dataset
 
-The present study analyses the 101 Nights dataset18 (Regard & Dumas, 2023; DOI: 10.5281/zenodo.7860588), a longitudinal single-subject sleep and dream study. Over 101 consecutive nights, dense-array electroencephalography (EEG) was recorded from a single participant (female, the first author N.R.) using a 256-channel EGI HydroCel Geodesic Sensor Net (Electrical Geodesics Inc., a division of Philips Healthcare, Eugene, OR, USA). The dataset also includes actimetry and infrared video recordings. The project was launched on September 1, 2017, in Eugene, Oregon, USA.
+The present study analyses the 101 Nights dataset [16], a longitudinal single-subject sleep and dream study. Over 101 consecutive nights, dense-array electroencephalography (EEG) was recorded from a single participant (female, the first author N.R.) using a 256-channel EGI HydroCel Geodesic Sensor Net (Electrical Geodesics Inc., a division of Philips Healthcare, Eugene, OR, USA). The dataset also includes actimetry and infrared video recordings. The project was launched on September 1, 2017, in Eugene, Oregon, USA.
 
 Of the 101 recorded nights, 94 retained a complete raw signal file after download; the remaining seven were unavailable in the public archive. Two further nights (Nathalie-43 and Nathalie-45) proved unrecoverable during preprocessing, leaving 92 analysable records (mean recording duration ± SD: 8.2 ± 1.0 h). Three of these records are segmental re-recordings of the same night (Nathalie-27, -34 and -95 each contributed more than one file), so the 92 records correspond to 88 independent nights. The segmental records were assembled chronologically into single nights before analysis, with inter-segment gaps filled as wake, so every night-level statistic is computed per night rather than per file.
 
@@ -20,7 +20,7 @@ Channel identification. Using the manufacturer-supplied digitized coordinates, t
 
 ## 2.2 EEG Acquisition and Preprocessing
 
-EEG data were stored in the EGI native.mff format. For each night, the sampling rate and channel count were determined from the recording metadata (sensorLayout.xml and info1.xml). Raw signals were loaded via the MNE-Python19.
+EEG data were stored in the EGI native.mff format. For each night, the sampling rate and channel count were determined from the recording metadata (sensorLayout.xml and info1.xml). Raw signals were loaded via MNE-Python [18].
 
 The following preprocessing sequence was applied to every night:
 
@@ -32,17 +32,17 @@ The following preprocessing sequence was applied to every night:
 
 4. Band-pass filtering between 0.1 and 40 Hz using a zero-phase finite impulse response (FIR) filter. A 0.1 Hz high-pass was retained because it matches the spectral range used by the deep-learning event detector; for the event detectors that are sensitive to residual low-frequency power, an additional 0.5–35 Hz band-pass was applied locally.
 
-5. Interpolation of the channels flagged in step 3, using spherical spline interpolation over the montage 20. 
+5. Interpolation of the channels flagged in step 3, using spherical spline interpolation over the montage [19]. 
 
 6. No re-referencing, preserving the vertex hardware reference for all scalp-level analyses. An average reference was applied at the point of use for topographic mapping and source reconstruction.
 
-Corrections were limited to bad-channel interpolation and filtering. No independent-component or regression-based artefact removal was applied, so residual ocular and muscular artefact is retained in the signal 21.
+Corrections were limited to bad-channel interpolation and filtering. No independent-component or regression-based artefact removal was applied, so residual ocular and muscular artefact is retained in the signal [20].
 
-Preprocessing was implemented in MNE-Python 1.12 19(Gramfort et al., 2013) and the processed nights were cached as float32 .fif files to avoid repeated computation. Whole-montage dropouts were not corrected; affected epochs were retained in all analyses except the clustering, where all-zero epochs and epochs of near-zero amplitude were excluded.
+Preprocessing was implemented in MNE-Python 1.12 [18] and the processed nights were cached as float32 .fif files to avoid repeated computation. Whole-montage dropouts were not corrected; affected epochs were retained in all analyses except the clustering, where all-zero epochs and epochs of near-zero amplitude were excluded.
 
 ## 2.3 Conservative Bad-Channel Detection
 
-Because artefact-contaminated channels inflate apparent cross-night variability, a conservative bad-channel detector was developed with the explicit design goal of minimising false positives (i.e. of never discarding a valid electrode). The procedure is related in spirit to the PREP pipeline22 (Bigdely-Shamlo et al., 2015) but adapted to the present dataset, whose reference scheme produces a characteristic and easily mislabelled pattern.
+Because artefact-contaminated channels inflate apparent cross-night variability, a conservative bad-channel detector was developed with the explicit design goal of minimising false positives (i.e. of never discarding a valid electrode). The procedure is related in spirit to the PREP pipeline [21] but adapted to the present dataset, whose reference scheme produces a characteristic and easily mislabelled pattern.
 
 For each record, three statistics were computed per channel:
 
@@ -64,7 +64,7 @@ The number of interpolated channels was capped at 13 per night (5% of 256) to bo
 
 ## 2.4 Automated Sleep Staging
 
-Sleep stages were classified using YASA17 (Yet Another Spindle Algorithm, version 0.7.0; Vallat & Walker, 2021), an open-source Python package for automated sleep scoring. The SleepStaging class was applied with its default pre-trained LightGBM classifier, using EEG channel E21 (Fz) and the ocular channel E248 as inputs. The classifier outputs five sleep stages per 30-second epoch following the American Academy of Sleep Medicine (AASM) criteria: Wake (W), N1, N2, N3, and REM (R) 1(Iber et al., 2007).
+Sleep stages were classified using YASA [17] (Yet Another Spindle Algorithm, version 0.7.0), an open-source Python package for automated sleep scoring. The SleepStaging class was applied with its default pre-trained LightGBM classifier, using EEG channel E21 (Fz) and the ocular channel E248 as inputs. The classifier outputs five sleep stages per 30-second epoch following the American Academy of Sleep Medicine (AASM) criteria: Wake (W), N1, N2, N3, and REM (R) [1].
 
 Because the overnight recordings invariably began before sleep onset, a sleep-period detection procedure was applied. The first epoch of the first run of ten consecutive non-Wake epochs was taken as sleep onset and all preceding epochs were discarded; this 5-minute (10 × 30 s) criterion was chosen empirically to exclude the pre-sleep preparation period while retaining all sleep architecture. The end of the sleep period was defined symmetrically, as the last non-Wake epoch of the night, so that terminal wake was excluded as well: every single-channel statistic reported in Results is computed over this sleep period only. In the three nights in which no run of ten consecutive non-Wake epochs occurred, the night was analysed in full rather than trimmed, so that a genuinely fragmented, insomnia-like night is retained rather than discarded. Records spanning multiple .mff segments (due to recording interruptions) were stitched chronologically by their internal recording_date, with temporal gaps between segments filled as Wake epochs and the onset search performed only within the earliest segment.
 
@@ -80,9 +80,9 @@ For wave detection, the filtered EEG signal was resampled to 100 Hz and converte
 
 Sleep cycles were identified from the hypnogram.
 
-**Classical cycles.** Following Feinberg and Floyd (1979), a cycle begins at the first N2 or N3 epoch of a NREM period and ends at the last epoch of the ensuing REM period, within the sleep period defined above. REM periods shorter than 2 min were not accepted as cycle terminators, and REM interrupted by 5 min or less of non-REM was treated as continuous. An awakening lasting 10 min or more terminated the cycle at the last NREM epoch. A terminal NREM period without a qualifying REM was truncated at its last NREM epoch and retained as an incomplete cycle; cycles shorter than 15 min were discarded as fragments. For each cycle we recorded its duration and the time spent in each stage, together with the NREM interval preceding REM. Nights recorded in more than one segment (nights 27, 34 and 95) were excluded, because joining segments across acquisition gaps introduces artificial boundaries into any within-night temporal measure.
+**Classical cycles.** Following Feinberg and Floyd [22], a cycle begins at the first N2 or N3 epoch of a NREM period and ends at the last epoch of the ensuing REM period, within the sleep period defined above. REM periods shorter than 2 min were not accepted as cycle terminators, and REM interrupted by 5 min or less of non-REM was treated as continuous. An awakening lasting 10 min or more terminated the cycle at the last NREM epoch. A terminal NREM period without a qualifying REM was truncated at its last NREM epoch and retained as an incomplete cycle; cycles shorter than 15 min were discarded as fragments. For each cycle we recorded its duration and the time spent in each stage, together with the NREM interval preceding REM. Nights recorded in more than one segment (nights 27, 34 and 95) were excluded, because joining segments across acquisition gaps introduces artificial boundaries into any within-night temporal measure.
 
-**Fractal cycles (supplementary).** As a supplementary alternative, an aperiodic-activity-based cycle estimate was computed following Rosenblum et al. (2024). The epoch-level aperiodic exponent of E21 was obtained with IRASA (yasa.irasa) over 0.3–35 Hz; within each night the series was restricted to the sleep period, z-normalised, and smoothed with a Savitzky–Golay filter (polynomial order 5, frame of 101 epochs, ≈50 min). Peaks were detected with a minimum peak distance of 40 epochs (20 min) and a minimum prominence of 0.9 z, with no constraint on peak height; a cycle was the interval between two consecutive peaks, and wake epochs within the sleep period were retained. Because the number of peaks returned by such a procedure is not by itself evidence for a periodic process, observed peak counts were compared, night by night, with 200 phase-randomised surrogates of the same series processed identically. These results are reported in the Supplementary Material and are not used as evidence in the main text.
+**Fractal cycles (supplementary).** As a supplementary alternative, an aperiodic-activity-based cycle estimate was computed following Rosenblum et al. [23]. The epoch-level aperiodic exponent of E21 was obtained with IRASA (yasa.irasa) over 0.3–35 Hz; within each night the series was restricted to the sleep period, z-normalised, and smoothed with a Savitzky–Golay filter (polynomial order 5, frame of 101 epochs, ≈50 min). Peaks were detected with a minimum peak distance of 40 epochs (20 min) and a minimum prominence of 0.9 z, with no constraint on peak height; a cycle was the interval between two consecutive peaks, and wake epochs within the sleep period were retained. Because the number of peaks returned by such a procedure is not by itself evidence for a periodic process, observed peak counts were compared, night by night, with 200 phase-randomised surrogates of the same series processed identically. These results are reported in the Supplementary Material and are not used as evidence in the main text.
 
 For the classical analysis we computed, per night, the number of cycles, the mean cycle duration and the duration of the first cycle. Heterogeneity was summarised by the cross-night coefficient of variation and, for nights with at least three cycles, by the within-night coefficient of variation; drift over the recording period was tested with Spearman's rank correlation against night index.
 
@@ -160,7 +160,7 @@ For each state and band, the per-night maps were correlated pairwise across the 
 
 ## 2.12 Phase–Amplitude Coupling between Slow and Spindle Bands
 
-The temporal coupling between slow waves and spindles was quantified with the modulation index (MI) of Tort et al. (2010)24. For each channel, the delta band (0.5–4 Hz, slightly narrower than the 0.5–4.5 Hz power band) was extracted as the phase-giving signal and the sigma band (12–16 Hz) as the amplitude-giving signal, using fourth-order Butterworth filters applied zero-phase. Analytic signals were obtained via the Hilbert transform, yielding instantaneous delta phase φ(t) and sigma amplitude A(t).
+The temporal coupling between slow waves and spindles was quantified with the modulation index (MI) of Tort et al. [24]. For each channel, the delta band (0.5–4 Hz, slightly narrower than the 0.5–4.5 Hz power band) was extracted as the phase-giving signal and the sigma band (12–16 Hz) as the amplitude-giving signal, using fourth-order Butterworth filters applied zero-phase. Analytic signals were obtained via the Hilbert transform, yielding instantaneous delta phase φ(t) and sigma amplitude A(t).
 
 MI was computed within each 30-second epoch. Phase was binned into 18 bins of 20° each; the mean sigma amplitude was computed for each bin and normalised to a probability distribution P(j) over bins; and MI was defined as
 
@@ -186,11 +186,11 @@ Antero-posterior gradient. Using the y coordinate of the verified montage (posit
 
 To move from sensor space to the cortical generators of the sleep oscillations, each night was subjected to distributed source reconstruction.
 
-Forward model. A cortical surface source space was defined on the fsaverage template brain25 using an octahedral grid at subdivision level 5, which yields 2,052 sources at an average spacing of about 8–10 mm. The volume conductor was modelled with a three-layer boundary-element model, with conductivities of 0.3, 0.006 and 0.3 S/m for scalp, skull and brain26. Electrode positions were aligned to the template using an affine head-to-MRI transform estimated from the fiducial landmarks. Because the forward solution is identical across nights, it was computed once and stored for reuse.
+Forward model. A cortical surface source space was defined on the fsaverage template brain [25] using an octahedral grid at subdivision level 5, which yields 2,052 sources at an average spacing of about 8–10 mm. The volume conductor was modelled with a three-layer boundary-element model, with conductivities of 0.3, 0.006 and 0.3 S/m for scalp, skull and brain [26]. Electrode positions were aligned to the template using an affine head-to-MRI transform estimated from the fiducial landmarks. Because the forward solution is identical across nights, it was computed once and stored for reuse.
 
 Inverse solution. Before epoching, an average reference was applied to the data. MNE-Python represents this reference as a projection applied to the signals at analysis time rather than as a permanent change to the recording, and an EEG inverse operator cannot be computed unless the data carry such a projection; the forward solution was therefore built from information carrying the same projection, so that the two remain consistent. Data were then segmented into 30-second epochs, and every tenth epoch was submitted to the inverse operator (approximately 107 epochs per night, or about 53 min of data); this decimation bounds memory and computation, while the spectral estimate for each selected epoch still uses the full 30-second segment.
 
-Source estimation and ROI summarisation. Current density was estimated with dynamic statistical parametric mapping (dSPM)27, with each source loosely constrained to the cortical surface (loose orientation 0.2) and its normal component retained. Because the sign of that normal depends on the vertex ordering of the surface mesh and is not consistent within a region, source time courses were sign-aligned within each region before averaging (a mean-flip aggregation), which reduces cancellation between sources with opposing orientations. Time courses were extracted for the 68 cortical regions of the Desikan–Killiany atlas 28(Desikan et al., 2006); the atlas covers the cortical mantle only, and subcortical structures are not represented. For each epoch and region, band power was computed by Welch's method with 4-second windows in the five study-wide bands, together with the total 0.5–40 Hz power. Band power was expressed both in absolute terms and as a fraction of the total power in the same region. Epoch-level values were summarized per region by the median, which is less sensitive than the mean to brief movement artefacts.
+Source estimation and ROI summarisation. Current density was estimated with dynamic statistical parametric mapping (dSPM) [27], with each source loosely constrained to the cortical surface (loose orientation 0.2) and its normal component retained. Because the sign of that normal depends on the vertex ordering of the surface mesh and is not consistent within a region, source time courses were sign-aligned within each region before averaging (a mean-flip aggregation), which reduces cancellation between sources with opposing orientations. Time courses were extracted for the 68 cortical regions of the Desikan–Killiany atlas [28]; the atlas covers the cortical mantle only, and subcortical structures are not represented. For each epoch and region, band power was computed by Welch's method with 4-second windows in the five study-wide bands, together with the total 0.5–40 Hz power. Band power was expressed both in absolute terms and as a fraction of the total power in the same region. Epoch-level values were summarized per region by the median, which is less sensitive than the mean to brief movement artefacts.
 
 Each night thus yielded two 68-region × 5-band matrices: an absolute matrix that retains both regional power and its spatial distribution, and a relative matrix that depends only on spectral shape. Both are reported because they separate a shift in spectral profile from a change in total power.
 
@@ -210,86 +210,9 @@ These values are scoped to this individual and are not a prescription for how ma
 
 ## 2.16 Software and Reproducibility
 
-Preprocessing, event detection, coupling analysis, source reconstruction and statistical summarisation were implemented in Python 3.11 using MNE-Python 1.12 (Gramfort et al., 2013), YASA 0.7.0 (Vallat & Walker, 2021), SciPy 1.14, NumPy 1.26, scikit-learn, and PyTorch (CPU) for the SSSM network. Every analysis module exists in two synchronised forms: a script used for batch execution and a Jupyter notebook used for interactive inspection. A memory-guard layer (subprocess isolation between modules, plus per-night free-memory checks) was added because whole-night 256-channel processing approaches the available 32 GB of system memory. All detection decisions, including the per-night bad-channel audit records, are retained on disk.
+Preprocessing, event detection, coupling analysis, source reconstruction and statistical summarisation were implemented in Python 3.11 using MNE-Python 1.12 [18], YASA 0.7.0 [17], SciPy 1.14, NumPy 1.26, scikit-learn, and PyTorch (CPU) for the SSSM network. Every analysis module exists in two synchronised forms: a script used for batch execution and a Jupyter notebook used for interactive inspection. A memory-guard layer (subprocess isolation between modules, plus per-night free-memory checks) was added because whole-night 256-channel processing approaches the available 32 GB of system memory. All detection decisions, including the per-night bad-channel audit records, are retained on disk.
 
 ***
 
 
  [cz2]须详细了解
-
-
-
-
-## References
-
-&#x20;
-
-1.      Iber, C., Ancoli-Israel, S., Chesson, A., & Quan, S. F. The AASM Manual for the Scoring of Sleep and Associated Events: Rules, Terminology and Technical Specifications.
-
-2.      Agnew, H. W., Webb, W. B. & Williams, R. L. THE FIRST NIGHT EFFECT: AN EEG STUDYOF SLEEP. Psychophysiology 2, 263–266 (1966).
-
-3.      Ding, L., Chen, B., Dai, Y. & Li, Y. A meta-analysis of the first-night effect in healthy individuals for the full age spectrum. Sleep Med. 89, 159–165 (2022).
-
-4.      Levendowski, D. J. et al. The Accuracy, Night-to-Night Variability, and Stability of Frontopolar Sleep Electroencephalography Biomarkers. J. Clin. Sleep Med. 13, 791–803 (2017).
-
-5.      Bei, B., Wiley, J. F., Trinder, J. & Manber, R. Beyond the mean: A systematic review on the correlates of daily intraindividual variability of sleep/wake patterns. Sleep Med. Rev. 28, 108–124 (2016).
-
-6.      Zeitlhofer, J. et al. Topographic distribution of sleep spindles in young healthy subjects. J. Sleep Res. 6, 149–155 (1997).
-
-7.      De Gennaro, L. & Ferrara, M. Sleep spindles: an overview. Sleep Med. Rev. 7, 423–440 (2003).
-
-8.      Cox, R., Schapiro, A. C., Manoach, D. S. & Stickgold, R. Individual Differences in Frequency and Topography of Slow and Fast Sleep Spindles. Front. Hum. Neurosci. 11, 433 (2017).
-
-9.      Andrillon, T. et al. Sleep Spindles in Humans: Insights from Intracranial EEG and Unit Recordings. J. Neurosci. 31, 17821–17834 (2011).
-
-10.   Massimini, M., Huber, R., Ferrarelli, F., Hill, S. & Tononi, G. The Sleep Slow Oscillation as a Traveling Wave. J. Neurosci. 24, 6862–6870 (2004).
-
-11.   Mölle, M., Marshall, L., Gais, S. & Born, J. Grouping of Spindle Activity during Slow Oscillations in Human Non-Rapid Eye Movement Sleep. J. Neurosci. 22, 10941–10947 (2002).
-
-12.   Klinzing, J. G. et al. Spindle activity phase-locked to sleep slow oscillations. NeuroImage 134, 607–616 (2016).
-
-13.   Ferrara, M., De Gennaro, L., Curcio, G., Cristiani, R. & Bertini, M. Interhemispheric asymmetry of human sleep EEG in response to selective slow-wave sleep deprivation. Behav. Neurosci. 116, 976–981 (2002).
-
-14.   Murphy, M. et al. Source modeling sleep slow waves. Proc. Natl. Acad. Sci. 106, 1608–1613 (2009).
-
-15.   Riedner, B. A. et al. Sleep Homeostasis and Cortical Synchronization: III. A High-Density EEG Study of Sleep Slow Waves in Humans. Sleep 30, 1643–1657 (2007).
-
-16.   Regard, N. & Dumas, G. 101-nights -sleep and dream study night 101. Zenodo https://doi.org/10.5281/ZENODO.7860588 (2023).
-
-17.   Vallat, R. & Walker, M. P. An open-source, high-performance tool for automated sleep staging. eLife 10, e70092 (2021).
-
-18.   Regard, N., & Dumas, G. (2023). 101 Nights — sleep and dream study [Data set]. Zenodo. https://doi.org/10.5281/zenodo.7860588.
-
-19.   Gramfort, A. MEG and EEG data analysis with MNE-Python. Front. Neurosci. 7, (2013).
-
-20.   Perrin, F., Pernier, J., Bertrand, O. & Echallier, J. F. Spherical splines for scalp potential and current density mapping. Electroencephalogr. Clin. Neurophysiol. 72, 184–187 (1989).
-
-21.   Urigüen, J. A. & Garcia-Zapirain, B. EEG artifact removal—state-of-the-art and guidelines. J. Neural Eng. 12, 031001 (2015).
-
-22.   Bigdely-Shamlo, N., Mullen, T., Kothe, C., Su, K.-M. & Robbins, K. A. The PREP pipeline: standardized preprocessing for large-scale EEG analysis. Front. Neuroinformatics 9, (2015).
-
-23.   Rosenblum, Y. et al. Fractal cycles of sleep, a new aperiodic activity-based definition of sleep cycles. eLife 13, RP96784 (2025).
-
-24.   Tort, A. B. L., Komorowski, R., Eichenbaum, H. & Kopell, N. Measuring Phase-Amplitude Coupling Between Neuronal Oscillations of Different Frequencies. J. Neurophysiol. 104, 1195–1210 (2010).
-
-25.   Fischl, B., Sereno, M. I., Tootell, R. B. H. & Dale, A. M. High-resolution intersubject averaging and a coordinate system for the cortical surface. Hum. Brain Mapp. 8, 272–284 (1999).
-
-26.   Hamalainen, M. S. & Sarvas, J. Realistic conductivity geometry model of the human head for interpretation of neuromagnetic data. IEEE Trans. Biomed. Eng. 36, 165–171 (1989).
-
-27.   Dale, A. M. et al. Dynamic Statistical Parametric Mapping. Neuron 26, 55–67 (2000).
-
-28.   Desikan, R. S. et al. An automated labeling system for subdividing the human cerebral cortex on MRI scans into gyral based regions of interest. NeuroImage 31, 968–980 (2006).
-
-29.   Chouraki, A., Tournant, J., Arnal, P., Pépin, J.-L. & Bailly, S. Objective multi-night sleep monitoring at home: variability of sleep parameters between nights and implications for the reliability of sleep assessment in clinical trials. SLEEP 46, zsac319 (2023).
-
-30.   Leota, J. et al. How many nights are needed? The short-term stability of intraindividual variability in sleep parameters derived from accelerometry data in a cohort of normal sleepers. SLEEP zsag040 (2026) doi:10.1093/sleep/zsag040.
-
-31.   Purcell, S. M. et al. Characterizing sleep spindles in 11,630 individuals from the National Sleep Research Resource. Nat. Commun. 8, 15930 (2017).
-
-32.   Warby, S. C. et al. Sleep-spindle detection: crowdsourcing and evaluating performance of experts, non-experts and automated methods. Nat. Methods 11, 385–392 (2014).
-
-33.   Ray, L. B. et al. Expert and crowd-sourced validation of an individualized sleep spindle detection method employing complex demodulation and individualized normalization. Front. Hum. Neurosci. 9, (2015).
-
-34.   Pascual-Marqui, R. D. et al. Assessing interactions in the brain with exact low-resolution electromagnetic tomography. Philos. Trans. R. Soc. Math. Phys. Eng. Sci. 369, 3768–3784 (2011).
-
- 
