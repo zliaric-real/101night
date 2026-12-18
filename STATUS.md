@@ -8,11 +8,23 @@ Discussion 改善 + 耳部肌电 ICA 处理（待重算）
 
 ## 设备分工
 
-| 设备 | 角色 | 说明 |
-|---|---|---|
-| 设备 A（本机） | 文字修改 + 画图 | 读中间数据，不做重算 |
-| 设备 B | 文字修改 + 画图 | 同上 |
-| E: 机器 | 计算端（重算） | 有原始数据 184 GB，跑 ICA / 源定位 / PSD 重算 |
+| 设备 | 角色 | git 身份 (`user.name`) | 说明 |
+|---|---|---|---|
+| 本机 laptop | 文字修改 + 画图 | `laptop` | 读中间数据，不做重算 |
+| 设备 B | 文字修改 + 画图 | `desktop`（待该机设置） | 同上 |
+| E: 机器 | 计算端（重算） | `compute-e`（待该机设置） | 有原始数据 184 GB，跑 ICA / 源定位 / PSD 重算 |
+
+## Git 协作规范
+
+- 远程：`https://github.com/zliaric-real/101night`（私有仓库，分支 `master`）
+- 工作区：`D:\zhaochenhao\101night`（**不要**把工作区放网盘同步目录）
+- 新设备首次接入：`git clone https://github.com/zliaric-real/101night.git`，并设置本机身份：
+  `git config --global user.name "该设备名"` 与 `git config --global user.email "该设备名@users.noreply.github.com"`
+  （本机已设为 `laptop`；SSH key 或 GitHub 登录凭据按提示配置）
+- 日常：开工 `git pull` → 读本文件 → 干活 → 更新本文件「最近改动」→ `git add -A && git commit && git push`
+- 被 `.gitignore` 排除的大数据目录（`data/pkl`、`data/psd`、`data/source_work`、`data/fsaverage`）不进 Git；
+  在工作区可用目录联接指向同步目录，例如：
+  `cmd /c mklink /J D:\zhaochenhao\101night\data\psd "D:\BaiduSyncdisk\当前任务\文章\paper\data\psd"`
 
 ## 进行中的任务
 
@@ -34,3 +46,4 @@ Discussion 改善 + 耳部肌电 ICA 处理（待重算）
 ## 最近改动（倒序，收工时追加一行）
 
 - 2026-12-18 | 设备 A | 回退耳部电极剔除方案，改 ICA 方向；新增 `code/m4_ica_artifact_removal.py`；建 `.gitignore` 与本文件
+- 2026-12-18 | laptop | 建 Git 工作区 `D:\zhaochenhao\101night`（232 文件/151.9 MB），覆盖推送至 GitHub `master`（commit `3f79a65`）；配置本机身份 `laptop` 与代理 `127.0.0.1:7897`
