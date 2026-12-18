@@ -90,3 +90,4 @@
 - 2026-12-18 | laptop | 将本文件升级为完整交接单（快速上手/下一步/待拍板/文件地图）；更正计算端原始数据为 `D:\101Night` 约 800 GB
 - 2026-12-18 | 设备 A | 回退耳部电极剔除方案，改 ICA 方向；新增 `code/m4_ica_artifact_removal.py`；建 `.gitignore` 与本文件
 - 2026-12-18 | laptop | 建 Git 工作区 `D:\zhaochenhao\101night`（232 文件/151.9 MB），覆盖推送至 GitHub `master`（commit `3f79a65`）；配置本机身份 `laptop` 与代理 `127.0.0.1:7897`
+- 2026-12-18 | compute-e | 单夜 ICA 试跑后暂停（详见 `ICA_diagnostic_report.md`）：m4 在 mne-icalabel 0.10 下静默失效（返回键/标签名不匹配 → 永远 0 剔除）；n_components=0.95 仅 11 成分（0.99→48）；Nathalie-100 各设置 P(muscle)≥0.5 均为 0（最大 0.401）；未跑全量/PSD/源定位，待定参数
