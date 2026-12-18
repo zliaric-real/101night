@@ -1,0 +1,29 @@
+{
+  "n_nights": 85,
+  "n_cycles": 196,
+  "cycles_per_night_mean": 2.3058823529411763,
+  "dur_median_min": 91.25,
+  "dur_mean_min": 97.33418367346938,
+  "r_dur_vs_classical": 0.17110816231683032,
+  "p_dur_vs_classical": 0.16621847119643174,
+  "n_dur_pairs": 67,
+  "r_n_vs_classical": 0.32344607269427766,
+  "p_n_vs_classical": 0.002689822164053806,
+  "peak_rem_frac_mean": 0.6951219512195121,
+  "rem_base_frac_mean": 0.13754178500005795,
+  "null_n_mean": 4.528235294117647,
+  "wilcoxon_p": 1.1684563780366598e-15,
+  "frac_nights_p_lt_05": 0.0,
+  "sensitivity_pooled_z_cycles_per_night": 0.2235294117647059,
+  "params": {
+    "slope_band": "0.3-35 Hz (stored)",
+    "sg_order": 5,
+    "sg_frame": 101,
+    "min_peak_dist_ep": 40,
+    "min_prom": 0.9,
+    "z_scope": "per night",
+    "sign": "beta = -slope",
+    "keep_wake": true,
+    "n_surrogates": 200
+  }
+}

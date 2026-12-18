@@ -1,0 +1,33 @@
+{
+  "n_pkl": 92,
+  "n_nights_used": 85,
+  "n_fractal_cycles": 214,
+  "fractal_per_night_mean": 2.5176470588235293,
+  "fractal_dur_mean_min": 94.58644859813084,
+  "fractal_dur_median_min": 86.5,
+  "null_n_mean": 3.1957647058823526,
+  "wilcoxon_obs_vs_null_p": 0.8189903356385906,
+  "frac_nights_p_lt_0.05": 0.011764705882352941,
+  "dom_period_median_min": 84.75,
+  "nan_frac_median": 0.0,
+  "params": {
+    "smooth_w": 40,
+    "prom": 0.6,
+    "n_surrogates": 200,
+    "seed": 0,
+    "band_min": [
+      30.0,
+      300.0
+    ],
+    "stitched_excluded": [
+      27,
+      34,
+      95
+    ]
+  },
+  "n_nights_both": 68,
+  "r_fractal_vs_classical": 0.13892229325266686,
+  "p_fractal_vs_classical": 0.25854680872130115,
+  "drift_rho_fractal": 0.3549375365024789,
+  "drift_p_fractal": 0.002978212054739966
+}

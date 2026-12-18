@@ -1,0 +1,1219 @@
+﻿metric,label,k_nights,CV
+efficiency,Sleep efficiency (%),2,0.4050583670101693
+efficiency,Sleep efficiency (%),3,0.2913830315834739
+efficiency,Sleep efficiency (%),4,0.24494142707116215
+efficiency,Sleep efficiency (%),5,0.2139997332528549
+efficiency,Sleep efficiency (%),6,0.19131747314078584
+efficiency,Sleep efficiency (%),7,0.17861395112958878
+efficiency,Sleep efficiency (%),8,0.16717489341026207
+efficiency,Sleep efficiency (%),9,0.1595164004207172
+efficiency,Sleep efficiency (%),10,0.1502717444588993
+efficiency,Sleep efficiency (%),11,0.14373866433272678
+efficiency,Sleep efficiency (%),12,0.1378071450735085
+efficiency,Sleep efficiency (%),13,0.1384579473262027
+efficiency,Sleep efficiency (%),14,0.13297740916726958
+efficiency,Sleep efficiency (%),15,0.1300804612042732
+efficiency,Sleep efficiency (%),16,0.1271978610118258
+efficiency,Sleep efficiency (%),17,0.1236006804433928
+efficiency,Sleep efficiency (%),18,0.12011537255508932
+efficiency,Sleep efficiency (%),19,0.1178857212491439
+efficiency,Sleep efficiency (%),20,0.11559188315442598
+efficiency,Sleep efficiency (%),21,0.11348438372588183
+efficiency,Sleep efficiency (%),22,0.11071885109698328
+efficiency,Sleep efficiency (%),23,0.10901215353298174
+efficiency,Sleep efficiency (%),24,0.10682170008571713
+efficiency,Sleep efficiency (%),25,0.1048708049651032
+efficiency,Sleep efficiency (%),26,0.10292975084004828
+efficiency,Sleep efficiency (%),27,0.11721692856810619
+efficiency,Sleep efficiency (%),28,0.11524448330339639
+efficiency,Sleep efficiency (%),29,0.12415740298116579
+efficiency,Sleep efficiency (%),30,0.12233476893922192
+efficiency,Sleep efficiency (%),31,0.12043995473226753
+efficiency,Sleep efficiency (%),32,0.11881260278055772
+efficiency,Sleep efficiency (%),33,0.11722139186801697
+efficiency,Sleep efficiency (%),34,0.11556656905490618
+efficiency,Sleep efficiency (%),35,0.11398645471356803
+efficiency,Sleep efficiency (%),36,0.11288325560247986
+efficiency,Sleep efficiency (%),37,0.12162944508390851
+efficiency,Sleep efficiency (%),38,0.12103426516200583
+efficiency,Sleep efficiency (%),39,0.11966842340291461
+efficiency,Sleep efficiency (%),40,0.1185238487008663
+efficiency,Sleep efficiency (%),41,0.11711697798970082
+efficiency,Sleep efficiency (%),42,0.11595419288504476
+efficiency,Sleep efficiency (%),43,0.11463463014264784
+efficiency,Sleep efficiency (%),44,0.11361726686507798
+efficiency,Sleep efficiency (%),45,0.11293650524667131
+efficiency,Sleep efficiency (%),46,0.1117207516784732
+efficiency,Sleep efficiency (%),47,0.1107582135265072
+efficiency,Sleep efficiency (%),48,0.10968193143501699
+efficiency,Sleep efficiency (%),49,0.10890407812616959
+efficiency,Sleep efficiency (%),50,0.11086819401368683
+efficiency,Sleep efficiency (%),51,0.11013172805296469
+efficiency,Sleep efficiency (%),52,0.10928584925630043
+efficiency,Sleep efficiency (%),53,0.10846867141391205
+efficiency,Sleep efficiency (%),54,0.10751882988321694
+efficiency,Sleep efficiency (%),55,0.10651017337051977
+efficiency,Sleep efficiency (%),56,0.10566584295754347
+efficiency,Sleep efficiency (%),57,0.10515973279726168
+efficiency,Sleep efficiency (%),58,0.10452762865083409
+efficiency,Sleep efficiency (%),59,0.10375097913852042
+efficiency,Sleep efficiency (%),60,0.10298159480272322
+efficiency,Sleep efficiency (%),61,0.10216219690802124
+efficiency,Sleep efficiency (%),62,0.10160697193507831
+efficiency,Sleep efficiency (%),63,0.10099954553972657
+efficiency,Sleep efficiency (%),64,0.15377723811162416
+efficiency,Sleep efficiency (%),65,0.16979654245984785
+efficiency,Sleep efficiency (%),66,0.1686462901879041
+efficiency,Sleep efficiency (%),67,0.17594392762152228
+efficiency,Sleep efficiency (%),68,0.1747910151084489
+efficiency,Sleep efficiency (%),69,0.17801030803962464
+efficiency,Sleep efficiency (%),70,0.1767002193880925
+efficiency,Sleep efficiency (%),71,0.19569999991536524
+efficiency,Sleep efficiency (%),72,0.19840333404113336
+efficiency,Sleep efficiency (%),73,0.1969690245513764
+efficiency,Sleep efficiency (%),74,0.19564199838575397
+efficiency,Sleep efficiency (%),75,0.19433767122641576
+efficiency,Sleep efficiency (%),76,0.1930691407690269
+efficiency,Sleep efficiency (%),77,0.19177750795431944
+efficiency,Sleep efficiency (%),78,0.19302940455241027
+efficiency,Sleep efficiency (%),79,0.193446090903679
+efficiency,Sleep efficiency (%),80,0.19218139766444822
+efficiency,Sleep efficiency (%),81,0.19093828715434655
+efficiency,Sleep efficiency (%),82,0.1897624033643478
+efficiency,Sleep efficiency (%),83,0.18859117864587618
+efficiency,Sleep efficiency (%),84,0.18745833608757229
+efficiency,Sleep efficiency (%),85,0.186449033387254
+efficiency,Sleep efficiency (%),86,0.19026446561506835
+efficiency,Sleep efficiency (%),87,0.1892458386500367
+efficiency,Sleep efficiency (%),88,0.18815173684327574
+N2_pct,N2 (%),2,0.10918930844003498
+N2_pct,N2 (%),3,0.07724981017255407
+N2_pct,N2 (%),4,0.08830078048441514
+N2_pct,N2 (%),5,0.14656995340570247
+N2_pct,N2 (%),6,0.13667824108719073
+N2_pct,N2 (%),7,0.1539581056311155
+N2_pct,N2 (%),8,0.14550961146454214
+N2_pct,N2 (%),9,0.14291385538180376
+N2_pct,N2 (%),10,0.1352255709184819
+N2_pct,N2 (%),11,0.13097777937978852
+N2_pct,N2 (%),12,0.1257143507035612
+N2_pct,N2 (%),13,0.14883473017584753
+N2_pct,N2 (%),14,0.1439875071679005
+N2_pct,N2 (%),15,0.1387356327688851
+N2_pct,N2 (%),16,0.13431503027052344
+N2_pct,N2 (%),17,0.13112625354042548
+N2_pct,N2 (%),18,0.12854265999981693
+N2_pct,N2 (%),19,0.12796473429811359
+N2_pct,N2 (%),20,0.12490976805756493
+N2_pct,N2 (%),21,0.12193873191703132
+N2_pct,N2 (%),22,0.11917426096728538
+N2_pct,N2 (%),23,0.1171038239146333
+N2_pct,N2 (%),24,0.11677566029176825
+N2_pct,N2 (%),25,0.11622117390614753
+N2_pct,N2 (%),26,0.11952342845217342
+N2_pct,N2 (%),27,0.14128061201105144
+N2_pct,N2 (%),28,0.1500024850337351
+N2_pct,N2 (%),29,0.15499967514926824
+N2_pct,N2 (%),30,0.15270930339840635
+N2_pct,N2 (%),31,0.15270177573689642
+N2_pct,N2 (%),32,0.15315872501548225
+N2_pct,N2 (%),33,0.1544046521418469
+N2_pct,N2 (%),34,0.161096689843408
+N2_pct,N2 (%),35,0.15956600329748596
+N2_pct,N2 (%),36,0.15724084380301337
+N2_pct,N2 (%),37,0.16824090481607887
+N2_pct,N2 (%),38,0.16781663392333002
+N2_pct,N2 (%),39,0.16669172698713527
+N2_pct,N2 (%),40,0.16678473236742059
+N2_pct,N2 (%),41,0.1646818830871359
+N2_pct,N2 (%),42,0.1694839364075382
+N2_pct,N2 (%),43,0.16756938026813956
+N2_pct,N2 (%),44,0.1656266288615545
+N2_pct,N2 (%),45,0.16535091567351268
+N2_pct,N2 (%),46,0.1640143308767312
+N2_pct,N2 (%),47,0.1633688647491854
+N2_pct,N2 (%),48,0.1646117824106677
+N2_pct,N2 (%),49,0.1636963143118036
+N2_pct,N2 (%),50,0.16330118242287495
+N2_pct,N2 (%),51,0.16234434912635615
+N2_pct,N2 (%),52,0.16071077415643797
+N2_pct,N2 (%),53,0.15950215926697864
+N2_pct,N2 (%),54,0.16098955273374896
+N2_pct,N2 (%),55,0.15949825417366822
+N2_pct,N2 (%),56,0.15800918246800688
+N2_pct,N2 (%),57,0.15705131870563768
+N2_pct,N2 (%),58,0.15708300954659196
+N2_pct,N2 (%),59,0.1564021619863802
+N2_pct,N2 (%),60,0.15514663132167889
+N2_pct,N2 (%),61,0.15853065638272165
+N2_pct,N2 (%),62,0.1573609593875743
+N2_pct,N2 (%),63,0.1565054320315614
+N2_pct,N2 (%),64,0.19527886655122198
+N2_pct,N2 (%),65,0.2065899946108494
+N2_pct,N2 (%),66,0.20617192159303827
+N2_pct,N2 (%),67,0.213567146537437
+N2_pct,N2 (%),68,0.21194185637027063
+N2_pct,N2 (%),69,0.21370009806672927
+N2_pct,N2 (%),70,0.21344907367031551
+N2_pct,N2 (%),71,0.21940842500145072
+N2_pct,N2 (%),72,0.21945910607329241
+N2_pct,N2 (%),73,0.21835352805928873
+N2_pct,N2 (%),74,0.2167896453376495
+N2_pct,N2 (%),75,0.21526340709590527
+N2_pct,N2 (%),76,0.213808747958642
+N2_pct,N2 (%),77,0.21367276164809126
+N2_pct,N2 (%),78,0.21747891129320882
+N2_pct,N2 (%),79,0.21729800431261395
+N2_pct,N2 (%),80,0.21676494876510713
+N2_pct,N2 (%),81,0.21678758998967473
+N2_pct,N2 (%),82,0.21585304410735878
+N2_pct,N2 (%),83,0.21449127211448366
+N2_pct,N2 (%),84,0.21441424150720376
+N2_pct,N2 (%),85,0.21466400105233213
+N2_pct,N2 (%),86,0.21602357047708326
+N2_pct,N2 (%),87,0.21473009580905286
+N2_pct,N2 (%),88,0.21343740392431168
+total_hours,Recording duration (h),2,0.005061609027820706
+total_hours,Recording duration (h),3,0.137401194602091
+total_hours,Recording duration (h),4,0.11248414750906834
+total_hours,Recording duration (h),5,0.12475353966294858
+total_hours,Recording duration (h),6,0.1623149948925335
+total_hours,Recording duration (h),7,0.15007496401360088
+total_hours,Recording duration (h),8,0.1582036026491764
+total_hours,Recording duration (h),9,0.1598308717233589
+total_hours,Recording duration (h),10,0.15093604366844454
+total_hours,Recording duration (h),11,0.14591488969792354
+total_hours,Recording duration (h),12,0.18080261540027398
+total_hours,Recording duration (h),13,0.18685276790921038
+total_hours,Recording duration (h),14,0.18115091352840218
+total_hours,Recording duration (h),15,0.1753386359853577
+total_hours,Recording duration (h),16,0.1692841180038669
+total_hours,Recording duration (h),17,0.16455003423672185
+total_hours,Recording duration (h),18,0.16011482782138334
+total_hours,Recording duration (h),19,0.15945715362300328
+total_hours,Recording duration (h),20,0.1562807904831584
+total_hours,Recording duration (h),21,0.15224105212186423
+total_hours,Recording duration (h),22,0.1485073389646518
+total_hours,Recording duration (h),23,0.14815123351470244
+total_hours,Recording duration (h),24,0.14484762845358384
+total_hours,Recording duration (h),25,0.1448547629492009
+total_hours,Recording duration (h),26,0.1491100257315951
+total_hours,Recording duration (h),27,0.14656464584982132
+total_hours,Recording duration (h),28,0.14560632476205967
+total_hours,Recording duration (h),29,0.14307766998460333
+total_hours,Recording duration (h),30,0.14059417531479576
+total_hours,Recording duration (h),31,0.13955581202512415
+total_hours,Recording duration (h),32,0.14030690219253578
+total_hours,Recording duration (h),33,0.13809265747429622
+total_hours,Recording duration (h),34,0.16023389366708216
+total_hours,Recording duration (h),35,0.1605499981064785
+total_hours,Recording duration (h),36,0.16246700191804742
+total_hours,Recording duration (h),37,0.16614357803048987
+total_hours,Recording duration (h),38,0.17034436707427722
+total_hours,Recording duration (h),39,0.1690067489825269
+total_hours,Recording duration (h),40,0.19480653659918107
+total_hours,Recording duration (h),41,0.19226970542172636
+total_hours,Recording duration (h),42,0.19972549071633894
+total_hours,Recording duration (h),43,0.19798126883520648
+total_hours,Recording duration (h),44,0.1956084388927489
+total_hours,Recording duration (h),45,0.19859018176496818
+total_hours,Recording duration (h),46,0.19856796066882135
+total_hours,Recording duration (h),47,0.1981243216187608
+total_hours,Recording duration (h),48,0.19986388414102954
+total_hours,Recording duration (h),49,0.1978040618830627
+total_hours,Recording duration (h),50,0.19572075262712227
+total_hours,Recording duration (h),51,0.19389563537741888
+total_hours,Recording duration (h),52,0.19223558390574236
+total_hours,Recording duration (h),53,0.19068858977800596
+total_hours,Recording duration (h),54,0.1925828943428654
+total_hours,Recording duration (h),55,0.19072886142874299
+total_hours,Recording duration (h),56,0.19424715649262528
+total_hours,Recording duration (h),57,0.1924513063137544
+total_hours,Recording duration (h),58,0.19173541479348094
+total_hours,Recording duration (h),59,0.19022204478958374
+total_hours,Recording duration (h),60,0.1893104267587517
+total_hours,Recording duration (h),61,0.1882828436895762
+total_hours,Recording duration (h),62,0.187869206879745
+total_hours,Recording duration (h),63,0.1866874322899978
+total_hours,Recording duration (h),64,0.21282940503162914
+total_hours,Recording duration (h),65,0.22670974702586244
+total_hours,Recording duration (h),66,0.2250509150380396
+total_hours,Recording duration (h),67,0.24528859038449777
+total_hours,Recording duration (h),68,0.24348686987907506
+total_hours,Recording duration (h),69,0.24378962872725457
+total_hours,Recording duration (h),70,0.2453051838670097
+total_hours,Recording duration (h),71,0.24569426593639818
+total_hours,Recording duration (h),72,0.25646992755192716
+total_hours,Recording duration (h),73,0.2584653766520681
+total_hours,Recording duration (h),74,0.2573187944966933
+total_hours,Recording duration (h),75,0.2570162189691842
+total_hours,Recording duration (h),76,0.2574207732056922
+total_hours,Recording duration (h),77,0.25577296438378466
+total_hours,Recording duration (h),78,0.254608049172415
+total_hours,Recording duration (h),79,0.2545680482024234
+total_hours,Recording duration (h),80,0.2529703069711711
+total_hours,Recording duration (h),81,0.25153975045173116
+total_hours,Recording duration (h),82,0.2637664220713099
+total_hours,Recording duration (h),83,0.26213006701622793
+total_hours,Recording duration (h),84,0.26124878777502264
+total_hours,Recording duration (h),85,0.260153793780769
+total_hours,Recording duration (h),86,0.25857276588747297
+total_hours,Recording duration (h),87,0.2570813752952888
+total_hours,Recording duration (h),88,0.25553036684918556
+sleep_hours,Sleep duration (h),2,0.409699982939655
+sleep_hours,Sleep duration (h),3,0.35770315682052173
+sleep_hours,Sleep duration (h),4,0.2957547252801285
+sleep_hours,Sleep duration (h),5,0.2565972111392797
+sleep_hours,Sleep duration (h),6,0.26436432247718183
+sleep_hours,Sleep duration (h),7,0.24044015039787764
+sleep_hours,Sleep duration (h),8,0.24549713599064876
+sleep_hours,Sleep duration (h),9,0.23208853469720697
+sleep_hours,Sleep duration (h),10,0.21868951188628627
+sleep_hours,Sleep duration (h),11,0.20746457287600076
+sleep_hours,Sleep duration (h),12,0.22512590149075348
+sleep_hours,Sleep duration (h),13,0.2397613453261567
+sleep_hours,Sleep duration (h),14,0.23160063215185908
+sleep_hours,Sleep duration (h),15,0.22667478950825884
+sleep_hours,Sleep duration (h),16,0.21985822044138942
+sleep_hours,Sleep duration (h),17,0.21270934890577536
+sleep_hours,Sleep duration (h),18,0.20625800327334948
+sleep_hours,Sleep duration (h),19,0.20733476427595332
+sleep_hours,Sleep duration (h),20,0.20434488771265819
+sleep_hours,Sleep duration (h),21,0.199423366294802
+sleep_hours,Sleep duration (h),22,0.19448097159086453
+sleep_hours,Sleep duration (h),23,0.19088740874796428
+sleep_hours,Sleep duration (h),24,0.18659502477122566
+sleep_hours,Sleep duration (h),25,0.18656888844205918
+sleep_hours,Sleep duration (h),26,0.18749604776139575
+sleep_hours,Sleep duration (h),27,0.19144283133521114
+sleep_hours,Sleep duration (h),28,0.19032968864660604
+sleep_hours,Sleep duration (h),29,0.1928071889141513
+sleep_hours,Sleep duration (h),30,0.1894113136748751
+sleep_hours,Sleep duration (h),31,0.1880556474943575
+sleep_hours,Sleep duration (h),32,0.18913473284104346
+sleep_hours,Sleep duration (h),33,0.1861170776957035
+sleep_hours,Sleep duration (h),34,0.19843560195534976
+sleep_hours,Sleep duration (h),35,0.19699045698601778
+sleep_hours,Sleep duration (h),36,0.2006686820146184
+sleep_hours,Sleep duration (h),37,0.21435838839776444
+sleep_hours,Sleep duration (h),38,0.212817493200662
+sleep_hours,Sleep duration (h),39,0.21006626201263595
+sleep_hours,Sleep duration (h),40,0.22934867278379906
+sleep_hours,Sleep duration (h),41,0.22636632613008367
+sleep_hours,Sleep duration (h),42,0.23078416253531991
+sleep_hours,Sleep duration (h),43,0.22820689232097333
+sleep_hours,Sleep duration (h),44,0.22547695653538072
+sleep_hours,Sleep duration (h),45,0.22482586590731332
+sleep_hours,Sleep duration (h),46,0.22496604979620263
+sleep_hours,Sleep duration (h),47,0.22538624347552413
+sleep_hours,Sleep duration (h),48,0.22770018536293954
+sleep_hours,Sleep duration (h),49,0.22580719681135325
+sleep_hours,Sleep duration (h),50,0.22473764601630744
+sleep_hours,Sleep duration (h),51,0.22237112681088592
+sleep_hours,Sleep duration (h),52,0.22093233776195134
+sleep_hours,Sleep duration (h),53,0.21963704043829077
+sleep_hours,Sleep duration (h),54,0.21987126312816072
+sleep_hours,Sleep duration (h),55,0.2177322170659947
+sleep_hours,Sleep duration (h),56,0.21901763654770146
+sleep_hours,Sleep duration (h),57,0.21711779502109907
+sleep_hours,Sleep duration (h),58,0.21715089407881166
+sleep_hours,Sleep duration (h),59,0.21521849299821877
+sleep_hours,Sleep duration (h),60,0.21367553732326894
+sleep_hours,Sleep duration (h),61,0.21216476935346518
+sleep_hours,Sleep duration (h),62,0.21255527812115688
+sleep_hours,Sleep duration (h),63,0.21168105299338186
+sleep_hours,Sleep duration (h),64,0.24700154688876338
+sleep_hours,Sleep duration (h),65,0.2696713898752253
+sleep_hours,Sleep duration (h),66,0.2679688876420395
+sleep_hours,Sleep duration (h),67,0.29010747629456457
+sleep_hours,Sleep duration (h),68,0.2877662340567214
+sleep_hours,Sleep duration (h),69,0.29294455373830514
+sleep_hours,Sleep duration (h),70,0.2937768572725019
+sleep_hours,Sleep duration (h),71,0.30274912857533187
+sleep_hours,Sleep duration (h),72,0.3159801196129959
+sleep_hours,Sleep duration (h),73,0.3164823101229883
+sleep_hours,Sleep duration (h),74,0.31506555568247563
+sleep_hours,Sleep duration (h),75,0.31451917775794014
+sleep_hours,Sleep duration (h),76,0.3138487201294268
+sleep_hours,Sleep duration (h),77,0.31177980320720816
+sleep_hours,Sleep duration (h),78,0.3102751498152282
+sleep_hours,Sleep duration (h),79,0.3081308249338753
+sleep_hours,Sleep duration (h),80,0.3060325788746998
+sleep_hours,Sleep duration (h),81,0.3040671321072473
+sleep_hours,Sleep duration (h),82,0.3139491660692525
+sleep_hours,Sleep duration (h),83,0.31204693755713886
+sleep_hours,Sleep duration (h),84,0.3103340773598863
+sleep_hours,Sleep duration (h),85,0.3085348509322322
+sleep_hours,Sleep duration (h),86,0.30952292746534427
+sleep_hours,Sleep duration (h),87,0.30790499585014647
+sleep_hours,Sleep duration (h),88,0.3060773275568736
+N3_pct,N3 (%),2,1.414213562373095
+N3_pct,N3 (%),3,0.9092526395203475
+N3_pct,N3 (%),4,0.7129695293978692
+N3_pct,N3 (%),5,0.7956329282336401
+N3_pct,N3 (%),6,0.6844489809051166
+N3_pct,N3 (%),7,0.6145451057624712
+N3_pct,N3 (%),8,0.5663339682547026
+N3_pct,N3 (%),9,0.5217220814159056
+N3_pct,N3 (%),10,0.5131175431157996
+N3_pct,N3 (%),11,0.4816383197480469
+N3_pct,N3 (%),12,0.4571149317351402
+N3_pct,N3 (%),13,0.4363737389208797
+N3_pct,N3 (%),14,0.41670871795944275
+N3_pct,N3 (%),15,0.4013284017212877
+N3_pct,N3 (%),16,0.3860960915371201
+N3_pct,N3 (%),17,0.3726826936006021
+N3_pct,N3 (%),18,0.3607080638147155
+N3_pct,N3 (%),19,0.3531994279625189
+N3_pct,N3 (%),20,0.3429381572752002
+N3_pct,N3 (%),21,0.33424877199504477
+N3_pct,N3 (%),22,0.3299454848425184
+N3_pct,N3 (%),23,0.3230688729571811
+N3_pct,N3 (%),24,0.3155981051407026
+N3_pct,N3 (%),25,0.31076995022639387
+N3_pct,N3 (%),26,0.30417137087385065
+N3_pct,N3 (%),27,0.3037985723431584
+N3_pct,N3 (%),28,0.30738822088487283
+N3_pct,N3 (%),29,0.3089266257050625
+N3_pct,N3 (%),30,0.30923874882727487
+N3_pct,N3 (%),31,0.3036341859046986
+N3_pct,N3 (%),32,0.30033278443867206
+N3_pct,N3 (%),33,0.31610550432532075
+N3_pct,N3 (%),34,0.31400204289232136
+N3_pct,N3 (%),35,0.3106326573826827
+N3_pct,N3 (%),36,0.3065062485812507
+N3_pct,N3 (%),37,0.3049859895286651
+N3_pct,N3 (%),38,0.3005141388463879
+N3_pct,N3 (%),39,0.29653339053706124
+N3_pct,N3 (%),40,0.299432950333134
+N3_pct,N3 (%),41,0.29571107841631983
+N3_pct,N3 (%),42,0.305816672152936
+N3_pct,N3 (%),43,0.30347009260618213
+N3_pct,N3 (%),44,0.29999728957945687
+N3_pct,N3 (%),45,0.2974839736714508
+N3_pct,N3 (%),46,0.2938837558899925
+N3_pct,N3 (%),47,0.2905244934621802
+N3_pct,N3 (%),48,0.2883224517394049
+N3_pct,N3 (%),49,0.2869595486463355
+N3_pct,N3 (%),50,0.28672858051620714
+N3_pct,N3 (%),51,0.28425963286789907
+N3_pct,N3 (%),52,0.28157163945241837
+N3_pct,N3 (%),53,0.27885336116806225
+N3_pct,N3 (%),54,0.276021291402723
+N3_pct,N3 (%),55,0.27374454166298084
+N3_pct,N3 (%),56,0.2742320062314653
+N3_pct,N3 (%),57,0.27222041554886933
+N3_pct,N3 (%),58,0.27058221783073777
+N3_pct,N3 (%),59,0.26916408033848266
+N3_pct,N3 (%),60,0.26776139616894057
+N3_pct,N3 (%),61,0.2678927422890986
+N3_pct,N3 (%),62,0.26553732098081334
+N3_pct,N3 (%),63,0.2632752274404544
+N3_pct,N3 (%),64,0.29296399071050533
+N3_pct,N3 (%),65,0.2977622494375325
+N3_pct,N3 (%),66,0.2986994754022267
+N3_pct,N3 (%),67,0.3005942111981822
+N3_pct,N3 (%),68,0.29931027094875023
+N3_pct,N3 (%),69,0.3109643610653326
+N3_pct,N3 (%),70,0.30874536733421915
+N3_pct,N3 (%),71,0.33186680524990414
+N3_pct,N3 (%),72,0.35438886901501043
+N3_pct,N3 (%),73,0.3522970445095197
+N3_pct,N3 (%),74,0.3509405671232165
+N3_pct,N3 (%),75,0.3496465779027844
+N3_pct,N3 (%),76,0.34805957440165614
+N3_pct,N3 (%),77,0.3504887492399669
+N3_pct,N3 (%),78,0.3492923599709322
+N3_pct,N3 (%),79,0.34860277213722124
+N3_pct,N3 (%),80,0.346169793503104
+N3_pct,N3 (%),81,0.3438253786683402
+N3_pct,N3 (%),82,0.3427996541093046
+N3_pct,N3 (%),83,0.34049922184578657
+N3_pct,N3 (%),84,0.33825148769557956
+N3_pct,N3 (%),85,0.336244917353036
+N3_pct,N3 (%),86,0.3399039081943261
+N3_pct,N3 (%),87,0.3381772417792579
+N3_pct,N3 (%),88,0.3381275897064524
+wave_Vertex Sharp,Vertex Sharp count,2,1.4142135623730951
+wave_Vertex Sharp,Vertex Sharp count,3,1.0112308505451304
+wave_Vertex Sharp,Vertex Sharp count,4,0.7952365111031968
+wave_Vertex Sharp,Vertex Sharp count,5,0.6806371062556346
+wave_Vertex Sharp,Vertex Sharp count,6,0.6007995730349155
+wave_Vertex Sharp,Vertex Sharp count,7,0.5405661912016371
+wave_Vertex Sharp,Vertex Sharp count,8,0.5328981175460347
+wave_Vertex Sharp,Vertex Sharp count,9,0.49181911336588435
+wave_Vertex Sharp,Vertex Sharp count,10,0.47930135197685625
+wave_Vertex Sharp,Vertex Sharp count,11,0.4505165286628903
+wave_Vertex Sharp,Vertex Sharp count,12,0.45939406618909356
+wave_Vertex Sharp,Vertex Sharp count,13,0.5121882924334294
+wave_Vertex Sharp,Vertex Sharp count,14,0.4900609554341082
+wave_Vertex Sharp,Vertex Sharp count,15,0.4701705441354686
+wave_Vertex Sharp,Vertex Sharp count,16,0.4568778957090084
+wave_Vertex Sharp,Vertex Sharp count,17,0.4398496414730426
+wave_Vertex Sharp,Vertex Sharp count,18,0.4245755069893086
+wave_Vertex Sharp,Vertex Sharp count,19,0.4109685614206922
+wave_Vertex Sharp,Vertex Sharp count,20,0.4004934032039738
+wave_Vertex Sharp,Vertex Sharp count,21,0.38895341223425967
+wave_Vertex Sharp,Vertex Sharp count,22,0.3806647553456324
+wave_Vertex Sharp,Vertex Sharp count,23,0.37083093008136525
+wave_Vertex Sharp,Vertex Sharp count,24,0.36780406040957647
+wave_Vertex Sharp,Vertex Sharp count,25,0.3690074976892487
+wave_Vertex Sharp,Vertex Sharp count,26,0.3627635385857461
+wave_Vertex Sharp,Vertex Sharp count,27,0.35744395569342935
+wave_Vertex Sharp,Vertex Sharp count,28,0.35249520981965493
+wave_Vertex Sharp,Vertex Sharp count,29,0.35315467258496586
+wave_Vertex Sharp,Vertex Sharp count,30,0.3483424879803412
+wave_Vertex Sharp,Vertex Sharp count,31,0.34190543982068583
+wave_Vertex Sharp,Vertex Sharp count,32,0.34081410957442354
+wave_Vertex Sharp,Vertex Sharp count,33,0.3372408405427994
+wave_Vertex Sharp,Vertex Sharp count,34,0.3363124204001232
+wave_Vertex Sharp,Vertex Sharp count,35,0.3374850858463207
+wave_Vertex Sharp,Vertex Sharp count,36,0.33950094937230363
+wave_Vertex Sharp,Vertex Sharp count,37,0.38173803074187723
+wave_Vertex Sharp,Vertex Sharp count,38,0.37745666067279354
+wave_Vertex Sharp,Vertex Sharp count,39,0.3754333128657666
+wave_Vertex Sharp,Vertex Sharp count,40,0.38526586023088166
+wave_Vertex Sharp,Vertex Sharp count,41,0.38105326106735
+wave_Vertex Sharp,Vertex Sharp count,42,0.3819065062519499
+wave_Vertex Sharp,Vertex Sharp count,43,0.3769987298254559
+wave_Vertex Sharp,Vertex Sharp count,44,0.3726975859916092
+wave_Vertex Sharp,Vertex Sharp count,45,0.36824789847349787
+wave_Vertex Sharp,Vertex Sharp count,46,0.3654352282690317
+wave_Vertex Sharp,Vertex Sharp count,47,0.3623611087507948
+wave_Vertex Sharp,Vertex Sharp count,48,0.3611713420792473
+wave_Vertex Sharp,Vertex Sharp count,49,0.3572688212188795
+wave_Vertex Sharp,Vertex Sharp count,50,0.35587458278460454
+wave_Vertex Sharp,Vertex Sharp count,51,0.35191114771567494
+wave_Vertex Sharp,Vertex Sharp count,52,0.3481548809767752
+wave_Vertex Sharp,Vertex Sharp count,53,0.3445160683324851
+wave_Vertex Sharp,Vertex Sharp count,54,0.3412748894307389
+wave_Vertex Sharp,Vertex Sharp count,55,0.3385373491032023
+wave_Vertex Sharp,Vertex Sharp count,56,0.33697744153440784
+wave_Vertex Sharp,Vertex Sharp count,57,0.3339711766731156
+wave_Vertex Sharp,Vertex Sharp count,58,0.33086512233155874
+wave_Vertex Sharp,Vertex Sharp count,59,0.3277028784636712
+wave_Vertex Sharp,Vertex Sharp count,60,0.3249089668883462
+wave_Vertex Sharp,Vertex Sharp count,61,0.32334658775729547
+wave_Vertex Sharp,Vertex Sharp count,62,0.3216500565134765
+wave_Vertex Sharp,Vertex Sharp count,63,0.31959550239791673
+wave_Vertex Sharp,Vertex Sharp count,64,0.34007223437692985
+wave_Vertex Sharp,Vertex Sharp count,65,0.3543607145624937
+wave_Vertex Sharp,Vertex Sharp count,66,0.3526452298849621
+wave_Vertex Sharp,Vertex Sharp count,67,0.36880001172369514
+wave_Vertex Sharp,Vertex Sharp count,68,0.36610726596834553
+wave_Vertex Sharp,Vertex Sharp count,69,0.3733196216005488
+wave_Vertex Sharp,Vertex Sharp count,70,0.3719092866599831
+wave_Vertex Sharp,Vertex Sharp count,71,0.3929960388895477
+wave_Vertex Sharp,Vertex Sharp count,72,0.40391032823042783
+wave_Vertex Sharp,Vertex Sharp count,73,0.40225600025529706
+wave_Vertex Sharp,Vertex Sharp count,74,0.3995375818283097
+wave_Vertex Sharp,Vertex Sharp count,75,0.3986876992230062
+wave_Vertex Sharp,Vertex Sharp count,76,0.3981855551311216
+wave_Vertex Sharp,Vertex Sharp count,77,0.39532224810513306
+wave_Vertex Sharp,Vertex Sharp count,78,0.39262317219942133
+wave_Vertex Sharp,Vertex Sharp count,79,0.3897234693709416
+wave_Vertex Sharp,Vertex Sharp count,80,0.3873627997814376
+wave_Vertex Sharp,Vertex Sharp count,81,0.38482208742829455
+wave_Vertex Sharp,Vertex Sharp count,82,0.386228953959929
+wave_Vertex Sharp,Vertex Sharp count,83,0.3835344609316956
+wave_Vertex Sharp,Vertex Sharp count,84,0.3808881277679836
+wave_Vertex Sharp,Vertex Sharp count,85,0.3787539079849807
+wave_Vertex Sharp,Vertex Sharp count,86,0.39229740397613555
+wave_Vertex Sharp,Vertex Sharp count,87,0.3899291371296897
+wave_Vertex Sharp,Vertex Sharp count,88,0.3873621987624729
+wave_Slow wave,Slow-wave count,2,1.414213562373095
+wave_Slow wave,Slow-wave count,3,0.8704387251225356
+wave_Slow wave,Slow-wave count,4,0.6848466093806255
+wave_Slow wave,Slow-wave count,5,0.6705455967812808
+wave_Slow wave,Slow-wave count,6,0.6019933740534942
+wave_Slow wave,Slow-wave count,7,0.5443708370360387
+wave_Slow wave,Slow-wave count,8,0.4982567631628663
+wave_Slow wave,Slow-wave count,9,0.4628422234937054
+wave_Slow wave,Slow-wave count,10,0.43487767234080926
+wave_Slow wave,Slow-wave count,11,0.41366460826889506
+wave_Slow wave,Slow-wave count,12,0.4166098466922723
+wave_Slow wave,Slow-wave count,13,0.4123396496124871
+wave_Slow wave,Slow-wave count,14,0.39815134835376914
+wave_Slow wave,Slow-wave count,15,0.383463549300789
+wave_Slow wave,Slow-wave count,16,0.36891294323529017
+wave_Slow wave,Slow-wave count,17,0.36167814611430976
+wave_Slow wave,Slow-wave count,18,0.3506191289711217
+wave_Slow wave,Slow-wave count,19,0.3397463361177968
+wave_Slow wave,Slow-wave count,20,0.3302729083256978
+wave_Slow wave,Slow-wave count,21,0.3215769865636839
+wave_Slow wave,Slow-wave count,22,0.31546598995320463
+wave_Slow wave,Slow-wave count,23,0.31302883632890316
+wave_Slow wave,Slow-wave count,24,0.3056150433355164
+wave_Slow wave,Slow-wave count,25,0.30067943891031873
+wave_Slow wave,Slow-wave count,26,0.29415176020842526
+wave_Slow wave,Slow-wave count,27,0.2948570825767656
+wave_Slow wave,Slow-wave count,28,0.28911492027309527
+wave_Slow wave,Slow-wave count,29,0.29487881670718663
+wave_Slow wave,Slow-wave count,30,0.2946612360929943
+wave_Slow wave,Slow-wave count,31,0.2899375767526736
+wave_Slow wave,Slow-wave count,32,0.2901530352898277
+wave_Slow wave,Slow-wave count,33,0.29957371221727375
+wave_Slow wave,Slow-wave count,34,0.29509146623326366
+wave_Slow wave,Slow-wave count,35,0.29043588593384256
+wave_Slow wave,Slow-wave count,36,0.28653512667496517
+wave_Slow wave,Slow-wave count,37,0.31024456356093205
+wave_Slow wave,Slow-wave count,38,0.3062288732057393
+wave_Slow wave,Slow-wave count,39,0.30259876015708953
+wave_Slow wave,Slow-wave count,40,0.31013870966047263
+wave_Slow wave,Slow-wave count,41,0.3069312208575054
+wave_Slow wave,Slow-wave count,42,0.3232655564403925
+wave_Slow wave,Slow-wave count,43,0.319775083198509
+wave_Slow wave,Slow-wave count,44,0.31606195320318364
+wave_Slow wave,Slow-wave count,45,0.3123337599286169
+wave_Slow wave,Slow-wave count,46,0.3101425877182364
+wave_Slow wave,Slow-wave count,47,0.30988253343231387
+wave_Slow wave,Slow-wave count,48,0.30653234104865423
+wave_Slow wave,Slow-wave count,49,0.3160551083289418
+wave_Slow wave,Slow-wave count,50,0.3158714148310909
+wave_Slow wave,Slow-wave count,51,0.31242823182670476
+wave_Slow wave,Slow-wave count,52,0.30948416128074424
+wave_Slow wave,Slow-wave count,53,0.30623297263103805
+wave_Slow wave,Slow-wave count,54,0.3041972551996897
+wave_Slow wave,Slow-wave count,55,0.3017259781358479
+wave_Slow wave,Slow-wave count,56,0.2995403006940893
+wave_Slow wave,Slow-wave count,57,0.2969487767942593
+wave_Slow wave,Slow-wave count,58,0.2941271693935661
+wave_Slow wave,Slow-wave count,59,0.29299737502216117
+wave_Slow wave,Slow-wave count,60,0.2915409294762412
+wave_Slow wave,Slow-wave count,61,0.2931667997415867
+wave_Slow wave,Slow-wave count,62,0.29092406174215485
+wave_Slow wave,Slow-wave count,63,0.2883794151416292
+wave_Slow wave,Slow-wave count,64,0.316654001966745
+wave_Slow wave,Slow-wave count,65,0.33593252257414025
+wave_Slow wave,Slow-wave count,66,0.3387243021487468
+wave_Slow wave,Slow-wave count,67,0.3578881352480116
+wave_Slow wave,Slow-wave count,68,0.355402286970498
+wave_Slow wave,Slow-wave count,69,0.36714973943987217
+wave_Slow wave,Slow-wave count,70,0.3683059833293134
+wave_Slow wave,Slow-wave count,71,0.38725671601891865
+wave_Slow wave,Slow-wave count,72,0.4050784134330435
+wave_Slow wave,Slow-wave count,73,0.40479722402392143
+wave_Slow wave,Slow-wave count,74,0.4031963015545759
+wave_Slow wave,Slow-wave count,75,0.400374505715093
+wave_Slow wave,Slow-wave count,76,0.4007028799546666
+wave_Slow wave,Slow-wave count,77,0.3990366758998295
+wave_Slow wave,Slow-wave count,78,0.3974458946048394
+wave_Slow wave,Slow-wave count,79,0.39520040174064197
+wave_Slow wave,Slow-wave count,80,0.39245254582583206
+wave_Slow wave,Slow-wave count,81,0.39001004401795986
+wave_Slow wave,Slow-wave count,82,0.40345835394174007
+wave_Slow wave,Slow-wave count,83,0.40078319034261206
+wave_Slow wave,Slow-wave count,84,0.3980438997737102
+wave_Slow wave,Slow-wave count,85,0.39604158341647777
+wave_Slow wave,Slow-wave count,86,0.39637683186999495
+wave_Slow wave,Slow-wave count,87,0.3961302217962952
+wave_Slow wave,Slow-wave count,88,0.39420472957287095
+wave_Spindle,Spindle count,2,1.414213562373095
+wave_Spindle,Spindle count,3,1.044848801581401
+wave_Spindle,Spindle count,4,0.7965299751410171
+wave_Spindle,Spindle count,5,0.7200148803912579
+wave_Spindle,Spindle count,6,0.6235543023666822
+wave_Spindle,Spindle count,7,0.5796799046049014
+wave_Spindle,Spindle count,8,0.600561070690686
+wave_Spindle,Spindle count,9,0.5531506610657
+wave_Spindle,Spindle count,10,0.5186461921170117
+wave_Spindle,Spindle count,11,0.4912277427280178
+wave_Spindle,Spindle count,12,0.4920681258984212
+wave_Spindle,Spindle count,13,0.5011161129999605
+wave_Spindle,Spindle count,14,0.4785879356621616
+wave_Spindle,Spindle count,15,0.45816650640404294
+wave_Spindle,Spindle count,16,0.43996141098853037
+wave_Spindle,Spindle count,17,0.4248042385014982
+wave_Spindle,Spindle count,18,0.4111625271758275
+wave_Spindle,Spindle count,19,0.40519992346552247
+wave_Spindle,Spindle count,20,0.39486064924762493
+wave_Spindle,Spindle count,21,0.38603448565764603
+wave_Spindle,Spindle count,22,0.377381544287516
+wave_Spindle,Spindle count,23,0.36970031832253547
+wave_Spindle,Spindle count,24,0.3606242362193687
+wave_Spindle,Spindle count,25,0.3539628566823137
+wave_Spindle,Spindle count,26,0.3568396661104611
+wave_Spindle,Spindle count,27,0.35075584238146734
+wave_Spindle,Spindle count,28,0.34383599454865793
+wave_Spindle,Spindle count,29,0.34460390509072847
+wave_Spindle,Spindle count,30,0.3395339178306962
+wave_Spindle,Spindle count,31,0.3333302268082566
+wave_Spindle,Spindle count,32,0.3442766581158935
+wave_Spindle,Spindle count,33,0.33905590476084824
+wave_Spindle,Spindle count,34,0.34011387460761155
+wave_Spindle,Spindle count,35,0.3345667188398608
+wave_Spindle,Spindle count,36,0.3611027445652838
+wave_Spindle,Spindle count,37,0.3985946315896801
+wave_Spindle,Spindle count,38,0.4197985571898682
+wave_Spindle,Spindle count,39,0.4239053579282184
+wave_Spindle,Spindle count,40,0.4254915542740896
+wave_Spindle,Spindle count,41,0.42131120389135984
+wave_Spindle,Spindle count,42,0.41802647156894707
+wave_Spindle,Spindle count,43,0.4122555658353192
+wave_Spindle,Spindle count,44,0.4067888164052011
+wave_Spindle,Spindle count,45,0.401487642661008
+wave_Spindle,Spindle count,46,0.39648664215865254
+wave_Spindle,Spindle count,47,0.39166113971018446
+wave_Spindle,Spindle count,48,0.39022352207171135
+wave_Spindle,Spindle count,49,0.4084791516272723
+wave_Spindle,Spindle count,50,0.40364502335920527
+wave_Spindle,Spindle count,51,0.3991109206153994
+wave_Spindle,Spindle count,52,0.3947240353958927
+wave_Spindle,Spindle count,53,0.3907062713943314
+wave_Spindle,Spindle count,54,0.3871529652026545
+wave_Spindle,Spindle count,55,0.38367901032564705
+wave_Spindle,Spindle count,56,0.3827477907444917
+wave_Spindle,Spindle count,57,0.3788430700359917
+wave_Spindle,Spindle count,58,0.3753753041626055
+wave_Spindle,Spindle count,59,0.37276465181050894
+wave_Spindle,Spindle count,60,0.36955923079296543
+wave_Spindle,Spindle count,61,0.3667547831055913
+wave_Spindle,Spindle count,62,0.36347479300266733
+wave_Spindle,Spindle count,63,0.36076632271844417
+wave_Spindle,Spindle count,64,0.3848353985147168
+wave_Spindle,Spindle count,65,0.3957166187466312
+wave_Spindle,Spindle count,66,0.39316871633581096
+wave_Spindle,Spindle count,67,0.41067604373759165
+wave_Spindle,Spindle count,68,0.41437582958562286
+wave_Spindle,Spindle count,69,0.41389556524856197
+wave_Spindle,Spindle count,70,0.4122252549429925
+wave_Spindle,Spindle count,71,0.43198565714594095
+wave_Spindle,Spindle count,72,0.4463926409018646
+wave_Spindle,Spindle count,73,0.44286098170210747
+wave_Spindle,Spindle count,74,0.4409392727468599
+wave_Spindle,Spindle count,75,0.44065201555270683
+wave_Spindle,Spindle count,76,0.4432016225489566
+wave_Spindle,Spindle count,77,0.441191849451148
+wave_Spindle,Spindle count,78,0.43858307281400083
+wave_Spindle,Spindle count,79,0.43697630249640257
+wave_Spindle,Spindle count,80,0.4338422123424907
+wave_Spindle,Spindle count,81,0.43247387277385413
+wave_Spindle,Spindle count,82,0.44200428205606995
+wave_Spindle,Spindle count,83,0.43994218712672195
+wave_Spindle,Spindle count,84,0.4368948412851941
+wave_Spindle,Spindle count,85,0.434831282863358
+wave_Spindle,Spindle count,86,0.4472764039234451
+wave_Spindle,Spindle count,87,0.44880176701685504
+wave_Spindle,Spindle count,88,0.44807804967891984
+N1_pct,N1 (%),2,0.07757114377870883
+N1_pct,N1 (%),3,0.11155592132990345
+N1_pct,N1 (%),4,0.11853368912211779
+N1_pct,N1 (%),5,0.18527229336022516
+N1_pct,N1 (%),6,0.17229970497991903
+N1_pct,N1 (%),7,0.2712072995633138
+N1_pct,N1 (%),8,0.25141961195696577
+N1_pct,N1 (%),9,0.31059290736264555
+N1_pct,N1 (%),10,0.3814158797885585
+N1_pct,N1 (%),11,0.3917194746174002
+N1_pct,N1 (%),12,0.3747444278059709
+N1_pct,N1 (%),13,0.38864846419423943
+N1_pct,N1 (%),14,0.37233219760999375
+N1_pct,N1 (%),15,0.36277210382757674
+N1_pct,N1 (%),16,0.3592852551581305
+N1_pct,N1 (%),17,0.35103814661949917
+N1_pct,N1 (%),18,0.3777545651345204
+N1_pct,N1 (%),19,0.36642357382834484
+N1_pct,N1 (%),20,0.36175576234145856
+N1_pct,N1 (%),21,0.3607200642390961
+N1_pct,N1 (%),22,0.370237746795624
+N1_pct,N1 (%),23,0.37009774487287217
+N1_pct,N1 (%),24,0.36593958524743025
+N1_pct,N1 (%),25,0.35735024969293144
+N1_pct,N1 (%),26,0.35194495343404764
+N1_pct,N1 (%),27,0.3443939916024749
+N1_pct,N1 (%),28,0.3372807072726647
+N1_pct,N1 (%),29,0.3308060726138518
+N1_pct,N1 (%),30,0.3314812127146236
+N1_pct,N1 (%),31,0.33265367399741225
+N1_pct,N1 (%),32,0.3387741510311036
+N1_pct,N1 (%),33,0.3339621162309228
+N1_pct,N1 (%),34,0.3367606679102313
+N1_pct,N1 (%),35,0.33891560125568976
+N1_pct,N1 (%),36,0.33430327838699303
+N1_pct,N1 (%),37,0.3387042082281773
+N1_pct,N1 (%),38,0.33829924572453784
+N1_pct,N1 (%),39,0.3433822308836446
+N1_pct,N1 (%),40,0.3404741236056117
+N1_pct,N1 (%),41,0.3359094577568038
+N1_pct,N1 (%),42,0.3314100928042796
+N1_pct,N1 (%),43,0.3289622899457602
+N1_pct,N1 (%),44,0.3256212318585416
+N1_pct,N1 (%),45,0.32617994668448563
+N1_pct,N1 (%),46,0.3248855052778584
+N1_pct,N1 (%),47,0.3215867626735668
+N1_pct,N1 (%),48,0.33411233929176903
+N1_pct,N1 (%),49,0.34310218292037525
+N1_pct,N1 (%),50,0.34523685265833975
+N1_pct,N1 (%),51,0.34545403496448385
+N1_pct,N1 (%),52,0.3437812346846991
+N1_pct,N1 (%),53,0.34009822639827164
+N1_pct,N1 (%),54,0.3380522174252881
+N1_pct,N1 (%),55,0.3387696561560212
+N1_pct,N1 (%),56,0.3367563123206988
+N1_pct,N1 (%),57,0.3369488952711501
+N1_pct,N1 (%),58,0.34499009267992187
+N1_pct,N1 (%),59,0.3422720643165301
+N1_pct,N1 (%),60,0.3488762056312841
+N1_pct,N1 (%),61,0.34662433653285635
+N1_pct,N1 (%),62,0.3453404405247798
+N1_pct,N1 (%),63,0.3422556466171019
+N1_pct,N1 (%),64,0.34790479420859793
+N1_pct,N1 (%),65,0.3593651979815935
+N1_pct,N1 (%),66,0.3656495672621561
+N1_pct,N1 (%),67,0.36612123800058866
+N1_pct,N1 (%),68,0.36707208130248703
+N1_pct,N1 (%),69,0.3681648621537711
+N1_pct,N1 (%),70,0.36912171887037104
+N1_pct,N1 (%),71,0.3897441243366974
+N1_pct,N1 (%),72,0.46270440977336913
+N1_pct,N1 (%),73,0.45932494748760255
+N1_pct,N1 (%),74,0.4615046650021541
+N1_pct,N1 (%),75,0.4679326959903425
+N1_pct,N1 (%),76,0.46414718856714277
+N1_pct,N1 (%),77,0.46725134600116786
+N1_pct,N1 (%),78,0.46403095228650676
+N1_pct,N1 (%),79,0.46063479099524957
+N1_pct,N1 (%),80,0.4609683039226592
+N1_pct,N1 (%),81,0.45794875944412616
+N1_pct,N1 (%),82,0.4545418594183677
+N1_pct,N1 (%),83,0.4566650556020685
+N1_pct,N1 (%),84,0.4584356403856242
+N1_pct,N1 (%),85,0.4599435608503358
+N1_pct,N1 (%),86,0.46620997517721685
+N1_pct,N1 (%),87,0.4637525943859902
+N1_pct,N1 (%),88,0.4694114275050923
+wave_K-complex,K-complex count,2,1.4142135623730951
+wave_K-complex,K-complex count,3,0.8660254037844388
+wave_K-complex,K-complex count,4,0.6784150009988332
+wave_K-complex,K-complex count,5,0.7885079528239818
+wave_K-complex,K-complex count,6,0.6781326902444914
+wave_K-complex,K-complex count,7,0.6046871348099334
+wave_K-complex,K-complex count,8,0.5834987765096864
+wave_K-complex,K-complex count,9,0.5554403933927068
+wave_K-complex,K-complex count,10,0.5256734004980782
+wave_K-complex,K-complex count,11,0.505041795660034
+wave_K-complex,K-complex count,12,0.5641522344177646
+wave_K-complex,K-complex count,13,0.6416134257258813
+wave_K-complex,K-complex count,14,0.6130094409164837
+wave_K-complex,K-complex count,15,0.6069257893791128
+wave_K-complex,K-complex count,16,0.5901393816683634
+wave_K-complex,K-complex count,17,0.573834288101427
+wave_K-complex,K-complex count,18,0.5578843152417062
+wave_K-complex,K-complex count,19,0.5474530126845533
+wave_K-complex,K-complex count,20,0.5307054390341015
+wave_K-complex,K-complex count,21,0.5151409925588653
+wave_K-complex,K-complex count,22,0.5013427535479317
+wave_K-complex,K-complex count,23,0.492310219249407
+wave_K-complex,K-complex count,24,0.47943676004564584
+wave_K-complex,K-complex count,25,0.4741652816207992
+wave_K-complex,K-complex count,26,0.4635089755564684
+wave_K-complex,K-complex count,27,0.45325763485898113
+wave_K-complex,K-complex count,28,0.44336093288292006
+wave_K-complex,K-complex count,29,0.4697823612715977
+wave_K-complex,K-complex count,30,0.47091411492518975
+wave_K-complex,K-complex count,31,0.46295358524992647
+wave_K-complex,K-complex count,32,0.45442920961964395
+wave_K-complex,K-complex count,33,0.46725323845634403
+wave_K-complex,K-complex count,34,0.4587472586122608
+wave_K-complex,K-complex count,35,0.45069608743302975
+wave_K-complex,K-complex count,36,0.4542682158746451
+wave_K-complex,K-complex count,37,0.484767678887175
+wave_K-complex,K-complex count,38,0.4775947862940237
+wave_K-complex,K-complex count,39,0.4716117086413817
+wave_K-complex,K-complex count,40,0.47070359828332925
+wave_K-complex,K-complex count,41,0.46970309771173535
+wave_K-complex,K-complex count,42,0.4641230289731883
+wave_K-complex,K-complex count,43,0.4587373518571451
+wave_K-complex,K-complex count,44,0.46091063190014414
+wave_K-complex,K-complex count,45,0.4545954961158535
+wave_K-complex,K-complex count,46,0.4491515942246224
+wave_K-complex,K-complex count,47,0.44394451885332165
+wave_K-complex,K-complex count,48,0.43891403030521403
+wave_K-complex,K-complex count,49,0.4336193460077506
+wave_K-complex,K-complex count,50,0.43065346053183673
+wave_K-complex,K-complex count,51,0.427741160048925
+wave_K-complex,K-complex count,52,0.42300328009431254
+wave_K-complex,K-complex count,53,0.4206285713806522
+wave_K-complex,K-complex count,54,0.41609553914969793
+wave_K-complex,K-complex count,55,0.4128455804837253
+wave_K-complex,K-complex count,56,0.4084653813935756
+wave_K-complex,K-complex count,57,0.40434896210026705
+wave_K-complex,K-complex count,58,0.40134833847660384
+wave_K-complex,K-complex count,59,0.40201785757370556
+wave_K-complex,K-complex count,60,0.3981865264484725
+wave_K-complex,K-complex count,61,0.39435098261676
+wave_K-complex,K-complex count,62,0.39112930910369487
+wave_K-complex,K-complex count,63,0.3876158077222355
+wave_K-complex,K-complex count,64,0.4073648926413897
+wave_K-complex,K-complex count,65,0.42303919483016256
+wave_K-complex,K-complex count,66,0.42097527530127893
+wave_K-complex,K-complex count,67,0.43580567396668074
+wave_K-complex,K-complex count,68,0.43292637147945523
+wave_K-complex,K-complex count,69,0.43971814745649607
+wave_K-complex,K-complex count,70,0.43592757435976426
+wave_K-complex,K-complex count,71,0.45519014132652763
+wave_K-complex,K-complex count,72,0.4707916070067869
+wave_K-complex,K-complex count,73,0.4702499150313063
+wave_K-complex,K-complex count,74,0.46666870754348255
+wave_K-complex,K-complex count,75,0.47040571846317797
+wave_K-complex,K-complex count,76,0.4710014592849583
+wave_K-complex,K-complex count,77,0.46935255252180463
+wave_K-complex,K-complex count,78,0.46632087331017374
+wave_K-complex,K-complex count,79,0.4656893876838169
+wave_K-complex,K-complex count,80,0.4621464212184494
+wave_K-complex,K-complex count,81,0.45983805636151115
+wave_K-complex,K-complex count,82,0.46036211538225646
+wave_K-complex,K-complex count,83,0.4575352461188058
+wave_K-complex,K-complex count,84,0.4547970319328259
+wave_K-complex,K-complex count,85,0.46146995680155256
+wave_K-complex,K-complex count,86,0.4767946739304608
+wave_K-complex,K-complex count,87,0.4782544249756894
+wave_K-complex,K-complex count,88,0.47589016815760116
+R_pct,REM (%),2,1.4142135623730951
+R_pct,REM (%),3,1.3948944830498242
+R_pct,REM (%),4,1.0083840579985965
+R_pct,REM (%),5,0.8344981165316963
+R_pct,REM (%),6,0.8088419534781166
+R_pct,REM (%),7,1.0399000687640623
+R_pct,REM (%),8,0.9385602063989624
+R_pct,REM (%),9,0.845775564379313
+R_pct,REM (%),10,0.7886633351616619
+R_pct,REM (%),11,0.7415673851036695
+R_pct,REM (%),12,0.6978923829427136
+R_pct,REM (%),13,0.730855349287313
+R_pct,REM (%),14,0.7023103651308008
+R_pct,REM (%),15,0.6668770605112075
+R_pct,REM (%),16,0.6376288365567646
+R_pct,REM (%),17,0.6172286871097437
+R_pct,REM (%),18,0.5929289418169966
+R_pct,REM (%),19,0.5712851622934993
+R_pct,REM (%),20,0.5521445097576646
+R_pct,REM (%),21,0.5373737472516914
+R_pct,REM (%),22,0.5334427473910806
+R_pct,REM (%),23,0.5271680450242568
+R_pct,REM (%),24,0.5366099106324945
+R_pct,REM (%),25,0.5230814241768129
+R_pct,REM (%),26,0.5213945230757789
+R_pct,REM (%),27,0.5254025565586201
+R_pct,REM (%),28,0.5187453582589884
+R_pct,REM (%),29,0.5319049534628897
+R_pct,REM (%),30,0.5802078055263241
+R_pct,REM (%),31,0.5773085519489151
+R_pct,REM (%),32,0.5692979221083954
+R_pct,REM (%),33,0.5746031675535181
+R_pct,REM (%),34,0.5732621839942039
+R_pct,REM (%),35,0.5626257495502641
+R_pct,REM (%),36,0.5560547327380724
+R_pct,REM (%),37,0.5514017440926677
+R_pct,REM (%),38,0.547146918544528
+R_pct,REM (%),39,0.5379904378426
+R_pct,REM (%),40,0.5307470633931218
+R_pct,REM (%),41,0.5224028675763769
+R_pct,REM (%),42,0.514703477478399
+R_pct,REM (%),43,0.507073708534862
+R_pct,REM (%),44,0.5001393149884995
+R_pct,REM (%),45,0.4932854876332766
+R_pct,REM (%),46,0.4873050650554576
+R_pct,REM (%),47,0.4881369347806903
+R_pct,REM (%),48,0.4863064747482906
+R_pct,REM (%),49,0.48237591337731756
+R_pct,REM (%),50,0.47950662623277435
+R_pct,REM (%),51,0.47561421622491856
+R_pct,REM (%),52,0.4721269290837136
+R_pct,REM (%),53,0.46714767850791344
+R_pct,REM (%),54,0.46306716544418025
+R_pct,REM (%),55,0.4579942165165321
+R_pct,REM (%),56,0.45304541030990897
+R_pct,REM (%),57,0.4501238332675873
+R_pct,REM (%),58,0.44637059456526246
+R_pct,REM (%),59,0.44178671298974354
+R_pct,REM (%),60,0.4412675705347788
+R_pct,REM (%),61,0.4414754100585528
+R_pct,REM (%),62,0.43948785927643985
+R_pct,REM (%),63,0.43605289332663044
+R_pct,REM (%),64,0.45742382538549414
+R_pct,REM (%),65,0.4735100847072088
+R_pct,REM (%),66,0.4700522342294075
+R_pct,REM (%),67,0.4895165050163902
+R_pct,REM (%),68,0.48502531093299617
+R_pct,REM (%),69,0.4827691340741748
+R_pct,REM (%),70,0.4810244584575757
+R_pct,REM (%),71,0.4921787053849214
+R_pct,REM (%),72,0.5038760792290854
+R_pct,REM (%),73,0.5010794554788355
+R_pct,REM (%),74,0.5043830430510067
+R_pct,REM (%),75,0.5007931060110427
+R_pct,REM (%),76,0.498597642541213
+R_pct,REM (%),77,0.4962255574906741
+R_pct,REM (%),78,0.4942995383600052
+R_pct,REM (%),79,0.4962486669669007
+R_pct,REM (%),80,0.4938997053097295
+R_pct,REM (%),81,0.49158552514288933
+R_pct,REM (%),82,0.4879390383624973
+R_pct,REM (%),83,0.4855254505777783
+R_pct,REM (%),84,0.4836330225550416
+R_pct,REM (%),85,0.4880471760951557
+R_pct,REM (%),86,0.4877755092911406
+R_pct,REM (%),87,0.4845167779579219
+R_pct,REM (%),88,0.4842527405090168
+wave_Sawtooth,Sawtooth count,2,1.4142135623730951
+wave_Sawtooth,Sawtooth count,3,0.8899934977150845
+wave_Sawtooth,Sawtooth count,4,0.6829936768317539
+wave_Sawtooth,Sawtooth count,5,0.6298370290768059
+wave_Sawtooth,Sawtooth count,6,0.6480903815301267
+wave_Sawtooth,Sawtooth count,7,0.616357778883505
+wave_Sawtooth,Sawtooth count,8,0.5621532110345147
+wave_Sawtooth,Sawtooth count,9,0.5242926452863871
+wave_Sawtooth,Sawtooth count,10,0.489123644495622
+wave_Sawtooth,Sawtooth count,11,0.46074239224029184
+wave_Sawtooth,Sawtooth count,12,0.4790594327341397
+wave_Sawtooth,Sawtooth count,13,0.545887201116401
+wave_Sawtooth,Sawtooth count,14,0.5195859866822347
+wave_Sawtooth,Sawtooth count,15,0.4979542044810542
+wave_Sawtooth,Sawtooth count,16,0.4827176650663718
+wave_Sawtooth,Sawtooth count,17,0.47484885900749146
+wave_Sawtooth,Sawtooth count,18,0.4610889516680416
+wave_Sawtooth,Sawtooth count,19,0.45186900216435
+wave_Sawtooth,Sawtooth count,20,0.44141000571600736
+wave_Sawtooth,Sawtooth count,21,0.4382286083901249
+wave_Sawtooth,Sawtooth count,22,0.4262029364340629
+wave_Sawtooth,Sawtooth count,23,0.422236933305889
+wave_Sawtooth,Sawtooth count,24,0.4122930499334695
+wave_Sawtooth,Sawtooth count,25,0.4027916807391078
+wave_Sawtooth,Sawtooth count,26,0.40499736882370113
+wave_Sawtooth,Sawtooth count,27,0.40126765717683405
+wave_Sawtooth,Sawtooth count,28,0.3989578823174468
+wave_Sawtooth,Sawtooth count,29,0.4081148779805698
+wave_Sawtooth,Sawtooth count,30,0.40681590488868435
+wave_Sawtooth,Sawtooth count,31,0.3998711273621767
+wave_Sawtooth,Sawtooth count,32,0.39249502566046945
+wave_Sawtooth,Sawtooth count,33,0.39264874468051897
+wave_Sawtooth,Sawtooth count,34,0.3858294574067568
+wave_Sawtooth,Sawtooth count,35,0.3821263692400095
+wave_Sawtooth,Sawtooth count,36,0.3839558303679411
+wave_Sawtooth,Sawtooth count,37,0.4238689389159323
+wave_Sawtooth,Sawtooth count,38,0.4220555942975782
+wave_Sawtooth,Sawtooth count,39,0.41802367858776607
+wave_Sawtooth,Sawtooth count,40,0.4205918168661848
+wave_Sawtooth,Sawtooth count,41,0.4146187257270748
+wave_Sawtooth,Sawtooth count,42,0.4105605924369831
+wave_Sawtooth,Sawtooth count,43,0.408246294505696
+wave_Sawtooth,Sawtooth count,44,0.41035806317146933
+wave_Sawtooth,Sawtooth count,45,0.4373099073479888
+wave_Sawtooth,Sawtooth count,46,0.4357620124403412
+wave_Sawtooth,Sawtooth count,47,0.43407107318200455
+wave_Sawtooth,Sawtooth count,48,0.4289436732817703
+wave_Sawtooth,Sawtooth count,49,0.4511958127981518
+wave_Sawtooth,Sawtooth count,50,0.4458561735750833
+wave_Sawtooth,Sawtooth count,51,0.4406112770515622
+wave_Sawtooth,Sawtooth count,52,0.4362491724307869
+wave_Sawtooth,Sawtooth count,53,0.4319935350210383
+wave_Sawtooth,Sawtooth count,54,0.42945036878523496
+wave_Sawtooth,Sawtooth count,55,0.42541447817807865
+wave_Sawtooth,Sawtooth count,56,0.42468818083027055
+wave_Sawtooth,Sawtooth count,57,0.42052929572085457
+wave_Sawtooth,Sawtooth count,58,0.4162432007150028
+wave_Sawtooth,Sawtooth count,59,0.41204702543225147
+wave_Sawtooth,Sawtooth count,60,0.408278397989569
+wave_Sawtooth,Sawtooth count,61,0.4043241900903325
+wave_Sawtooth,Sawtooth count,62,0.40069004592382657
+wave_Sawtooth,Sawtooth count,63,0.39718369282710536
+wave_Sawtooth,Sawtooth count,64,0.41987593546328905
+wave_Sawtooth,Sawtooth count,65,0.4302119896197745
+wave_Sawtooth,Sawtooth count,66,0.4464788266995692
+wave_Sawtooth,Sawtooth count,67,0.46080467968199673
+wave_Sawtooth,Sawtooth count,68,0.46070773803196785
+wave_Sawtooth,Sawtooth count,69,0.46832441171147066
+wave_Sawtooth,Sawtooth count,70,0.4717257593462295
+wave_Sawtooth,Sawtooth count,71,0.4900488314422152
+wave_Sawtooth,Sawtooth count,72,0.5041775357443383
+wave_Sawtooth,Sawtooth count,73,0.5104091192424546
+wave_Sawtooth,Sawtooth count,74,0.5224395090606178
+wave_Sawtooth,Sawtooth count,75,0.5181913864395246
+wave_Sawtooth,Sawtooth count,76,0.5165291580214636
+wave_Sawtooth,Sawtooth count,77,0.5127198542857404
+wave_Sawtooth,Sawtooth count,78,0.5090377980133329
+wave_Sawtooth,Sawtooth count,79,0.5050144279362633
+wave_Sawtooth,Sawtooth count,80,0.5022407072636501
+wave_Sawtooth,Sawtooth count,81,0.4996862145712806
+wave_Sawtooth,Sawtooth count,82,0.5046510020292044
+wave_Sawtooth,Sawtooth count,83,0.5010812476569441
+wave_Sawtooth,Sawtooth count,84,0.4986521740362827
+wave_Sawtooth,Sawtooth count,85,0.49703141745744406
+wave_Sawtooth,Sawtooth count,86,0.5092717022328508
+wave_Sawtooth,Sawtooth count,87,0.5115054285738824
+wave_Sawtooth,Sawtooth count,88,0.50826389000434
+wave_Arousal,Arousal count,2,0.9590055802710862
+wave_Arousal,Arousal count,3,1.0351732314610333
+wave_Arousal,Arousal count,4,0.9300435428272383
+wave_Arousal,Arousal count,5,0.7737214153111498
+wave_Arousal,Arousal count,6,0.7613140051071181
+wave_Arousal,Arousal count,7,0.7237381389050301
+wave_Arousal,Arousal count,8,0.7010653428547859
+wave_Arousal,Arousal count,9,0.7350767669786827
+wave_Arousal,Arousal count,10,0.702411492960606
+wave_Arousal,Arousal count,11,0.6980972756485666
+wave_Arousal,Arousal count,12,0.7094357924154117
+wave_Arousal,Arousal count,13,0.6676964488123014
+wave_Arousal,Arousal count,14,0.6567431822323287
+wave_Arousal,Arousal count,15,0.6655446180775351
+wave_Arousal,Arousal count,16,0.6796774054684922
+wave_Arousal,Arousal count,17,0.6793268008585905
+wave_Arousal,Arousal count,18,0.6773826562206396
+wave_Arousal,Arousal count,19,0.6792136151014512
+wave_Arousal,Arousal count,20,0.6844027093640472
+wave_Arousal,Arousal count,21,0.6965028204931413
+wave_Arousal,Arousal count,22,0.706088819245617
+wave_Arousal,Arousal count,23,0.7190931718256631
+wave_Arousal,Arousal count,24,0.7213383866595144
+wave_Arousal,Arousal count,25,0.7133565213010457
+wave_Arousal,Arousal count,26,0.7191393352641562
+wave_Arousal,Arousal count,27,0.7259403075661807
+wave_Arousal,Arousal count,28,0.7229944145617117
+wave_Arousal,Arousal count,29,0.73472937318781
+wave_Arousal,Arousal count,30,0.7235710140943079
+wave_Arousal,Arousal count,31,0.716501590702469
+wave_Arousal,Arousal count,32,0.7119601874048864
+wave_Arousal,Arousal count,33,0.7053809030858915
+wave_Arousal,Arousal count,34,0.6924912047772849
+wave_Arousal,Arousal count,35,0.6998278584796762
+wave_Arousal,Arousal count,36,0.6962776416160427
+wave_Arousal,Arousal count,37,0.7110934905334363
+wave_Arousal,Arousal count,38,0.6981485467034411
+wave_Arousal,Arousal count,39,0.6868632933065307
+wave_Arousal,Arousal count,40,0.7018932339579462
+wave_Arousal,Arousal count,41,0.6998033685067171
+wave_Arousal,Arousal count,42,0.7098325669647774
+wave_Arousal,Arousal count,43,0.6996173211315385
+wave_Arousal,Arousal count,44,0.6961576101833934
+wave_Arousal,Arousal count,45,0.6872858395507798
+wave_Arousal,Arousal count,46,0.6808612166923577
+wave_Arousal,Arousal count,47,0.6770404599097517
+wave_Arousal,Arousal count,48,0.6712181189115363
+wave_Arousal,Arousal count,49,0.6692553925891395
+wave_Arousal,Arousal count,50,0.6597090951381547
+wave_Arousal,Arousal count,51,0.6608863621697977
+wave_Arousal,Arousal count,52,0.6557717447425454
+wave_Arousal,Arousal count,53,0.655517187174042
+wave_Arousal,Arousal count,54,0.6467838533386635
+wave_Arousal,Arousal count,55,0.6421575928797568
+wave_Arousal,Arousal count,56,0.6344950901748823
+wave_Arousal,Arousal count,57,0.6341612365639178
+wave_Arousal,Arousal count,58,0.6287578986940368
+wave_Arousal,Arousal count,59,0.6266253014796808
+wave_Arousal,Arousal count,60,0.6262123997069268
+wave_Arousal,Arousal count,61,0.623192840692056
+wave_Arousal,Arousal count,62,0.619123617093369
+wave_Arousal,Arousal count,63,0.616692480320129
+wave_Arousal,Arousal count,64,0.6196217951357023
+wave_Arousal,Arousal count,65,0.6162949985854927
+wave_Arousal,Arousal count,66,0.6165887464717773
+wave_Arousal,Arousal count,67,0.618313582634431
+wave_Arousal,Arousal count,68,0.6218095198607503
+wave_Arousal,Arousal count,69,0.6171133346924224
+wave_Arousal,Arousal count,70,0.6137941560733261
+wave_Arousal,Arousal count,71,0.7800209397656049
+wave_Arousal,Arousal count,72,0.7763325715129192
+wave_Arousal,Arousal count,73,0.7684416163940507
+wave_Arousal,Arousal count,74,0.7717034139896443
+wave_Arousal,Arousal count,75,0.7639038095027576
+wave_Arousal,Arousal count,76,0.7669099930572505
+wave_Arousal,Arousal count,77,0.761483824436774
+wave_Arousal,Arousal count,78,0.7540395795305009
+wave_Arousal,Arousal count,79,0.7566369016496306
+wave_Arousal,Arousal count,80,0.7534322528364109
+wave_Arousal,Arousal count,81,0.7497679745359311
+wave_Arousal,Arousal count,82,0.7584772095493005
+wave_Arousal,Arousal count,83,0.7563415032697545
+wave_Arousal,Arousal count,84,0.7511829609432521
+wave_Arousal,Arousal count,85,0.7490850487443842
+wave_Arousal,Arousal count,86,0.7759346137566503
+wave_Arousal,Arousal count,87,0.7774429375531594
+wave_Arousal,Arousal count,88,0.7744009947590006
+W_pct,Wake (%),2,1.1708905413425499
+W_pct,Wake (%),3,1.1398863509984871
+W_pct,Wake (%),4,1.2384376935532548
+W_pct,Wake (%),5,1.0409946169821547
+W_pct,Wake (%),6,0.9989031591387163
+W_pct,Wake (%),7,1.058379855372841
+W_pct,Wake (%),8,1.0862321349011936
+W_pct,Wake (%),9,1.1535398869284677
+W_pct,Wake (%),10,1.118513890689257
+W_pct,Wake (%),11,1.1440352215564003
+W_pct,Wake (%),12,1.1592347304301194
+W_pct,Wake (%),13,1.0610957498431426
+W_pct,Wake (%),14,1.0378038090112751
+W_pct,Wake (%),15,1.0815891638718447
+W_pct,Wake (%),16,1.1201861792559182
+W_pct,Wake (%),17,1.1280585290832001
+W_pct,Wake (%),18,1.1262901719710487
+W_pct,Wake (%),19,1.1602673240127375
+W_pct,Wake (%),20,1.1873122651389283
+W_pct,Wake (%),21,1.2154575520582778
+W_pct,Wake (%),22,1.1928637863254739
+W_pct,Wake (%),23,1.2229706536348612
+W_pct,Wake (%),24,1.2269731212012371
+W_pct,Wake (%),25,1.2366342058912583
+W_pct,Wake (%),26,1.2400633575447693
+W_pct,Wake (%),27,1.23356822965438
+W_pct,Wake (%),28,1.2398708849655387
+W_pct,Wake (%),29,1.2072857683618954
+W_pct,Wake (%),30,1.2186308847799945
+W_pct,Wake (%),31,1.222249652783157
+W_pct,Wake (%),32,1.2341519185295153
+W_pct,Wake (%),33,1.2443048695735048
+W_pct,Wake (%),34,1.217651264236314
+W_pct,Wake (%),35,1.220267577371907
+W_pct,Wake (%),36,1.2406426128980552
+W_pct,Wake (%),37,1.2233336544563995
+W_pct,Wake (%),38,1.1879116513280774
+W_pct,Wake (%),39,1.1632519084152015
+W_pct,Wake (%),40,1.1764044155308169
+W_pct,Wake (%),41,1.1766194943026644
+W_pct,Wake (%),42,1.1857486214434796
+W_pct,Wake (%),43,1.1673497172141254
+W_pct,Wake (%),44,1.178276652516451
+W_pct,Wake (%),45,1.1515732547164528
+W_pct,Wake (%),46,1.149686939716421
+W_pct,Wake (%),47,1.1579928703378208
+W_pct,Wake (%),48,1.1599822839165523
+W_pct,Wake (%),49,1.1727304123407494
+W_pct,Wake (%),50,1.1473600603265512
+W_pct,Wake (%),51,1.1599312853974477
+W_pct,Wake (%),52,1.1679447543057933
+W_pct,Wake (%),53,1.1761639919350535
+W_pct,Wake (%),54,1.1605850704770733
+W_pct,Wake (%),55,1.151154946889932
+W_pct,Wake (%),56,1.134996369627864
+W_pct,Wake (%),57,1.149560212449497
+W_pct,Wake (%),58,1.1597190183309936
+W_pct,Wake (%),59,1.1634547130099102
+W_pct,Wake (%),60,1.1665826220513502
+W_pct,Wake (%),61,1.1657019948410106
+W_pct,Wake (%),62,1.176099824801639
+W_pct,Wake (%),63,1.1840639402413369
+W_pct,Wake (%),64,1.5232367970780443
+W_pct,Wake (%),65,1.533264589678816
+W_pct,Wake (%),66,1.5450884782944856
+W_pct,Wake (%),67,1.5160551016049753
+W_pct,Wake (%),68,1.527750968926569
+W_pct,Wake (%),69,1.4922875643110043
+W_pct,Wake (%),70,1.492417958521294
+W_pct,Wake (%),71,1.5119797212772919
+W_pct,Wake (%),72,1.4783655305443388
+W_pct,Wake (%),73,1.4735477934619223
+W_pct,Wake (%),74,1.478110119420696
+W_pct,Wake (%),75,1.4823251605274619
+W_pct,Wake (%),76,1.4870470754442002
+W_pct,Wake (%),77,1.4881658368531467
+W_pct,Wake (%),78,1.4586303851025335
+W_pct,Wake (%),79,1.4321813917710668
+W_pct,Wake (%),80,1.4260130801444737
+W_pct,Wake (%),81,1.4203764928439562
+W_pct,Wake (%),82,1.4225584661690038
+W_pct,Wake (%),83,1.414504168611114
+W_pct,Wake (%),84,1.4055976995662616
+W_pct,Wake (%),85,1.4125977222377455
+W_pct,Wake (%),86,1.3908062250617217
+W_pct,Wake (%),87,1.3968473278853255
+W_pct,Wake (%),88,1.3889829542689867

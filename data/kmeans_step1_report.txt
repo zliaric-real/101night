@@ -1,0 +1,4 @@
+epochs=78766 nights=88
+ARI_vs_yasa=0.3249
+mapping={2: 0, 1: 1, 4: 2, 0: 3, 3: 4}
+groups=[('adv_eeg', 8), ('sssm', 5), ('psd', 3), ('catch22_eeg', 3), ('tsfresh_eeg', 19), ('other', 4)]

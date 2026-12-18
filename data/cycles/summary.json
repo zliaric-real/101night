@@ -1,0 +1,32 @@
+{
+  "n_nights": 84,
+  "n_cycles": 334,
+  "n_incomplete": 65,
+  "dropped_short_cycles": 99,
+  "dur_mean_min": 95.37574850299401,
+  "dur_sd_min": 47.66255868277334,
+  "dur_median_min": 85.0,
+  "cycles_per_night_mean": 3.9761904761904763,
+  "cv_n_cycles": 0.3194986237618512,
+  "cv_dur_mean": 0.363505332166492,
+  "cv_dur_first": 0.5869012057068999,
+  "within_night_cv_median": 0.38415685466704774,
+  "within_night_cv_n_nights": 75,
+  "slope_dur_vs_idx_median": -7.571428571428576,
+  "drift_rho_n_cycles": 0.10866383245609687,
+  "drift_p_n_cycles": 0.32515728916216136,
+  "drift_rho_dur_mean": -0.1287340727670275,
+  "drift_p_dur_mean": 0.24318944707295267,
+  "params": {
+    "onset_run": 10,
+    "rem_min_epoch": 4,
+    "bridge_epoch": 10,
+    "wake_break_epoch": 20,
+    "min_cycle_min": 15.0,
+    "stitched_excluded": [
+      27,
+      34,
+      95
+    ]
+  }
+}
