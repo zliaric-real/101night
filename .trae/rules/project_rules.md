@@ -5,7 +5,7 @@
 ## 强制工作流（每个任务都必须遵守）
 
 1. **开工先同步**：任何修改前，先在仓库根目录执行 `git pull`，然后阅读根目录 `STATUS.md`（共享进度的唯一事实源）。
-2. **只在 Git 工作区改**：本仓库目录为唯一工作区（laptop: `D:\zhaochenhao\101night`；计算端: `E:\zhaochenhao\101night_git`）。不要改另外的网盘副本。
+2. **只在 Git 工作区改**：本仓库目录为唯一工作区（laptop: `D:\zhaochenhao\101night`；desktop: `F:\paper\101night`；计算端: `E:\zhaochenhao\101night_git`）。不要改另外的网盘副本。
 3. **收工必提交**：任务结束时：
    - 更新 `STATUS.md` 的「最近改动」（格式：`日期 | 设备名 | 做了什么/关键结果`）
    - `git add -A && git commit -m "<简述>" && git push`

@@ -19,7 +19,7 @@
 | 设备 | 角色 | git 身份 (`user.name`) | 说明 |
 |---|---|---|---|
 | 本机 laptop | 文字修改 + 画图 | `laptop` | 读中间数据，不做重算；工作区 `D:\zhaochenhao\101night` |
-| 设备 B | 文字修改 + 修图/改图（基于中间产物） | `desktop` | 偶尔使用；不依赖原始数据、不做重算（ICA/PSD/源定位留给计算端）；需读 `data/pkl`、`data/psd` 等中间产物时按需同步或由 laptop 代跑出图 |
+| 设备 B | 文字修改 + 修图/改图（基于中间产物） | `desktop` | 偶尔使用；不依赖原始数据、不做重算（ICA/PSD/源定位留给计算端）；需读 `data/pkl`、`data/psd` 等中间产物时按需同步或由 laptop 代跑出图；工作区 `F:\paper\101night` |
 | 计算端 E: | 重算（PSD/源定位/ICA） | `compute-e`（待该机设置） | 原始数据 `D:\101Night`（约 800 GB）；原机分析目录 `E:\zhaochenhao\101night_analy\101night-master`；Git 工作区 `E:\zhaochenhao\101night_git` |
 
 ## Git 协作规范
@@ -85,6 +85,7 @@
 
 ## 最近改动（倒序，收工时追加一行）
 
+- 2026-12-19 | desktop | 协作规则与本文件设备分工表补充 desktop 工作区路径 `F:\paper\101night`
 - 2026-12-18 | laptop | 参考文献统一：新建 `my_manuscript_references.md`（30 条按首次出现编号 + 4 条原未引用条目附后）；四份正文的 author-year 括号引用全部改为 [n]；Methods 末尾旧 References 段删除；补充 Feinberg & Floyd (1979) 条目，合并重复的 Regard & Dumas (2023)，Rosenblum 统一为 2025
 - 2026-12-18 | laptop | 将本文件升级为完整交接单（快速上手/下一步/待拍板/文件地图）；更正计算端原始数据为 `D:\101Night` 约 800 GB
 - 2026-12-18 | 设备 A | 回退耳部电极剔除方案，改 ICA 方向；新增 `code/m4_ica_artifact_removal.py`；建 `.gitignore` 与本文件
