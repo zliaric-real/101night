@@ -19,7 +19,7 @@
 | 设备 | 角色 | git 身份 (`user.name`) | 说明 |
 |---|---|---|---|
 | 本机 laptop | 文字修改 + 画图 | `laptop` | 读中间数据，不做重算；工作区 `D:\zhaochenhao\101night` |
-| 设备 B | 文字修改 + 画图 | `desktop`（待该机设置） | 同上 |
+| 设备 B | 文字修改 + 修图/改图（基于中间产物） | `desktop` | 偶尔使用；不依赖原始数据、不做重算（ICA/PSD/源定位留给计算端）；需读 `data/pkl`、`data/psd` 等中间产物时按需同步或由 laptop 代跑出图 |
 | 计算端 E: | 重算（PSD/源定位/ICA） | `compute-e`（待该机设置） | 原始数据 `D:\101Night`（约 800 GB）；原机分析目录 `E:\zhaochenhao\101night_analy\101night-master`；Git 工作区 `E:\zhaochenhao\101night_git` |
 
 ## Git 协作规范
