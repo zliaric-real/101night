@@ -12,7 +12,7 @@
 ## 当前阶段
 
 文字：相对功率已并入 Methods/Results/Discussion，Discussion 待全篇复核；
-重算：耳部肌电（EMG）改走 ICA 路线，待计算端运行 `m4_ica_artifact_removal.py` 并重算 PSD/源定位。
+重算：耳部肌电（EMG）路线定为「12–40 Hz 耳区参考导 PC 回归 + 逐 epoch 分期阈值插值（Wake 0.2 / 其它 0.1，单 epoch >10% 通道超阈记坏段不插值）」；计算端已全量 88 夜重算 PSD/源定位（输出 `E:\zhaochenhao\101night_analy\101night-master\heterogeneity_reg_epi`，旧 `heterogeneity_formal` 未动）；fig1 两张 5×5 地形图已用清洗后数据 + 混合模板（自适应头半径 + RdYlBu_r + contours=4）重绘。
 
 ## 设备分工
 
@@ -43,14 +43,8 @@
 
 ## 进行中的任务与下一步
 
-1. [ ] **耳部肌电 ICA（计算端）**
-   - 下一步：计算端 `git pull` → 确认 `<HET_DIR>`（含 `preprocessed\*_eeg.fif`）→ `pip install mne-icalabel`
-     → `$env:HET_DIR="<HET_DIR>"; python code\m4_ica_artifact_removal.py --limit 1` 试 1 夜 → 全量
-   - 产出：`<HET_DIR>\preprocessed_ica\*_eeg.fif`；记录每夜剔除的 muscle 成分数
-2. [ ] **ICA 后重算与复核（计算端）**
-   - 下一步：用原机 PSD 脚本对 `preprocessed_ica` 重算到新目录 `data\psd_ica\`（不覆盖旧 PSD）；
-     备份旧源定位目录后重跑 `code\m5_source_localization.py`；对比 ICA 前后电极级相对功率 CV
-     （重点：beta 相对 CV 原为 1.064，全研究最高）及 source-rel beta 0.813 是否变化
+1. [x] **耳部肌电 ICA（已弃用）**：修复版 `code/m4_ica_artifact_removal.py` 三夜试跑后确认 ICLabel 在 0.1–40 Hz 数据上失效（重污染夜 N70 判不出 muscle，干净夜 N100 反而检出），改用回归 + 插值路线。
+2. [x] **回归 + 逐 epoch 插值全量重算（计算端已完成）**：88 夜清洗后的 PSD 与 dSPM 源定位（stride=10）在 `heterogeneity_reg_epi/{psd,source}`；前后 CV 对比见 `heterogeneity_reg_epi/logs/cv_compare.csv`：电极级相对 CV 中位 beta 1.064→0.947、delta 0.094→0.080；源空间 beta 0.813→0.759；alpha/sigma 中位 CV 略升（经确认可接受）。
 3. [ ] **Discussion 全篇复核（laptop）**
    - 下一步：对照「关键结论口径」通读 `my_manuscript_discussion.md`，确认无旧"绝对/相对相反"表述残留、引用数字与 Results 一致
 
@@ -68,6 +62,7 @@
 - 电极水平相对功率 CV 排序（ICA 前）：delta 0.094 < theta 0.185 < alpha 0.547 ≈ sigma 0.607 < beta 1.064；
   源空间相对：delta 0.091 最稳、beta 0.813 最高
 - 耳部 beta/sigma 热点 = 颞肌/咬肌 EMG 伪迹；已否决"剔耳部电极"方案，改走 ICA
+- 肌电清洗口径（2026-12-21 定）：12–40 Hz 耳区参考导（32 导）前 12 PC 逐 epoch 自适应回归 + 逐 epoch 分期阈值插值（Wake 0.2 / 其它 0.1；单 epoch 超阈导 >10% 记坏段不插值）；fig1 5×5 头皮地形图用清洗后数据 + 混合模板（自适应头半径、RdYlBu_r、contours=4）；直接删除耳部电极效果有限（仍会残留于邻近头皮导）
 
 ## 关键文件地图
 
@@ -85,6 +80,7 @@
 
 ## 最近改动（倒序，收工时追加一行）
 
+- 2026-12-21 | compute-e | 耳部肌电改走 12–40 Hz 回归 + 逐 epoch 插值；全量 88 夜重算 PSD/源定位（heterogeneity_reg_epi）；电极级 beta 相对 CV 1.064→0.947、源空间 0.813→0.759；重绘 fig1_topography_kmeans/yasa（清洗数据 + 混合模板）；含 m4 ICA 修复版（未采用，仅存档）
 - 2026-12-19 | desktop | 协作规则与本文件设备分工表补充 desktop 工作区路径 `F:\paper\101night`
 - 2026-12-18 | laptop | 参考文献统一：新建 `my_manuscript_references.md`（30 条按首次出现编号 + 4 条原未引用条目附后）；四份正文的 author-year 括号引用全部改为 [n]；Methods 末尾旧 References 段删除；补充 Feinberg & Floyd (1979) 条目，合并重复的 Regard & Dumas (2023)，Rosenblum 统一为 2025
 - 2026-12-18 | laptop | 将本文件升级为完整交接单（快速上手/下一步/待拍板/文件地图）；更正计算端原始数据为 `D:\101Night` 约 800 GB
