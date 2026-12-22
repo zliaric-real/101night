@@ -11,7 +11,7 @@
 
 ## 当前阶段
 
-文字：相对功率已并入 Methods/Results/Discussion，Discussion 待全篇复核；正文数字待按 2026-12-22 更新后的表同步；
+文字：相对功率已并入 Methods/Results/Discussion，Discussion 待全篇复核；正文数字已按 2026-12-22 更新后的表同步（desktop）；
 重算：耳部肌电（EMG）路线定为「12–40 Hz 耳区参考导 PC 回归 + 逐 epoch 分期阈值插值（Wake 0.2 / 其它 0.1，单 epoch >10% 通道超阈记坏段不插值）」；计算端已全量 88 夜重算 PSD/源定位（输出 `E:\zhaochenhao\101night_analy\101night-master\heterogeneity_reg_epi`，旧 `heterogeneity_formal` 未动）；fig1 两张 5×5 地形图已用清洗后数据 + 混合模板（自适应头半径 + RdYlBu_r + contours=4）重绘。2026-12-22 起全脑 CV 与源定位按「排除 30 个肌电重导」更新：源定位新目录 `heterogeneity_reg_epi_excl_emg/source`（88 夜，226 导平均参考），`data/part2_heterogeneity_87nights.xlsx` 的 Power_*/Source_* 表与 H1b/H1c/H4/S1 已更新。
 
 ## 设备分工
@@ -47,14 +47,14 @@
 2. [x] **回归 + 逐 epoch 插值全量重算（计算端已完成）**：88 夜清洗后的 PSD 与 dSPM 源定位（stride=10）在 `heterogeneity_reg_epi/{psd,source}`；前后 CV 对比见 `heterogeneity_reg_epi/logs/cv_compare.csv`：电极级相对 CV 中位 beta 1.064→0.947、delta 0.094→0.080；源空间 beta 0.813→0.759；alpha/sigma 中位 CV 略升（经确认可接受）。
 3. [x] **全脑CV与源定位按「排除30个肌电重导」更新（计算端已完成，2026-12-22）**：电极集合 = 清洗前 87 夜中位 rel_beta > 0.016 的 30 导（E62…E98、E162…E202）。电极级：清洗后 PSD 重算，CV 统计/作图按 226 导（H1b/H1c，全 256 导对照见 `data/heterogeneity_cv_compare_emgclean.csv`）；源定位：88 夜重跑清洗后用 226 导平均参考 + fwd 取子集重做 dSPM（`heterogeneity_reg_epi_excl_emg/source`）。已更新 `data/part2_heterogeneity_87nights.xlsx` 中 Power_*/Source_* 相关表与 H1b/H1c/H4/S1 图。
    - 结果：电极级相对 CV 中位（226 导）delta 0.078 / theta 0.196 / alpha 0.598 / sigma 0.690 / beta 0.979；源空间相对 CV 中位 delta 0.071 / theta 0.174 / alpha 0.401 / sigma 0.469 / beta 0.767；源稳定性 rel_profile r=0.993、abs_raw 0.948、abs_spatial 0.943、rel_spatial 0.856。
-4. [ ] **正文数字同步（laptop）**
-   - 下一步：按更新后的 `data/part2_heterogeneity_87nights.xlsx` 更新 Table 5a（Power_*/Source_*）、Table 7 稳定性数字与 H1b/H1c/H4/S1 引用；Methods 补「全脑CV统计/作图与源定位排除 30 肌电重导」口径；Discussion 数字与 Results 一致
+4. [x] **正文数字同步（desktop 已完成，2026-12-22）**：已按更新后的 `data/part2_heterogeneity_87nights.xlsx` 同步 Results §3.5/§3.8/§3.9 与 Table 5a、Table 7 数字及图引用（H1b/H1c 注明 226 导+30 重导灰点），Discussion 相关数字全部与 Results 一致；Methods §2.2 / Part II 引言 / §2.11 / §2.14 / §2.15 补耳区肌电回归+逐 epoch 插值清洗与「全脑 CV 统计/作图、源定位平均参考排除 30 肌电重导（226 导）」口径
+   - 注：§3.9 drift（delta ρ = −0.398 / beta ρ = +0.392）与 §3.5 状态条件地形图 r（0.887 等）不在本次更新表内，未改动，如需按清洗数据重算需计算端确认
 5. [ ] **Discussion 全篇复核（laptop）**
    - 下一步：对照「关键结论口径」通读 `my_manuscript_discussion.md`，确认无旧"绝对/相对相反"表述残留、引用数字与 Results 一致
 
 ## 待用户拍板（未决，来自 2026-12-15 Results 修订）
 
-1. §4.1 发现一 "CVs from 0.108 to 0.813" 已过时（清洗后电极级相对 beta 0.979、源空间 beta 0.767 成为最高可解释 CV）→ 区间上界应改还是另写？
+1. ~~§4.1 发现一 "CVs from 0.108 to 0.813" 已过时~~ → 已按新口径更新为 0.071–0.979（2026-12-22 desktop）；若希望另写请告知
 2. Methods §2.11 定义的 "±5% 收敛点" 在 Results §3.11 删掉"±10% 需夜数"段后无对应结果 → 是否同步删掉该定义？
 3. Results §3.11/§4.4 的 "twelve metrics" 与 fig11 现在的 19 个指标不一致 → 需确认 fig11 实际指标数后统一
 
@@ -85,6 +85,7 @@
 
 ## 最近改动（倒序，收工时追加一行）
 
+- 2026-12-22 | desktop | 按更新后的 `part2_heterogeneity_87nights.xlsx` 同步正文：Results §3.5/§3.8/§3.9 与 Table 5a/7 数字改用清洗后+226 导口径（电极级相对 beta 1.064→0.979、源相对 beta 0.813→0.767、delta 相对 0.094→0.078、源稳定性 rel_profile 0.991→0.993、abs_spatial 0.947→0.943、abs_raw 0.946→0.948、rel_spatial 0.865→0.856）；Discussion §4.1/4.3/4.6/4.7/4.8/4.9 数字同步；Methods §2.2/Part II/§2.11/§2.14/§2.15 补耳区肌电回归+逐 epoch 插值清洗及排除 30 肌电重导（226 导）口径
 - 2026-12-22 | compute-e | H1b/H1c 电极分布模板改为与 fig1 混合模板一致（传 info 用 MNE 3D→2D 球面投影，替代原 pos=loc[:2]；226 导作图 + 30 肌电重导灰点标记），重绘两图
 - 2026-12-22 | compute-e | 全脑CV/源定位按「清洗后数据 + 排除30个肌电重导（E62…E98、E162…E202）」更新：88 夜源定位重算（226导平均参考，`heterogeneity_reg_epi_excl_emg/source`）；`part2_heterogeneity_87nights.xlsx` 的 Power_*/Source_* 表（CV_Scalp/CV_Source/Nightly_*/Summary/稳定性）更新；H1b/H1c（226导插值+重导灰点）与 H4/S1 重绘；新增对照 `data/heterogeneity_cv_compare_emgclean.csv`；电极相对CV中位 beta 0.979(226导)/0.947(清洗后256导)/1.064(旧)、源空间 beta 0.767(排除重导)/0.759(清洗后256导)/0.813(旧)
 - 2026-12-21 | compute-e | 耳部肌电改走 12–40 Hz 回归 + 逐 epoch 插值；全量 88 夜重算 PSD/源定位（heterogeneity_reg_epi）；电极级 beta 相对 CV 1.064→0.947、源空间 0.813→0.759；重绘 fig1_topography_kmeans/yasa（清洗数据 + 混合模板）；含 m4 ICA 修复版（未采用，仅存档）

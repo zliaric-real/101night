@@ -116,38 +116,38 @@ Two qualifications apply. (i) 0.569 is an in-sample agreement, not a validated c
 
 ## 3.5 Whole-brain spectral power: night-to-night variability
 
-Cross-night coefficients of variation for band power are summarised in Table 5a in two forms. Absolute power retains the estimated level: scalp power is expressed in V² (tabulated below in µV² for readability) and source power in dSPM². Relative power expresses each band as a fraction of the five-band total at the same location — 0.5–30 Hz at the electrode level, 0.5–40 Hz in a source region — so it describes spectral shape and discards overall amplitude; it is dimensionless. Neither form is normalised across nights. Each CV is reported with the mean and standard deviation of the quantity it describes, evaluated for a typical electrode or region (median across locations of the per-location cross-night mean and SD).
+Cross-night coefficients of variation for band power are summarised in Table 5a in two forms. Absolute power retains the estimated level: scalp power is expressed in V² (tabulated below in µV² for readability) and source power in dSPM². Relative power expresses each band as a fraction of the five-band total at the same location — 0.5–30 Hz at the electrode level, 0.5–40 Hz in a source region — so it describes spectral shape and discards overall amplitude; it is dimensionless. Neither form is normalised across nights. Power and source measures are based on the ear-region EMG-corrected data (Methods §2.11); scalp summaries use the 226 electrodes remaining after excluding the 30 EMG-heavy electrodes, and source estimates use a 226-electrode average reference excluding the same electrodes. Each CV is reported with the mean and standard deviation of the quantity it describes, evaluated for a typical electrode or region (median across locations of the per-location cross-night mean and SD).
 
-Averaged over the montage, beta power was the least stable marker (median CV = 0.413; maximum 2.137) and sigma the most stable (0.187); the ordering was beta > delta (0.399) > theta (0.207) ≈ alpha (0.205) > sigma. The most volatile electrode reached about five times the median CV. Absolute levels differed widely: a typical electrode carried 76.7 ± 31.6 µV² of delta power against 1.07 ± 0.45 µV² of beta.
+Averaged over the montage, beta power was the least stable marker (median CV = 0.453; maximum 2.212) and theta the most stable (0.208), with alpha (0.214) close behind; the ordering was beta > delta (0.399) > sigma (0.260) > alpha (0.214) ≈ theta (0.208). The most volatile electrode reached about five times the median CV. Absolute levels differed widely: a typical electrode carried 86.2 ± 34.5 µV² of delta power against 0.562 ± 0.256 µV² of beta.
 
-The relative form reorders this ranking. Expressed as a fraction of the five-band total, delta was by far the most stable band (median CV = 0.094 on a mean fraction of 0.785; maximum 0.204) and beta the least (1.064 on a mean fraction of 0.014; maximum 1.759), with theta stable (0.185) and alpha (0.547) and sigma (0.607) intermediate. Two contrasts with absolute power stand out. First, the relative and absolute CVs of delta differ by a factor of 4.2 (0.094 vs 0.399): most of the cross-night variability of absolute delta power is a global amplitude effect that cancels when the spectrum is normalised. Second, the fast bands are two to three times more variable in relative than in absolute terms (beta 1.064 vs 0.413; sigma 0.607 vs 0.187). The spatial pattern also changed character: absolute beta was unstable chiefly at a focal left-temporal hotspot, whereas relative beta was diffusely unstable across the entire montage. Per-electrode CV topographies of both forms are displayed with a common logarithmic colour scale (H1b, absolute; H1c, relative). Because the five fractions of a channel sum to one, the five relative CVs are not independent; they describe the lability of the spectral composition, which is dominated by a stable slow-activity share and labile fast-activity shares.
+The relative form reorders this ranking. Expressed as a fraction of the five-band total, delta was by far the most stable band (median CV = 0.078 on a mean fraction of 0.808; maximum 0.128) and beta the least (0.979 on a mean fraction of 0.008; maximum 1.698), with theta (0.196), alpha (0.598) and sigma (0.690) intermediate. Two contrasts with absolute power stand out. First, the relative and absolute CVs of delta differ by a factor of 5.1 (0.078 vs 0.399): most of the cross-night variability of absolute delta power is a global amplitude effect that cancels when the spectrum is normalised. Second, the fast bands are two to three times more variable in relative than in absolute terms (beta 0.979 vs 0.453; sigma 0.690 vs 0.260). The spatial pattern also changed character: absolute beta was unstable chiefly at a focal left-temporal hotspot, whereas relative beta was diffusely unstable across the entire montage. Per-electrode CV topographies of both forms are displayed with a common logarithmic colour scale over the 226 retained electrodes, with the 30 excluded positions marked in grey (H1b, absolute; H1c, relative). Because the five fractions of a channel sum to one, the five relative CVs are not independent; they describe the lability of the spectral composition, which is dominated by a stable slow-activity share and labile fast-activity shares.
 
 Table 5a. Cross-night variability of power-based markers (87 nights).
 
 | Marker           | Type             | Units                      | Mean ± SD (typical electrode / region) | Median CV | Max CV across locations |
 | :--------------- | :--------------- | :------------------------- | :------------------------------------- | :-------- | :---------------------- |
-| Power_delta      | scalp topography | µV²                        | 76.7 ± 31.6                            | 0.399     | 0.851                   |
-| Power_theta      | scalp topography | µV²                        | 10.57 ± 2.22                           | 0.207     | 0.481                   |
-| Power_alpha      | scalp topography | µV²                        | 4.50 ± 0.91                            | 0.205     | 0.509                   |
-| Power_sigma      | scalp topography | µV²                        | 0.907 ± 0.171                          | 0.187     | 1.291                   |
-| Power_beta       | scalp topography | µV²                        | 1.07 ± 0.45                            | 0.413     | 2.137                   |
-| Power_rel_delta  | scalp topography | fraction of 0.5–30 Hz power | 0.785 ± 0.076                         | 0.094     | 0.204                   |
-| Power_rel_theta  | scalp topography | fraction of 0.5–30 Hz power | 0.130 ± 0.026                         | 0.185     | 0.267                   |
-| Power_rel_alpha  | scalp topography | fraction of 0.5–30 Hz power | 0.057 ± 0.031                         | 0.547     | 1.137                   |
-| Power_rel_sigma  | scalp topography | fraction of 0.5–30 Hz power | 0.012 ± 0.008                         | 0.607     | 1.063                   |
-| Power_rel_beta   | scalp topography | fraction of 0.5–30 Hz power | 0.014 ± 0.016                         | 1.064     | 1.759                   |
-| Source_rel_delta | source ROI       | fraction of regional power | 0.780 ± 0.069                          | 0.091     | 0.163                   |
-| Source_rel_theta | source ROI       | fraction of regional power | 0.107 ± 0.019                          | 0.170     | 0.235                   |
-| Source_rel_alpha | source ROI       | fraction of regional power | 0.0427 ± 0.0166                        | 0.365     | 0.962                   |
-| Source_rel_sigma | source ROI       | fraction of regional power | 0.0132 ± 0.0065                        | 0.449     | 0.818                   |
-| Source_rel_beta  | source ROI       | fraction of regional power | 0.0190 ± 0.0162                        | 0.813     | 1.495                   |
-| Source_abs_delta | source ROI       | dSPM²                 | 757.4 ± 337.3                          | 0.435     | 0.699                   |
-| Source_abs_theta | source ROI       | dSPM²                 | 113.5 ± 24.6                           | 0.229     | 0.731                   |
-| Source_abs_alpha | source ROI       | dSPM²                 | 35.8 ± 8.1                             | 0.232     | 0.564                   |
-| Source_abs_sigma | source ROI       | dSPM²                 | 9.47 ± 2.50                            | 0.239     | 0.715                   |
-| Source_abs_beta  | source ROI       | dSPM²                 | 14.2 ± 9.0                             | 0.583     | 1.386                   |
+| Power_delta      | scalp topography | µV²                        | 86.2 ± 34.5                            | 0.399     | 0.850                   |
+| Power_theta      | scalp topography | µV²                        | 10.66 ± 2.23                           | 0.208     | 0.482                   |
+| Power_alpha      | scalp topography | µV²                        | 3.99 ± 0.84                            | 0.214     | 0.540                   |
+| Power_sigma      | scalp topography | µV²                        | 0.384 ± 0.103                          | 0.260     | 1.526                   |
+| Power_beta       | scalp topography | µV²                        | 0.562 ± 0.256                          | 0.453     | 2.212                   |
+| Power_rel_delta  | scalp topography | fraction of 0.5–30 Hz power | 0.808 ± 0.064                         | 0.078     | 0.128                   |
+| Power_rel_theta  | scalp topography | fraction of 0.5–30 Hz power | 0.128 ± 0.027                         | 0.196     | 0.287                   |
+| Power_rel_alpha  | scalp topography | fraction of 0.5–30 Hz power | 0.051 ± 0.030                         | 0.598     | 1.296                   |
+| Power_rel_sigma  | scalp topography | fraction of 0.5–30 Hz power | 0.0049 ± 0.0034                       | 0.690     | 0.982                   |
+| Power_rel_beta   | scalp topography | fraction of 0.5–30 Hz power | 0.0076 ± 0.0071                       | 0.979     | 1.698                   |
+| Source_rel_delta | source ROI       | fraction of regional power | 0.799 ± 0.058                          | 0.071     | 0.137                   |
+| Source_rel_theta | source ROI       | fraction of regional power | 0.111 ± 0.020                          | 0.174     | 0.233                   |
+| Source_rel_alpha | source ROI       | fraction of regional power | 0.0405 ± 0.0166                        | 0.401     | 0.977                   |
+| Source_rel_sigma | source ROI       | fraction of regional power | 0.0078 ± 0.0045                        | 0.469     | 0.923                   |
+| Source_rel_beta  | source ROI       | fraction of regional power | 0.0141 ± 0.0118                        | 0.767     | 1.555                   |
+| Source_abs_delta | source ROI       | dSPM²                 | 750.0 ± 357.2                          | 0.437     | 0.713                   |
+| Source_abs_theta | source ROI       | dSPM²                 | 108.2 ± 23.8                           | 0.232     | 0.735                   |
+| Source_abs_alpha | source ROI       | dSPM²                 | 33.2 ± 7.2                             | 0.242     | 0.535                   |
+| Source_abs_sigma | source ROI       | dSPM²                 | 5.60 ± 1.58                            | 0.245     | 0.604                   |
+| Source_abs_beta  | source ROI       | dSPM²                 | 10.6 ± 6.2                             | 0.498     | 1.308                   |
 
-Note. dSPM, dynamic statistical parametric mapping; ROI, region of interest. The five relative fractions sum to one at every location-night, so the relative measures are coupled and describe spectral composition rather than five independent markers.
+Note. dSPM, dynamic statistical parametric mapping; ROI, region of interest. Power and source measures are based on the ear-region EMG-corrected data (Methods §2.11); scalp statistics use 226 electrodes after excluding the 30 EMG-heavy electrodes (pre-cleaning median relative beta > 0.016), and source estimates use a 226-electrode average reference excluding the same electrodes. The five relative fractions sum to one at every location-night, so the relative measures are coupled and describe spectral composition rather than five independent markers.
 
 Table 5b. Cross-night variability of ratio and index markers (87 nights).
 
@@ -198,24 +198,24 @@ Hemispheric asymmetry was small in every band: median absolute laterality index 
 
 ## 3.8 Source-space power and the stability of spatial patterns
 
-Source-space power is reported in absolute and relative form. Relative source power normalises each region's five band values so that they sum to approximately 1 (the five band fractions in Table 5a sum to 0.962), describing the regional spectral shape; absolute source power retains the estimated regional level in dSPM². Mean levels and their dispersion for both forms are given in Table 5a.
+Source-space power is reported in absolute and relative form. Relative source power normalises each region's five band values so that they sum to approximately 1 (the five band fractions in Table 5a sum to 0.973), describing the regional spectral shape; absolute source power retains the estimated regional level in dSPM². Mean levels and their dispersion for both forms are given in Table 5a.
 
-Source reconstruction yielded a dissociation (Table 7). The relative spectral profile was highly reproducible for slow activity (delta mean 0.780 ± 0.069 of regional power, median CV = 0.091; theta 0.107 ± 0.019, CV = 0.170) but progressively unstable toward faster rhythms (alpha 0.0427 ± 0.0166, CV = 0.365; sigma 0.0132 ± 0.0065, CV = 0.449; beta 0.0190 ± 0.0162, CV = 0.813). The absolute power per region followed a different ordering, delta becoming least stable (757.4 ± 337.3 dSPM², CV 0.435) and alpha/sigma comparatively stable (35.8 ± 8.1, CV 0.232; 9.47 ± 2.50, CV 0.239). These estimates rest on a template head model, a diagonal noise covariance, and a roughly 10% subsample of each night except in the three multi-segment nights, which were inverted in full; the source-space re-filtering uses slightly different band edges. They are therefore exploratory.
+Source reconstruction yielded a dissociation (Table 7). The relative spectral profile was highly reproducible for slow activity (delta mean 0.799 ± 0.058 of regional power, median CV = 0.071; theta 0.111 ± 0.020, CV = 0.174) but progressively unstable toward faster rhythms (alpha 0.0405 ± 0.0166, CV = 0.401; sigma 0.0078 ± 0.0045, CV = 0.469; beta 0.0141 ± 0.0118, CV = 0.767). The absolute power per region followed a different ordering, beta becoming least stable (10.6 ± 6.2 dSPM², CV 0.498), followed by delta (750.0 ± 357.2, CV 0.437), while theta, alpha and sigma were comparatively stable (108.2 ± 23.8, CV 0.232; 33.2 ± 7.2, CV 0.242; 5.60 ± 1.58, CV 0.245). Source estimates use the ear-region EMG-corrected data with a 226-electrode average reference excluding the 30 EMG-heavy electrodes (Methods §2.11). These estimates rest on a template head model, a diagonal noise covariance, and a roughly 10% subsample of each night except in the three multi-segment nights, which were inverted in full; the source-space re-filtering uses slightly different band edges. They are therefore exploratory.
 
 Table 7. Source-space variability and spatial-pattern stability (87 nights, 68 Desikan–Killiany (DK) regions).
 
 | Measure               | Mean pairwise r | SD    | Min   | Max   |
 | :-------------------- | :-------------- | :---- | :---- | :---- |
-| Stability_rel_profile | 0.991           | 0.021 | 0.887 | 1.000 |
-| Stability_abs_spatial | 0.947           | 0.072 | 0.510 | 0.994 |
-| Stability_abs_raw     | 0.946           | 0.082 | 0.459 | 0.997 |
-| Stability_rel_spatial | 0.865           | 0.076 | 0.526 | 0.974 |
+| Stability_rel_profile | 0.993           | 0.015 | 0.912 | 1.000 |
+| Stability_abs_spatial | 0.943           | 0.073 | 0.485 | 0.993 |
+| Stability_abs_raw     | 0.948           | 0.080 | 0.460 | 0.996 |
+| Stability_rel_spatial | 0.856           | 0.080 | 0.450 | 0.971 |
 
-The per-region relative spectral profile correlated at r = 0.991 (min 0.887) across all 3,741 night pairs, which were formed from 87 nights and are therefore not independent. Removing global amplitude by band-wise normalisation reduced reproducibility to r = 0.947 (absolute) and r = 0.865 (relative).
+The per-region relative spectral profile correlated at r = 0.993 (min 0.912) across all 3,741 night pairs, which were formed from 87 nights and are therefore not independent. Removing global amplitude by band-wise normalisation reduced reproducibility to r = 0.943 (absolute) and r = 0.856 (relative).
 
 ## 3.9 Cross-marker comparison and temporal drift
 
-Among the power-based markers (Table 5a), the lowest median CV belonged to source-relative delta (0.091, on a mean of 0.780), with the electrode-level relative delta close behind (0.094, on a mean fraction of 0.785), and the highest to electrode-level relative beta (1.064, on a mean fraction of 0.014), followed by source-relative beta (0.813, on a mean of 0.0190); among the ratio and index markers (Table 5b), the sigma antero-posterior gradient was the most stable (0.108, on a mean ratio of 0.379). One entry in Table 5b is excluded from that comparison: PAC (0.089) is an artefact of a compressed dynamic range rather than evidence of stability.
+Among the power-based markers (Table 5a), the lowest median CV belonged to source-relative delta (0.071, on a mean of 0.799), with the electrode-level relative delta close behind (0.078, on a mean fraction of 0.808), and the highest to electrode-level relative beta (0.979, on a mean fraction of 0.008), followed by source-relative beta (0.767, on a mean of 0.014); among the ratio and index markers (Table 5b), the sigma antero-posterior gradient was the most stable (0.108, on a mean ratio of 0.379). One entry in Table 5b is excluded from that comparison: PAC (0.089) is an artefact of a compressed dynamic range rather than evidence of stability.
 
 Two markers also drifted monotonically across the recording period (night index vs marker, Spearman): delta power declined (ρ = −0.398, p = 1.3 × 10⁻⁴) and beta power increased (ρ = +0.392, p = 1.7 × 10⁻⁴). PAC (ρ = +0.030) showed no such trend.
 
