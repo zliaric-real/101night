@@ -85,6 +85,7 @@
 
 ## 最近改动（倒序，收工时追加一行）
 
+- 2026-12-22 | compute-e | H1b/H1c 电极分布模板改为与 fig1 混合模板一致（传 info 用 MNE 3D→2D 球面投影，替代原 pos=loc[:2]；226 导作图 + 30 肌电重导灰点标记），重绘两图
 - 2026-12-22 | compute-e | 全脑CV/源定位按「清洗后数据 + 排除30个肌电重导（E62…E98、E162…E202）」更新：88 夜源定位重算（226导平均参考，`heterogeneity_reg_epi_excl_emg/source`）；`part2_heterogeneity_87nights.xlsx` 的 Power_*/Source_* 表（CV_Scalp/CV_Source/Nightly_*/Summary/稳定性）更新；H1b/H1c（226导插值+重导灰点）与 H4/S1 重绘；新增对照 `data/heterogeneity_cv_compare_emgclean.csv`；电极相对CV中位 beta 0.979(226导)/0.947(清洗后256导)/1.064(旧)、源空间 beta 0.767(排除重导)/0.759(清洗后256导)/0.813(旧)
 - 2026-12-21 | compute-e | 耳部肌电改走 12–40 Hz 回归 + 逐 epoch 插值；全量 88 夜重算 PSD/源定位（heterogeneity_reg_epi）；电极级 beta 相对 CV 1.064→0.947、源空间 0.813→0.759；重绘 fig1_topography_kmeans/yasa（清洗数据 + 混合模板）；含 m4 ICA 修复版（未采用，仅存档）
 - 2026-12-19 | desktop | 协作规则与本文件设备分工表补充 desktop 工作区路径 `F:\paper\101night`

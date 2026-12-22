@@ -60,9 +60,12 @@ ch_names = [info["ch_names"][p] for p in picks]
 idx_of = {c: i for i, c in enumerate(ch_names)}
 heavy_idx = np.array([idx_of[c] for c in HEAVY])
 keep_idx = np.array([i for i in range(len(ch_names)) if i not in set(heavy_idx)])
-pos_keep = pos[keep_idx]
-pos_heavy = pos[heavy_idx]
 HEAD_RADIUS = float(np.hypot(pos[:, 0], pos[:, 1]).max() * 1.01)
+# 与 fig1 混合模板一致的电极布局：直接传 info（MNE 3D→2D 球面投影），而非 pos 的 loc[:2]
+info_keep = mne.pick_info(info, keep_idx.tolist(), copy=True)
+from mne.channels.layout import _find_topomap_coords
+_xy_all = _find_topomap_coords(info, picks, sphere=(0, 0, 0, HEAD_RADIUS))
+pos_heavy = _xy_all[heavy_idx]
 
 
 def vec(feat):
@@ -105,7 +108,7 @@ fig, axes = plt.subplots(1, len(BANDS), figsize=(3.2 * len(BANDS) + 1.2, 4.0))
 im = None
 for j, b in enumerate(BANDS):
     v = np.log10(vals_keep[b])                 # log10 变换后线性绘制
-    im, _ = mne.viz.plot_topomap(v, pos_keep, axes=axes[j], cmap="RdYlBu_r",
+    im, _ = mne.viz.plot_topomap(v, info_keep, axes=axes[j], cmap="RdYlBu_r",
                                  vlim=(vmin, vmax), contours=4, show=False,
                                  extrapolate="head",
                                  sphere=(0, 0, 0, HEAD_RADIUS))
