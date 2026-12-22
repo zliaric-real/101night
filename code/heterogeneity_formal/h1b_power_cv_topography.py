@@ -4,10 +4,11 @@
 # H1b: 电极水平频带功率 CV 地形图（5 频带 × 5 子图）
 # ------------------------------------------------------------
 # 数据: data/part2_heterogeneity_87nights.xlsx 的 CV_Scalp 工作表
-#       (87 夜正式口径: 多段夜已拼接, 已剔除 Nathalie-3)
-# 每个子图 = 一个频带, 256 个电极各显示自己的跨夜 CV
-# 色阶: 5 个子图共享 (同一颜色 = 同一 CV 值), 线性
-# 样式: 与 H1 一致 (RdYlBu_r, contours=4, GSN-HydroCel-256 montage)
+#       (87 夜正式口径: 多段夜已拼接, 已剔除 Nathalie-3; 2026-12-22 起为清洗后数据)
+# 排除 30 个肌电重导（清洗前 87 夜中位 rel_beta > 0.016）：仅用剩余 226 导插值/统计，
+# 重导位置以灰点标出。
+# 每个子图 = 一个频带; 颜色 = 跨夜 CV (log), 5 个子图共享
+# 样式: RdYlBu_r, contours=4, 混合模板头半径 (自适应)
 # 输出: fig/heterogeneity_formal/H1b_power_cv_topography.png (600dpi) + .pdf
 # ============================================================
 from pathlib import Path
@@ -37,6 +38,12 @@ NICE = {"delta": "Delta (0.5–4.5 Hz)", "theta": "Theta (4.5–8 Hz)",
         "alpha": "Alpha (8–12 Hz)", "sigma": "Sigma (12–16 Hz)",
         "beta": "Beta (16–30 Hz)"}
 
+# 肌电影响较大的 30 个导（清洗前 87 夜中位 rel_beta > 0.016）
+HEAVY = ["E62", "E63", "E64", "E69", "E70", "E71", "E72", "E74", "E75", "E76",
+         "E84", "E85", "E86", "E96", "E97", "E98", "E162", "E163", "E164",
+         "E171", "E172", "E173", "E179", "E180", "E181", "E182", "E192", "E193",
+         "E194", "E202"]
+
 # ---------- 数据 ----------
 sc = pd.read_excel(XL, sheet_name="CV_Scalp")
 summary = pd.read_excel(XL, sheet_name="Summary")
@@ -51,6 +58,11 @@ picks = mne.pick_types(info, meg=False, eeg=True)
 pos = np.array([info["chs"][p]["loc"][:2] for p in picks])
 ch_names = [info["ch_names"][p] for p in picks]
 idx_of = {c: i for i, c in enumerate(ch_names)}
+heavy_idx = np.array([idx_of[c] for c in HEAVY])
+keep_idx = np.array([i for i in range(len(ch_names)) if i not in set(heavy_idx)])
+pos_keep = pos[keep_idx]
+pos_heavy = pos[heavy_idx]
+HEAD_RADIUS = float(np.hypot(pos[:, 0], pos[:, 1]).max() * 1.01)
 
 
 def vec(feat):
@@ -64,13 +76,13 @@ def vec(feat):
 
 
 vals = {b: vec(f"Power_{b}") for b in BANDS}
+vals_keep = {b: vals[b][keep_idx] for b in BANDS}
 for b in BANDS:
-    n_nan = int(np.isnan(vals[b]).sum())
-    print(f"  Power_{b}: 256 导中缺失 {n_nan}, "
-          f"median CV={np.nanmedian(vals[b]):.3f}, max={np.nanmax(vals[b]):.3f}")
+    n_nan = int(np.isnan(vals_keep[b]).sum())
+    print(f"  Power_{b}: 226 导中缺失 {n_nan}, "
+          f"median CV={np.nanmedian(vals_keep[b]):.3f}, max={np.nanmax(vals_keep[b]):.3f}")
 
-# ---- 与 H1c(相对功率版)统一色条范围: 取 绝对∪相对 的并集 ----
-# 相对功率 CV 从 Nightly_Scalp 现算 (rel = 频带 / 五频带总和 0.5–30 Hz), 仅用于定范围
+# ---- 与 H1c(相对功率版)统一色条范围: 取 绝对∪相对 的并集 (均只统计 226 导) ----
 ns_nightly = pd.read_excel(XL, sheet_name="Nightly_Scalp")
 abs_mats = {b: ns_nightly.pivot_table(index="Night", columns="Channel",
                                       values=f"Power_{b}", aggfunc="median")
@@ -79,8 +91,9 @@ _total = sum(abs_mats[b] for b in BANDS)
 rel_cv_for_range = []
 for b in BANDS:
     rel = abs_mats[b] / _total
-    rel_cv_for_range.append((rel.std(ddof=1) / rel.mean()).abs().to_numpy(dtype=float))
-abs_all = np.concatenate(list(vals.values()))
+    c = (rel.std(ddof=1) / rel.mean()).abs().to_numpy(dtype=float)
+    rel_cv_for_range.append(c[keep_idx])
+abs_all = np.concatenate(list(vals_keep.values()))
 rel_all = np.concatenate(rel_cv_for_range)
 cmin = float(min(np.nanmin(abs_all), np.nanmin(rel_all)))
 cmax = float(max(np.nanmax(abs_all), np.nanmax(rel_all)))
@@ -91,12 +104,15 @@ print(f"统一对数色阶(绝对∪相对): CV [{cmin:.3f}, {cmax:.3f}] -> log1
 fig, axes = plt.subplots(1, len(BANDS), figsize=(3.2 * len(BANDS) + 1.2, 4.0))
 im = None
 for j, b in enumerate(BANDS):
-    v = np.log10(vals[b])                      # log10 变换后线性绘制
-    im, _ = mne.viz.plot_topomap(v, pos, axes=axes[j], cmap="RdYlBu_r",
+    v = np.log10(vals_keep[b])                 # log10 变换后线性绘制
+    im, _ = mne.viz.plot_topomap(v, pos_keep, axes=axes[j], cmap="RdYlBu_r",
                                  vlim=(vmin, vmax), contours=4, show=False,
-                                 sphere=(0, 0, 0, 0.095))
-    axes[j].set_title(f"{NICE[b]}\nmedian CV = {np.nanmedian(vals[b]):.3f}   "
-                      f"max = {np.nanmax(vals[b]):.2f}", fontsize=10)
+                                 extrapolate="head",
+                                 sphere=(0, 0, 0, HEAD_RADIUS))
+    axes[j].scatter(pos_heavy[:, 0], pos_heavy[:, 1], s=7, c="0.62",
+                    marker="o", linewidths=0, zorder=5)
+    axes[j].set_title(f"{NICE[b]}\nmedian CV = {np.nanmedian(vals_keep[b]):.3f}   "
+                      f"max = {np.nanmax(vals_keep[b]):.2f}", fontsize=10)
 
 cb = fig.colorbar(im, ax=axes.tolist(), fraction=0.015, pad=0.01,
                   orientation="vertical")
@@ -108,10 +124,10 @@ labels = [f"{t:g}" for t in CV_TICKS if cmin <= t <= cmax]
 cb.set_ticks(ticks)
 cb.set_ticklabels(labels)
 
-fig.suptitle("Per-electrode cross-night CV of scalp band power — five bands, 256 channels\n"
-             "per-night value = median over all 30-s epochs; "
-             "log colour scale unified with the relative-power version (H1c); same colour = same CV",
-             fontsize=12.5, fontweight="bold", y=1.06)
+fig.suptitle("Per-electrode cross-night CV of scalp band power — five bands, 226 channels\n"
+             "(30 EMG-heavy electrodes excluded, grey dots = excluded positions; "
+             "per-night value = median over all 30-s epochs; log colour scale unified with H1c)",
+             fontsize=12, fontweight="bold", y=1.06)
 
 out_base = OUT / "H1b_power_cv_topography"
 fig.savefig(str(out_base) + ".png", dpi=600, bbox_inches="tight", facecolor="white")

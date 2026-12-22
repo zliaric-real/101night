@@ -9,6 +9,8 @@
 # 定义: 每夜每电极 rel = Power_band / Σ(五频带)   [五带连续覆盖 0.5–30 Hz]
 #       每夜值 = 该夜全部 30s epoch 功率的中位数(已在 Nightly_Scalp 中)
 #       CV = |σ/μ|, 跨 87 夜, 逐电极计算
+# 2026-12-22: 清洗后数据；排除 30 个肌电重导（仅 226 导插值/统计，重导位置灰点标出）；
+#             混合模板头半径（自适应）
 # 色阶: 5 个子图共享对数色阶 (同一颜色 = 同一 CV 值), 与 H1b/H4 一致
 # 输出: fig/heterogeneity_formal/H1c_rel_power_cv_topography.png (600dpi) + .pdf
 # ============================================================
@@ -39,6 +41,12 @@ NICE = {"delta": "Delta (0.5–4.5 Hz)", "theta": "Theta (4.5–8 Hz)",
         "alpha": "Alpha (8–12 Hz)", "sigma": "Sigma (12–16 Hz)",
         "beta": "Beta (16–30 Hz)"}
 
+# 肌电影响较大的 30 个导（清洗前 87 夜中位 rel_beta > 0.016）
+HEAVY = ["E62", "E63", "E64", "E69", "E70", "E71", "E72", "E74", "E75", "E76",
+         "E84", "E85", "E86", "E96", "E97", "E98", "E162", "E163", "E164",
+         "E171", "E172", "E173", "E179", "E180", "E181", "E182", "E192", "E193",
+         "E194", "E202"]
+
 # ---------- 电极坐标: MNE 标准 GSN-HydroCel-256 (与 H1/H1b 同一套) ----------
 info = mne.create_info(ch_names=[f"E{i}" for i in range(1, 257)],
                        sfreq=100.0, ch_types="eeg")
@@ -47,6 +55,11 @@ picks = mne.pick_types(info, meg=False, eeg=True)
 pos = np.array([info["chs"][p]["loc"][:2] for p in picks])
 ch_names = [info["ch_names"][p] for p in picks]
 idx_of = {c: i for i, c in enumerate(ch_names)}
+heavy_idx = np.array([idx_of[c] for c in HEAVY])
+keep_idx = np.array([i for i in range(len(ch_names)) if i not in set(heavy_idx)])
+pos_keep = pos[keep_idx]
+pos_heavy = pos[heavy_idx]
+HEAD_RADIUS = float(np.hypot(pos[:, 0], pos[:, 1]).max() * 1.01)
 
 # ---------- 数据: 逐夜绝对功率 -> 每夜相对功率 -> 跨夜 CV ----------
 ns = pd.read_excel(XL, sheet_name="Nightly_Scalp")
@@ -68,21 +81,23 @@ print(f"五频带总和范围: {total.min().min():.3e} ~ {total.max().max():.3e}
 rel_cv = {}
 for b in BANDS:
     rel = abs_mats[b] / total                           # (87, 256) 每夜相对功率
-    cv = (rel.std(ddof=1) / rel.mean()).abs()           # (256,) 跨夜 CV
+    rel_k = rel.iloc[:, keep_idx]                       # 排除 30 个肌电重导
+    cv = (rel_k.std(ddof=1) / rel_k.mean()).abs()       # (226,) 跨夜 CV
     rel_cv[b] = cv.to_numpy(dtype=float)
 
 # ---------- 汇总对照: 绝对 vs 相对 ----------
-print("\n=== 电极水平 CV 汇总 (256 导中位数 / 最大值) ===")
+print("\n=== 电极水平 CV 汇总 (226 导中位数 / 最大值) ===")
 print(f"{'band':>7s} | {'abs median':>10s} {'abs max':>8s} | {'rel median':>10s} {'rel max':>8s}")
 for b in BANDS:
     print(f"{b:>7s} | {'—':>10s} {'—':>8s} | "
           f"{np.nanmedian(rel_cv[b]):>10.3f} {np.nanmax(rel_cv[b]):>8.3f}")
 
 # ---------- 绘图: 单排 5 子图, 共享对数色阶 ----------
-# ---- 与 H1b(绝对功率版)统一色条范围: 取 绝对∪相对 的并集 ----
-# 绝对功率 CV 从 abs_mats 现算 (与 CV_Scalp 表一致, 已验证), 仅用于定范围
-abs_cv_for_range = [(abs_mats[b].std(ddof=1) / abs_mats[b].mean()).abs().to_numpy(dtype=float)
-                    for b in BANDS]
+# ---- 与 H1b(绝对功率版)统一色条范围: 取 绝对∪相对 的并集 (均只统计 226 导) ----
+abs_cv_for_range = []
+for b in BANDS:
+    ab = abs_mats[b].iloc[:, keep_idx]
+    abs_cv_for_range.append((ab.std(ddof=1) / ab.mean()).abs().to_numpy(dtype=float))
 abs_all = np.concatenate(abs_cv_for_range)
 rel_all = np.concatenate(list(rel_cv.values()))
 cmin = float(min(np.nanmin(abs_all), np.nanmin(rel_all)))
@@ -94,9 +109,12 @@ fig, axes = plt.subplots(1, len(BANDS), figsize=(3.2 * len(BANDS) + 1.2, 4.0))
 im = None
 for j, b in enumerate(BANDS):
     v = np.log10(rel_cv[b])
-    im, _ = mne.viz.plot_topomap(v, pos, axes=axes[j], cmap="RdYlBu_r",
+    im, _ = mne.viz.plot_topomap(v, pos_keep, axes=axes[j], cmap="RdYlBu_r",
                                  vlim=(vmin, vmax), contours=4, show=False,
-                                 sphere=(0, 0, 0, 0.095))
+                                 extrapolate="head",
+                                 sphere=(0, 0, 0, HEAD_RADIUS))
+    axes[j].scatter(pos_heavy[:, 0], pos_heavy[:, 1], s=7, c="0.62",
+                    marker="o", linewidths=0, zorder=5)
     axes[j].set_title(f"{NICE[b]}\nmedian CV = {np.nanmedian(rel_cv[b]):.3f}   "
                       f"max = {np.nanmax(rel_cv[b]):.2f}", fontsize=10)
 
@@ -109,9 +127,9 @@ labels = [f"{t:g}" for t in CV_TICKS if cmin <= t <= cmax]
 cb.set_ticks(ticks)
 cb.set_ticklabels(labels)
 
-fig.suptitle("Per-electrode cross-night CV of scalp relative band power — five bands, 256 channels\n"
-             "relative = band power / five-band (0.5–30 Hz) total, per night per electrode; "
-             "per-night value = median over all 30-s epochs; log scale unified with H1b (absolute)",
+fig.suptitle("Per-electrode cross-night CV of scalp relative band power — five bands, 226 channels\n"
+             "(30 EMG-heavy electrodes excluded, grey dots = excluded positions; "
+             "per-night value = median over all 30-s epochs; log scale unified with H1b)",
              fontsize=12, fontweight="bold", y=1.08)
 
 out_base = OUT / "H1c_rel_power_cv_topography"
