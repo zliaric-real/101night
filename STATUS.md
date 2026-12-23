@@ -85,6 +85,7 @@
 
 ## 最近改动（倒序，收工时追加一行）
 
+- 2026-12-23 | compute-e | `my_manuscript_method.md` §2.7 特征表移出正文：Table 1 → Supplementary Table S1（新建 `my_manuscript_supplementary.md`），正文改为概述段落并引用 Supplementary Table S1（同时消除与 Results Table 1 的编号冲突）
 - 2026-12-23 | compute-e | `my_manuscript_method.md` 清理防御性/解释性表述（仅保留客观流程、参数与判定规则）；移出内容集中到新建 `my_manuscript_method_notes.md`（按 §2.x 对应，含 §2.3 单侧方差判据/方差门控等设计理由）
 - 2026-12-22 | desktop | 按更新后的 `part2_heterogeneity_87nights.xlsx` 同步正文：Results §3.5/§3.8/§3.9 与 Table 5a/7 数字改用清洗后+226 导口径（电极级相对 beta 1.064→0.979、源相对 beta 0.813→0.767、delta 相对 0.094→0.078、源稳定性 rel_profile 0.991→0.993、abs_spatial 0.947→0.943、abs_raw 0.946→0.948、rel_spatial 0.865→0.856）；Discussion §4.1/4.3/4.6/4.7/4.8/4.9 数字同步；Methods §2.2/Part II/§2.11/§2.14/§2.15 补耳区肌电回归+逐 epoch 插值清洗及排除 30 肌电重导（226 导）口径
 - 2026-12-22 | compute-e | H1b/H1c 电极分布模板改为与 fig1 混合模板一致（传 info 用 MNE 3D→2D 球面投影，替代原 pos=loc[:2]；226 导作图 + 30 肌电重导灰点标记），重绘两图
