@@ -1,0 +1,119 @@
+# Methods 解释性说明（从 my_manuscript_method.md 移出）
+
+本文件集中记录 Methods 中移出的设计理由、防错考虑、结果解读与局限说明，供写作与审稿回复参考。正文 `my_manuscript_method.md` 仅保留客观流程、参数与判定规则。条目按原 Methods 小节编号对应。
+
+## 2.1 Dataset
+
+- ... so every night-level statistic is computed per night rather than per file.
+
+## 2.1.1 Electrode nomenclature and reference
+
+- The EGI HydroCel GSN 256 system does not map one-to-one onto the 10–20 system, so channel labels in this dataset require explicit verification rather than assumption.
+- The channel labelled VREF ... was identically zero across the entire recording ..., which can only occur if it is the reference.
+- E81 ... also exhibits the lowest variance of all 256 scalp channels, consistent with its proximity to the reference point.
+- E21 ... corresponds to Fz, not Cz (see Fig. S1).
+- All channel-to-position assignments in this manuscript use the verified manufacturer coordinates rather than the MNE-Python standard GSN-HydroCel-256 template, whose positions are a rescaled version of the same net.
+- The ocular channel used throughout is E248 ..., validated by its characteristic electro-oculographic waveform.
+
+## 2.2 EEG Acquisition and Preprocessing
+
+- ... applied in 5-minute blocks and concatenated, so that the full night is never held in memory at the native rate.
+- ... performed on a 1–40 Hz copy of the resampled data so that slow drifts do not bias the statistics while the band remains aligned with the global analysis band-pass below.
+- A 0.1 Hz high-pass was retained because it matches the spectral range used by the deep-learning event detector.
+- ... no independent-component or regression-based artefact removal was applied, so residual ocular and muscular artefact is retained in that signal [20].
+- ... processed nights were cached as float32 .fif files to avoid repeated computation.
+
+## 2.3 Bad-Channel Detection
+
+- Because artefact-contaminated channels inflate apparent cross-night variability, a conservative bad-channel detector was developed with the explicit design goal of minimising false positives (i.e. of never discarding a valid electrode). The procedure is related in spirit to the PREP pipeline [21] but adapted to the present dataset, whose reference scheme produces a characteristic and easily mislabelled pattern.
+- Two design choices were necessary:
+  - The variance criterion is deliberately one-sided. The channels with the lowest variance were consistently vertex-adjacent. Because the vertex is the hardware reference, channels near it are legitimately attenuated, and a two-sided criterion would systematically mislabel them as defective.
+  - The low-correlation criterion is gated on variance. Low-amplitude channels necessarily have a lower signal-to-noise ratio and therefore a lower correlation with their neighbours. Without the variance gate, vertex-adjacent channels were repeatedly flagged; with the gate, only genuinely flat channels remained.
+- The number of interpolated channels was capped at 13 per night (5% of 256) to bound the influence of any single detection step.
+
+## 2.4 Automated Sleep Staging
+
+- Because the overnight recordings invariably began before sleep onset, a sleep-period detection procedure was applied.
+- ... this 5-minute (10 × 30 s) criterion was chosen empirically to exclude the pre-sleep preparation period while retaining all sleep architecture.
+- ... so that terminal wake was excluded as well.
+- ... rather than trimmed, so that a genuinely fragmented, insomnia-like night is retained rather than discarded.
+
+## 2.5 Characteristic-Wave Detection with SSSM
+
+- This yields a window count rather than a merged event count, so a spindle spanning two adjacent windows contributes two counts.
+- [Note: SSSM is currently at the preprint stage; a formal citation will be added upon publication.]
+
+## 2.6 Sleep Cycle Analysis
+
+- Nights recorded in more than one segment (nights 27, 34 and 95) were excluded, because joining segments across acquisition gaps introduces artificial boundaries into any within-night temporal measure.
+- Because the number of peaks returned by such a procedure is not by itself evidence for a periodic process, observed peak counts were compared, night by night, with 200 phase-randomised surrogates of the same series processed identically.
+- These results are reported in the Supplementary Material and are not used as evidence in the main text.
+
+## 2.8 Preprocessing Pipeline for Clustering
+
+- ... to reduce the skewness inherent in power distributions.
+- Pairwise Pearson correlations were computed on a random subsample of 5,000 epochs (for computational efficiency).
+- To ensure that selected features capture differences across sleep stages rather than noise, ANOVA F-tests (p < 0.001) were performed on eight stage-pair contrasts.
+- Feature families differ widely both in scale and in the number of variables they contribute: spectral power yields five band values per channel, whereas the tsfresh library contributes several hundred descriptors per channel. Standardising the pooled vector would therefore allow the largest families to dominate the representation.
+- ... so that every family contributes on an equal footing irrespective of how many variables it contains.
+- ... so that epochs are compared on the shape of their feature profile rather than on its overall magnitude.
+
+## 2.9 Optimal Cluster Number Determination (Elbow Method)
+
+- Because AASM defines five stages, k = 5 was also evaluated as a theory-driven candidate. The inertia curve flattens between k = 5 and k = 6, so the elbow does not identify a single value unambiguously; the theory-driven candidate k = 5 was therefore adopted and carried forward to the final fit.
+
+## 2.10 K-Means Clustering
+
+- Agreement measures how closely two automatic partitions coincide; it does not establish that either is correct.
+
+## Part II — Whole-Brain and Source-Space Analyses
+
+- ... so the quantities mix wake and all sleep stages.
+- ... so residual ocular and movement artefacts remain.
+- ... and therefore uses slightly different band edges.
+
+## 2.11 Whole-Brain Spectral Power Topography
+
+- For the topographic analysis an average reference was applied to the cached data, because a vertex-referenced montage renders the power at the vertex itself identically zero and thereby distorts scalp maps.
+- Temporal beta and sigma hotspots in this dataset reflect temporalis and masseter EMG rather than cortical activity. The whole-brain and source-space analyses therefore used data in which this myogenic contribution had been removed in two steps.
+- ... by the median across all 30-second epochs of that night — the same robust summary as in the source-space analysis — because brief movement artefacts can inflate a mean.
+- The two forms are reported side by side because they separate a change in spectral profile from a change in total power.
+- ... and depend only on the spectral shape.
+- ... to ask whether the cross-night heterogeneity of the whole-brain spectrum depends on how states are defined.
+- ... As the number of contributing nights differed among states ...
+- The k-means partition was built from a feature set restricted to stage-discriminative features, so the two partitions are not independent; their comparison tests whether the heterogeneity is tied to one particular state definition rather than whether two independent methods agree.
+
+## 2.12 Phase–Amplitude Coupling between Slow and Spindle Bands
+
+- ... delta band (0.5–4 Hz, slightly narrower than the 0.5–4.5 Hz power band) ...
+
+## 2.13 Hemispheric Asymmetry and Antero-Posterior Gradient
+
+- Because LI is signed, its cross-night dispersion is reported as a standard deviation rather than a coefficient of variation, which would be undefined for a quantity whose mean may approach zero.
+
+## 2.14 Source-Space Analysis
+
+- Because the forward solution is identical across nights, it was computed once and stored for reuse.
+- MNE-Python represents this reference as a projection applied to the signals at analysis time rather than as a permanent change to the recording, and an EEG inverse operator cannot be computed unless the data carry such a projection; the forward solution was therefore built from information carrying the same projection for the same 226 electrodes, so that the two remain consistent.
+- ... this decimation bounds memory and computation, while the spectral estimate for each selected epoch still uses the full 30-second segment.
+- Because the sign of that normal depends on the vertex ordering of the surface mesh and is not consistent within a region, source time courses were sign-aligned within each region before averaging (a mean-flip aggregation), which reduces cancellation between sources with opposing orientations.
+- ... the atlas covers the cortical mantle only, and subcortical structures are not represented.
+- ... which is less sensitive than the mean to brief movement artefacts.
+- Both are reported because they separate a shift in spectral profile from a change in total power.
+
+## 2.15 Cross-Night Heterogeneity of Sleep Metrics
+
+- Because this ratio is undefined or unstable when the mean approaches zero, it was applied only to strictly positive markers, and for the signed laterality index, whose mean may cross zero, the standard deviation is reported instead.
+- ... a few artefact-prone locations can still generate extreme values, so each scalp marker is summarised by the median coefficient of variation over spatial locations, with the maximum reported separately.
+- ... for the relative measures the five fractions of a location sum to one, so their dispersions are coupled and are read as a description of spectral-shape variability rather than as five independent markers.
+- ... and the analysis reports how dispersion changes with k rather than a single minimum number of nights.
+- Because the windows are specified by the data rather than drawn at random, the procedure requires no resampling.
+- These values are scoped to this individual and are not a prescription for how many nights a future study should record.
+
+## 2.16 Software and Reproducibility
+
+- ... was added because whole-night 256-channel processing approaches the available 32 GB of system memory.
+
+## Editorial notes
+
+- [cz2] 须详细了解
