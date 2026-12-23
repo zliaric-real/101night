@@ -85,6 +85,7 @@
 
 ## 最近改动（倒序，收工时追加一行）
 
+- 2026-12-23 | compute-e | `my_manuscript_method.md` 清理防御性/解释性表述（仅保留客观流程、参数与判定规则）；移出内容集中到新建 `my_manuscript_method_notes.md`（按 §2.x 对应，含 §2.3 单侧方差判据/方差门控等设计理由）
 - 2026-12-22 | desktop | 按更新后的 `part2_heterogeneity_87nights.xlsx` 同步正文：Results §3.5/§3.8/§3.9 与 Table 5a/7 数字改用清洗后+226 导口径（电极级相对 beta 1.064→0.979、源相对 beta 0.813→0.767、delta 相对 0.094→0.078、源稳定性 rel_profile 0.991→0.993、abs_spatial 0.947→0.943、abs_raw 0.946→0.948、rel_spatial 0.865→0.856）；Discussion §4.1/4.3/4.6/4.7/4.8/4.9 数字同步；Methods §2.2/Part II/§2.11/§2.14/§2.15 补耳区肌电回归+逐 epoch 插值清洗及排除 30 肌电重导（226 导）口径
 - 2026-12-22 | compute-e | H1b/H1c 电极分布模板改为与 fig1 混合模板一致（传 info 用 MNE 3D→2D 球面投影，替代原 pos=loc[:2]；226 导作图 + 30 肌电重导灰点标记），重绘两图
 - 2026-12-22 | compute-e | 全脑CV/源定位按「清洗后数据 + 排除30个肌电重导（E62…E98、E162…E202）」更新：88 夜源定位重算（226导平均参考，`heterogeneity_reg_epi_excl_emg/source`）；`part2_heterogeneity_87nights.xlsx` 的 Power_*/Source_* 表（CV_Scalp/CV_Source/Nightly_*/Summary/稳定性）更新；H1b/H1c（226导插值+重导灰点）与 H4/S1 重绘；新增对照 `data/heterogeneity_cv_compare_emgclean.csv`；电极相对CV中位 beta 0.979(226导)/0.947(清洗后256导)/1.064(旧)、源空间 beta 0.767(排除重导)/0.759(清洗后256导)/0.813(旧)
