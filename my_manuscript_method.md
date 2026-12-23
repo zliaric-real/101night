@@ -36,7 +36,7 @@ The following preprocessing sequence was applied to every night:
 
 6. No re-referencing, preserving the vertex hardware reference for all scalp-level analyses. An average reference was applied at the point of use for topographic mapping and source reconstruction.
 
-For the single-channel analyses (Part I), corrections were limited to bad-channel interpolation and filtering; no independent-component or regression-based artefact removal was applied. Residual ocular and muscular artefact is retained in that signal [20]. The whole-brain and source-space analyses (Part II) additionally used the ear-region EMG correction and electrode exclusion described in §2.11.
+For the single-channel analyses (Part I), corrections were limited to bad-channel interpolation and filtering; no independent-component or regression-based artefact removal was applied. Residual ocular and muscular artefact is retained in that signal [20]. The whole-brain and source-space analyses (Part II) additionally used the lateral temporal–facial EMG correction and electrode exclusion described in §2.12.
 
 Preprocessing was implemented in MNE-Python 1.12 [18] and the processed nights were cached as float32 .fif files. Whole-montage dropouts were not corrected; affected epochs were retained in all analyses except the clustering, where all-zero epochs and epochs of near-zero amplitude were excluded.
 
@@ -56,19 +56,27 @@ A channel was flagged if it satisfied at least one of three criteria: (i) near-f
 
 The number of interpolated channels was capped at 13 per night (5% of 256). An audit record containing all detection statistics was written to disk for every record.
 
-## 2.4 Automated Sleep Staging
+## 2.4 Cross-Night Coefficient of Variation
+
+Cross-night dispersion of a marker is expressed as the coefficient of variation,
+
+CV = |σ / μ|,
+
+where σ is the cross-night sample standard deviation (n − 1 denominator) and μ is the cross-night mean. CV was applied to strictly positive markers; for the signed laterality index, whose mean may cross zero, the standard deviation is reported instead.
+
+## 2.5 Automated Sleep Staging
 
 Sleep stages were classified using YASA [17] (Yet Another Spindle Algorithm, version 0.7.0), an open-source Python package for automated sleep scoring. The SleepStaging class was applied with its default pre-trained LightGBM classifier, using EEG channel E21 (Fz) and the ocular channel E248 as inputs. The classifier outputs five sleep stages per 30-second epoch following the American Academy of Sleep Medicine (AASM) criteria: Wake (W), N1, N2, N3, and REM (R) [1].
 
 A sleep-period detection procedure was applied. The first epoch of the first run of ten consecutive non-Wake epochs was taken as sleep onset and all preceding epochs were discarded. The end of the sleep period was defined symmetrically, as the last non-Wake epoch of the night. Every single-channel statistic reported in Results is computed over this sleep period only. In the three nights in which no run of ten consecutive non-Wake epochs occurred, the night was analysed in full. Records spanning multiple .mff segments (due to recording interruptions) were stitched chronologically by their internal recording_date, with temporal gaps between segments filled as Wake epochs and the onset search performed only within the earliest segment.
 
-## 2.5 Characteristic-Wave Detection with SSSM
+## 2.6 Characteristic-Wave Detection with SSSM
 
 Discrete sleep microstructural events (characteristic waves) were detected using SSSM, a convolutional neural network implemented in PyTorch that classifies every time point into one of seven categories. The model's outputs are indexed as 0 Spindle, 1 K-complex, 2 Slow wave, 3 Sawtooth, 4 Vertex sharp, 5 Background, 6 Arousal; this ordering is the model's own and is used throughout the analysis.
 
 For wave detection, the filtered EEG signal was resampled to 100 Hz and converted to microvolts. The model processed the data using sliding windows of 300 samples (3 s) with a step of 300 samples (i.e. non-overlapping). Processing was performed in 1-hour blocks, with block boundaries aligned to the 300-sample window grid. Predictions were made independently for each of the 256 channels. Characteristic-wave counts per channel were obtained by counting the number of 3-second windows assigned to each class; a wave spanning two adjacent windows contributes two counts.
 
-## 2.6 Sleep Cycle Analysis
+## 2.7 Sleep Cycle Analysis
 
 Sleep cycles were identified from the hypnogram.
 
@@ -78,11 +86,11 @@ Sleep cycles were identified from the hypnogram.
 
 For the classical analysis we computed, per night, the number of cycles, the mean cycle duration and the duration of the first cycle. Heterogeneity was summarised by the cross-night coefficient of variation and, for nights with at least three cycles, by the within-night coefficient of variation; drift over the recording period was tested with Spearman's rank correlation against night index.
 
-## 2.7 Comprehensive Feature Extraction
+## 2.8 Comprehensive Feature Extraction
 
 A broad set of features was extracted from the EEG (E21) and ocular (E248) channels independently at each 30-second epoch. These comprised frequency-domain measures (PSD band power, spectral entropy, wavelet band power, advanced spectral descriptors and autocorrelation), time-domain statistics, Hjorth parameters, entropy and complexity/fractal measures, recurrence quantification analysis (RQA), the catch22 and tsfresh feature libraries, and counts of the seven SSSM characteristic-wave classes. In total, approximately 1,688 features were extracted per epoch. A detailed listing of feature groups, sources and approximate counts is provided in Supplementary Table S1.
 
-## 2.8 Preprocessing Pipeline for Clustering
+## 2.9 Preprocessing Pipeline for Clustering
 
 Prior to clustering, a six-step preprocessing pipeline was applied to the epoch-level feature matrix:
 
@@ -98,13 +106,13 @@ Step 5 — Stage-discriminative feature selection. ANOVA F-tests[cz2]  (p < 0.0
 
 Step 6 — Within-domain standardisation and vector normalisation. Features were divided into families by measurement domain — spectral power and spectral-shape descriptors, time-domain statistics, entropy measures, fractal and complexity measures, recurrence quantification, wavelet band power, the catch22 canonical set, the tsfresh library, and the detected wave counts — and, within each domain, by signal source (EEG or EOG). Each domain-and-source block was standardised separately to zero mean and unit variance. The standardised blocks were then concatenated, and each epoch's full feature vector was rescaled to unit L2 norm. The six steps reduced the 1,688 candidate features to 42 dimensions; one selected feature was the sole member of its domain-and-source block, could not be standardised within that block, and was therefore not carried forward.
 
-## 2.9 Optimal Cluster Number Determination (Elbow Method)
+## 2.10 Optimal Cluster Number Determination (Elbow Method)
 
 The number of clusters was determined from the inertia curve. K-means was run for k = 2 to 15 on a random subsample of 15,000 epochs. For each k the within-cluster sum of squares was recorded, and the elbow was taken as the point at which its decline decelerated most sharply.
 
 The inertia curve flattened between k = 5 and k = 6; k = 5 was adopted and carried forward to the final fit.
 
-## 2.10 K-Means Clustering
+## 2.11 K-Means Clustering
 
 The final model was fitted with k = 5 on all sleep-period epochs of the 88 nights (n = 78,766), without subsampling or class reweighting. Clustering used 50 independent initialisations, at most 500 iterations and a fixed random seed.
 
@@ -112,13 +120,13 @@ Evaluation addressed two separate questions. Internal cohesion was summarised by
 
 ## Part II — Whole-Brain and Source-Space Analyses
 
-The whole-montage analyses below differ from the single-channel analyses in three respects. First, no sleep staging enters: every 30-second epoch of every night is included. The state-conditioned analyses are the exception: they apply the same tensor to the epochs of a given stage or cluster; stage labels are otherwise used only to set the Wake versus non-Wake threshold of the EMG correction (§2.11). Second, beyond the bad-channel step above and the ear-region EMG correction (§2.11), no ocular or movement artefact rejection is applied. Third, band power is defined on the five bands above; the source-space analysis below re-filters the data and uses slightly different band edges.
+The whole-montage analyses below differ from the single-channel analyses in three respects. First, no sleep staging enters: every 30-second epoch of every night is included. The state-conditioned analyses are the exception: they apply the same tensor to the epochs of a given stage or cluster; stage labels are otherwise used only to set the Wake versus non-Wake threshold of the EMG correction (§2.12). Second, beyond the bad-channel step above and the lateral temporal–facial EMG correction (§2.12), no ocular or movement artefact rejection is applied. Third, band power is defined on the five bands above; the source-space analysis below re-filters the data and uses slightly different band edges.
 
-## 2.11 Whole-Brain Spectral Power Topography
+## 2.12 Whole-Brain Spectral Power Topography
 
 For the topographic analysis an average reference was applied to the cached data.
 
-**Ear-region EMG correction.** The whole-brain and source-space analyses used data corrected for myogenic contribution in two steps. Within each 30-s epoch, the signal was adaptively regressed against the first 12 principal components of the 32 ear-region reference electrodes in the 12–40 Hz band. Residual epochs exceeding a stage-specific threshold (0.2 during Wake, 0.1 in the other stages) were then interpolated epoch by epoch; an epoch in which more than 10% of electrodes exceeded the threshold was marked as a bad segment and left uninterpolated.
+**Lateral temporal–facial EMG correction.** The whole-brain and source-space analyses used data corrected for myogenic contribution in two steps. Within each 30-s epoch, the signal was adaptively regressed against the first 12 principal components of the 32 lateral temporal–facial reference electrodes (over the bilateral temporal and cheek regions) in the 12–40 Hz band. Residual epochs exceeding a stage-specific threshold (0.2 during Wake, 0.1 in the other stages) were then interpolated epoch by epoch; an epoch in which more than 10% of electrodes exceeded the threshold was marked as a bad segment and left uninterpolated.
 
 **Exclusion of EMG-heavy electrodes.** Thirty electrodes with the strongest myogenic leakage before correction (median relative beta > 0.016 across the 87 nights) were excluded from whole-brain scalp CV statistics and topography (226 electrodes retained). Source reconstruction used the same 226-electrode subset for the average reference and the forward solution. The spectral tensor and stored per-electrode values were still computed for all 256 electrodes.
 
@@ -132,7 +140,7 @@ Four of the ten target markers derive directly from this tensor: slow-wave activ
 
 For each state and band, the per-night maps were correlated pairwise across the 256 electrodes using Spearman's rank correlation, and the mean correlation over all night pairs was taken as the summary. The state-averaged summary for each band was computed on the nights common to all five states: the five state-specific correlation matrices were formed on that common set and averaged, giving one value per band and partition.
 
-## 2.12 Phase–Amplitude Coupling between Slow and Spindle Bands
+## 2.13 Phase–Amplitude Coupling between Slow and Spindle Bands
 
 The temporal coupling between slow waves and spindles was quantified with the modulation index (MI) of Tort et al. [24]. For each channel, the delta band (0.5–4 Hz) was extracted as the phase-giving signal and the sigma band (12–16 Hz) as the amplitude-giving signal, using fourth-order Butterworth filters applied zero-phase. Analytic signals were obtained via the Hilbert transform, yielding instantaneous delta phase φ(t) and sigma amplitude A(t).
 
@@ -144,7 +152,7 @@ H = −Σ_{j=1}^{N} P(j) log P(j) and N = 18,
 
 so that MI = 0 indicates a uniform (uncoupled) distribution of amplitude across delta phase. Epoch-level MI values were summarised per channel by their median, giving a whole-brain map of coupling between the slow and spindle bands for each night.
 
-## 2.13 Hemispheric Asymmetry and Antero-Posterior Gradient
+## 2.14 Hemispheric Asymmetry and Antero-Posterior Gradient
 
 Two spatial descriptors were derived from the epoch-resolved band-power tensor described above.
 
@@ -156,31 +164,31 @@ with positive values indicating leftward dominance. Its cross-night dispersion i
 
 Antero-posterior gradient. Using the y coordinate of the verified montage (positive anterior, confirmed against the known Fz position of E21), the anterior-most and posterior-most quartiles of channels (64 electrodes each) were selected, and the gradient was defined per band, per night, as the ratio of mean power in the anterior quartile to mean power in the posterior quartile. A value above 1 indicates anterior predominance.
 
-## 2.14 Source-Space Analysis
+## 2.15 Source-Space Analysis
 
 To move from sensor space to the cortical generators of the sleep oscillations, each night was subjected to distributed source reconstruction.
 
 Forward model. A cortical surface source space was defined on the fsaverage template brain [25] using an octahedral grid at subdivision level 5, which yields 2,052 sources at an average spacing of about 8–10 mm. The volume conductor was modelled with a three-layer boundary-element model, with conductivities of 0.3, 0.006 and 0.3 S/m for scalp, skull and brain [26]. Electrode positions were aligned to the template using an affine head-to-MRI transform estimated from the fiducial landmarks. The forward solution was computed once and stored for reuse.
 
-Inverse solution. Thirty EMG-heavy electrodes identified before correction (median relative beta > 0.016; §2.11) were removed, and an average reference was computed across the remaining 226 electrodes. The average reference was represented as a projection and applied at analysis time. The forward solution was built for the same 226 electrodes with the same projection. Data were then segmented into 30-second epochs, and every tenth epoch was submitted to the inverse operator (approximately 107 epochs per night, or about 53 min of data). The spectral estimate for each selected epoch used the full 30-second segment.
+Inverse solution. Thirty EMG-heavy electrodes identified before correction (median relative beta > 0.016; §2.12) were removed, and an average reference was computed across the remaining 226 electrodes. The average reference was represented as a projection and applied at analysis time. The forward solution was built for the same 226 electrodes with the same projection. Data were then segmented into 30-second epochs, and every tenth epoch was submitted to the inverse operator (approximately 107 epochs per night, or about 53 min of data). The spectral estimate for each selected epoch used the full 30-second segment.
 
 Source estimation and ROI summarisation. Current density was estimated with dynamic statistical parametric mapping (dSPM) [27], with each source loosely constrained to the cortical surface (loose orientation 0.2) and its normal component retained. Source time courses were sign-aligned within each region before averaging (mean-flip aggregation). Time courses were extracted for the 68 cortical regions of the Desikan–Killiany atlas [28]. For each epoch and region, band power was computed by Welch's method with 4-second windows in the five study-wide bands, together with the total 0.5–40 Hz power. Band power was expressed both in absolute terms and as a fraction of the total power in the same region. Epoch-level values were summarized per region by the median.
 
 Each night thus yielded two 68-region × 5-band matrices: an absolute matrix that retains both regional power and its spatial distribution, and a relative matrix that depends only on spectral shape. Both are reported.
 
-## 2.15 Cross-Night Heterogeneity of Sleep Metrics
+## 2.16 Cross-Night Heterogeneity of Sleep Metrics
 
-Cross-night heterogeneity was quantified at two levels: the dispersion and spatial reproducibility of the whole-brain markers across the 87 whole-brain nights, and the dependence of sleep-metric and cluster-composition estimates on the number of nights averaged.
+Cross-night heterogeneity was quantified at three levels: the dispersion of the whole-brain markers across the 87 whole-brain nights (at the scalp-electrode and source-ROI levels), the spatial reproducibility of the source-space ROI power matrices, and the dependence of sleep-metric and cluster-composition estimates on the number of nights averaged.
 
-**Dispersion and spatial reproducibility.** The first statistic described dispersion in magnitude: the coefficient of variation, computed for every scalar marker at every spatial location as the ratio of the cross-night sample standard deviation (n − 1 denominator) to the absolute mean. It was applied to strictly positive markers; for the signed laterality index, the standard deviation is reported. Across the 226 retained scalp electrodes (following exclusion of the 30 EMG-heavy electrodes, §2.11), each scalp marker is summarised by the median coefficient of variation over spatial locations, with the maximum reported separately. Both power forms described above were subjected to the same statistic.
+**Dispersion.** Cross-night dispersion was quantified with the coefficient of variation (CV) defined in §2.4. For scalp markers, CVs were computed at each of the 226 retained electrodes (following exclusion of the 30 EMG-heavy electrodes, §2.12) and summarised by their median and maximum over electrodes. For source-space ROI markers, CVs were computed at each of the 68 regions and summarised in the same way. Both absolute and relative power forms were subjected to the same statistic.
 
-The second statistic asked whether the spatial pattern of a marker is reproducible within the individual, independently of its amplitude: the per-night maps were flattened into vectors and correlated pairwise across all 3,741 pairs of nights, with the mean Pearson correlation taken as the summary. Four variants were computed: (i) the relative spectral profile of each region without further normalisation; (ii) the unnormalised absolute source-power map; (iii) the absolute map divided, within each band, by that band's mean across regions; and (iv) the same band-wise normalisation applied to the relative map. The first two retain overall amplitude; the last two isolate spatial shape.
+**Spatial reproducibility.** Spatial reproducibility was evaluated for the two source-space ROI matrices only (68 Desikan–Killiany regions × 5 bands): relative and absolute source band power. For each matrix, the per-night maps were flattened into vectors and correlated pairwise across all 3,741 pairs of nights, with the mean Pearson correlation taken as the summary. Two variants were computed: (i) the relative spectral profile of each region (relative source power) and (ii) the absolute source-power map (unnormalised absolute source power).
 
 **Dependence on the number of nights.** To describe how the estimate of each sleep metric behaves as recording nights accumulate, a deterministic sliding-window analysis was used. For each metric m, let x₁, x₂, …, x_N be the per-night values in chronological order. For every k from 2 to N, the coefficient of variation CV(k) = |SD/mean| (sample SD, ddof = 1) was computed within each consecutive window of k nights and averaged over all N − k + 1 windows, giving a trajectory of expected dispersion as a function of the number of nights averaged. In addition, the relative deviation of the cumulative mean over the first k nights from the full-sample mean, |μ(k) − μ(N)|/|μ(N)|, was recorded for the cumulative-mean summary. No convergence threshold was imposed; the full trajectory was retained.
 
 The analysis was applied to twelve metrics: total sleep time and the five stage proportions (Wake, N1, N2, N3 and REM), together with the counts of six characteristic-wave classes (spindle, K-complex, slow wave, sawtooth, vertex sharp and arousal). The same sliding-window CV was applied to the per-night composition of the five k-means clusters described above, using the 88-night clustering set (n = 78,766 epochs): for each night, the number of epochs assigned to each cluster and that number as a percentage of the night's epochs were computed, and CV(k) was evaluated over all 88 − k + 1 consecutive windows for each of the five clusters in both forms, giving ten trajectories.
 
-## 2.16 Software and Reproducibility
+## 2.17 Software and Reproducibility
 
 Preprocessing, event detection, coupling analysis, source reconstruction and statistical summarisation were implemented in Python 3.11 using MNE-Python 1.12 [18], YASA 0.7.0 [17], SciPy 1.14, NumPy 1.26, scikit-learn, and PyTorch (CPU) for the SSSM network. Every analysis module exists in two synchronised forms: a script used for batch execution and a Jupyter notebook used for interactive inspection. A memory-guard layer (subprocess isolation between modules, plus per-night free-memory checks) was used. All detection decisions, including the per-night bad-channel audit records, are retained on disk.
 

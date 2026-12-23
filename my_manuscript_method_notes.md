@@ -31,25 +31,29 @@
   - The low-correlation criterion is gated on variance. Low-amplitude channels necessarily have a lower signal-to-noise ratio and therefore a lower correlation with their neighbours. Without the variance gate, vertex-adjacent channels were repeatedly flagged; with the gate, only genuinely flat channels remained.
 - The number of interpolated channels was capped at 13 per night (5% of 256) to bound the influence of any single detection step.
 
-## 2.4 Automated Sleep Staging
+## 2.4 Cross-Night Coefficient of Variation
+
+- Because this ratio is undefined or unstable when the mean approaches zero, it was applied only to strictly positive markers, and for the signed laterality index, whose mean may cross zero, the standard deviation is reported instead.
+
+## 2.5 Automated Sleep Staging
 
 - Because the overnight recordings invariably began before sleep onset, a sleep-period detection procedure was applied.
 - ... this 5-minute (10 × 30 s) criterion was chosen empirically to exclude the pre-sleep preparation period while retaining all sleep architecture.
 - ... so that terminal wake was excluded as well.
 - ... rather than trimmed, so that a genuinely fragmented, insomnia-like night is retained rather than discarded.
 
-## 2.5 Characteristic-Wave Detection with SSSM
+## 2.6 Characteristic-Wave Detection with SSSM
 
 - This yields a window count rather than a merged event count, so a spindle spanning two adjacent windows contributes two counts.
 - [Note: SSSM is currently at the preprint stage; a formal citation will be added upon publication.]
 
-## 2.6 Sleep Cycle Analysis
+## 2.7 Sleep Cycle Analysis
 
 - Nights recorded in more than one segment (nights 27, 34 and 95) were excluded, because joining segments across acquisition gaps introduces artificial boundaries into any within-night temporal measure.
 - Because the number of peaks returned by such a procedure is not by itself evidence for a periodic process, observed peak counts were compared, night by night, with 200 phase-randomised surrogates of the same series processed identically.
 - These results are reported in the Supplementary Material and are not used as evidence in the main text.
 
-## 2.8 Preprocessing Pipeline for Clustering
+## 2.9 Preprocessing Pipeline for Clustering
 
 - ... to reduce the skewness inherent in power distributions.
 - Pairwise Pearson correlations were computed on a random subsample of 5,000 epochs (for computational efficiency).
@@ -58,11 +62,11 @@
 - ... so that every family contributes on an equal footing irrespective of how many variables it contains.
 - ... so that epochs are compared on the shape of their feature profile rather than on its overall magnitude.
 
-## 2.9 Optimal Cluster Number Determination (Elbow Method)
+## 2.10 Optimal Cluster Number Determination (Elbow Method)
 
 - Because AASM defines five stages, k = 5 was also evaluated as a theory-driven candidate. The inertia curve flattens between k = 5 and k = 6, so the elbow does not identify a single value unambiguously; the theory-driven candidate k = 5 was therefore adopted and carried forward to the final fit.
 
-## 2.10 K-Means Clustering
+## 2.11 K-Means Clustering
 
 - Agreement measures how closely two automatic partitions coincide; it does not establish that either is correct.
 
@@ -72,7 +76,7 @@
 - ... so residual ocular and movement artefacts remain.
 - ... and therefore uses slightly different band edges.
 
-## 2.11 Whole-Brain Spectral Power Topography
+## 2.12 Whole-Brain Spectral Power Topography
 
 - For the topographic analysis an average reference was applied to the cached data, because a vertex-referenced montage renders the power at the vertex itself identically zero and thereby distorts scalp maps.
 - Temporal beta and sigma hotspots in this dataset reflect temporalis and masseter EMG rather than cortical activity. The whole-brain and source-space analyses therefore used data in which this myogenic contribution had been removed in two steps.
@@ -83,15 +87,15 @@
 - ... As the number of contributing nights differed among states ...
 - The k-means partition was built from a feature set restricted to stage-discriminative features, so the two partitions are not independent; their comparison tests whether the heterogeneity is tied to one particular state definition rather than whether two independent methods agree.
 
-## 2.12 Phase–Amplitude Coupling between Slow and Spindle Bands
+## 2.13 Phase–Amplitude Coupling between Slow and Spindle Bands
 
 - ... delta band (0.5–4 Hz, slightly narrower than the 0.5–4.5 Hz power band) ...
 
-## 2.13 Hemispheric Asymmetry and Antero-Posterior Gradient
+## 2.14 Hemispheric Asymmetry and Antero-Posterior Gradient
 
 - Because LI is signed, its cross-night dispersion is reported as a standard deviation rather than a coefficient of variation, which would be undefined for a quantity whose mean may approach zero.
 
-## 2.14 Source-Space Analysis
+## 2.15 Source-Space Analysis
 
 - Because the forward solution is identical across nights, it was computed once and stored for reuse.
 - MNE-Python represents this reference as a projection applied to the signals at analysis time rather than as a permanent change to the recording, and an EEG inverse operator cannot be computed unless the data carry such a projection; the forward solution was therefore built from information carrying the same projection for the same 226 electrodes, so that the two remain consistent.
@@ -101,16 +105,17 @@
 - ... which is less sensitive than the mean to brief movement artefacts.
 - Both are reported because they separate a shift in spectral profile from a change in total power.
 
-## 2.15 Cross-Night Heterogeneity of Sleep Metrics
+## 2.16 Cross-Night Heterogeneity of Sleep Metrics
 
-- Because this ratio is undefined or unstable when the mean approaches zero, it was applied only to strictly positive markers, and for the signed laterality index, whose mean may cross zero, the standard deviation is reported instead.
+- [2026-12-23 简化] 空间模式复现由 4 个变体减为 2 个：保留 rel_profile（源空间 68×5 相对功率）与 abs_raw（源空间 68×5 未归一化绝对功率）；abs_spatial 与 rel_spatial（逐带跨区归一化）不再在正文报告，数值仍保留在 `part2_heterogeneity_87nights.xlsx` 作内部诊断。
+- 原 4 变体说明中的后两项 rationale：abs_spatial = 绝对功率逐带除以该带跨区均值；rel_spatial = 相对功率逐带除以该带跨区均值；用于剥离整体幅度、仅保留带内空间形状。
 - ... a few artefact-prone locations can still generate extreme values, so each scalp marker is summarised by the median coefficient of variation over spatial locations, with the maximum reported separately.
 - ... for the relative measures the five fractions of a location sum to one, so their dispersions are coupled and are read as a description of spectral-shape variability rather than as five independent markers.
 - ... and the analysis reports how dispersion changes with k rather than a single minimum number of nights.
 - Because the windows are specified by the data rather than drawn at random, the procedure requires no resampling.
 - These values are scoped to this individual and are not a prescription for how many nights a future study should record.
 
-## 2.16 Software and Reproducibility
+## 2.17 Software and Reproducibility
 
 - ... was added because whole-night 256-channel processing approaches the available 32 GB of system memory.
 

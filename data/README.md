@@ -84,7 +84,7 @@
 
 对应稿件：§3.7、§3.9、§3.10、§3.11。
 
-**2026-12-22 更新**：`Power_*` 与 `Source_*` 相关表（`CV_Scalp` 的 Power 行、`Nightly_Scalp` 的 Power 列、`CV_Source`、`Nightly_Source`、`Source_Stability`、`Summary` 对应行）已改用耳部肌电清洗后数据（12–40 Hz 回归 + 逐 epoch 插值）。全脑电极级 CV 的统计/作图与源定位排除清洗前 87 夜中位 rel_beta > 0.016 的 30 个肌电重导（E62…E98、E162…E202；源定位 88 夜以剩余 226 导平均参考重算 dSPM）；`CV_Scalp` / `Nightly_Scalp` 仍保留 256 导原始值，H1b/H1c 只对 226 导插值。其余特征（SpindleDensity/PAC/Laterality/APGradient）未在本次更新范围；新旧对照见 `heterogeneity_cv_compare_emgclean.csv`。
+**2026-12-22 更新**：`Power_*` 与 `Source_*` 相关表（`CV_Scalp` 的 Power 行、`Nightly_Scalp` 的 Power 列、`CV_Source`、`Nightly_Source`、`Source_Stability`、`Summary` 对应行）已改用侧颞–面颊（lateral temporal–facial）肌电清洗后数据（12–40 Hz 回归 + 逐 epoch 插值）。全脑电极级 CV 的统计/作图与源定位排除清洗前 87 夜中位 rel_beta > 0.016 的 30 个肌电重导（E62…E98、E162…E202；源定位 88 夜以剩余 226 导平均参考重算 dSPM）；`CV_Scalp` / `Nightly_Scalp` 仍保留 256 导原始值，H1b/H1c 只对 226 导插值。其余特征（SpindleDensity/PAC/Laterality/APGradient）未在本次更新范围；新旧对照见 `heterogeneity_cv_compare_emgclean.csv`。`Source_Stability` / `Summary_Stability` / `Summary` 中仍保留 `Stability_abs_spatial` 与 `Stability_rel_spatial` 两个逐带跨区归一化诊断值，但正文（2026-12-23 起）只报告 `Stability_rel_profile` 与 `Stability_abs_raw`。
 
 ---
 
