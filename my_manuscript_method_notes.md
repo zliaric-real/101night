@@ -78,6 +78,7 @@
 
 ## 2.12 Whole-Brain Spectral Power Topography
 
+- The spectral tensor and stored per-electrode values were still computed for all 256 electrodes. [2026-12-25: 该句仅说明底层存储（CV_Scalp/Nightly_Scalp）保留 256 导；所有正文头皮地形图（含 5×5 分期/簇图）均按 226 导作图、30 重导以灰点标出，故方法正文删去此句]
 - For the topographic analysis an average reference was applied to the cached data, because a vertex-referenced montage renders the power at the vertex itself identically zero and thereby distorts scalp maps.
 - Temporal beta and sigma hotspots in this dataset reflect temporalis and masseter EMG rather than cortical activity. The whole-brain and source-space analyses therefore used data in which this myogenic contribution had been removed in two steps.
 - ... by the median across all 30-second epochs of that night — the same robust summary as in the source-space analysis — because brief movement artefacts can inflate a mean.

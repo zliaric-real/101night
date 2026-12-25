@@ -85,6 +85,7 @@
 
 ## 最近改动（倒序，收工时追加一行）
 
+- 2026-12-25 | compute-e | fig1 5×5 地形图（fig1_topography_yasa/kmeans）改用 226 导插值 + 30 肌电重导灰点（与 H1b/H1c 一致）；Methods §2.12 删除“仍计算 256 导”的存储说明句并注明 5×5 图按 226 导显示；notes 记录
 - 2026-12-23 | compute-e | 正文口径修订：ear-region → lateral temporal–facial（Method/Results/Discussion/notes）；CV 定义提前为新 §2.4 并顺延章节（§2.4–2.17；原 §2.11 引用改为 §2.12）；空间模式复现明确仅源空间 ROI 矩阵并简化为 2 个变体（rel_profile、abs_raw），Results §3.8/Table 7/Discussion 同步
 - 2026-12-23 | compute-e | `my_manuscript_method.md` §2.7 特征表移出正文：Table 1 → Supplementary Table S1（新建 `my_manuscript_supplementary.md`），正文改为概述段落并引用 Supplementary Table S1（同时消除与 Results Table 1 的编号冲突）
 - 2026-12-23 | compute-e | `my_manuscript_method.md` 清理防御性/解释性表述（仅保留客观流程、参数与判定规则）；移出内容集中到新建 `my_manuscript_method_notes.md`（按 §2.x 对应，含 §2.3 单侧方差判据/方差门控等设计理由）
