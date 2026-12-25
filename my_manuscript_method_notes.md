@@ -79,6 +79,7 @@
 ## 2.12 Whole-Brain Spectral Power Topography
 
 - [2026-12-25 通道数核对] PSD 段原写 256 导，与“排除 30 重导后 226 导用于全部已报告分析”不一致；正文改为 226 导（tensor 形状 ×226）。注：底层计算与存储的 PSD tensor 仍为 256 导，保留的 226 导数值与按 226 导逐导估计等价（PSD 逐导计算；平均参考在全部缓存 256 导上完成）。
+- [2026-12-25 删段] 原句：Four of the ten target markers derive directly from this tensor: slow-wave activity (SWA), taken as delta-band power; spindle expression measured spectrally, taken as sigma-band power; and the state-conditioned topographies, which apply the same tensor to the epochs of a given stage or cluster. —— 属于对 Part I 指标体系的回顾性说明，不构成 Part II 方法步骤，已删除。
 
 - The spectral tensor and stored per-electrode values were still computed for all 256 electrodes. [2026-12-25: 该句仅说明底层存储（CV_Scalp/Nightly_Scalp）保留 256 导；所有正文头皮地形图（含 5×5 分期/簇图）均按 226 导作图、30 重导以灰点标出，故方法正文删去此句]
 - For the topographic analysis an average reference was applied to the cached data, because a vertex-referenced montage renders the power at the vertex itself identically zero and thereby distorts scalp maps.
