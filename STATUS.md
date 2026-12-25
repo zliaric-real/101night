@@ -48,7 +48,7 @@
 3. [x] **全脑CV与源定位按「排除30个肌电重导」更新（计算端已完成，2026-12-22）**：电极集合 = 清洗前 87 夜中位 rel_beta > 0.016 的 30 导（E62…E98、E162…E202）。电极级：清洗后 PSD 重算，CV 统计/作图按 226 导（H1b/H1c，全 256 导对照见 `data/heterogeneity_cv_compare_emgclean.csv`）；源定位：88 夜重跑清洗后用 226 导平均参考 + fwd 取子集重做 dSPM（`heterogeneity_reg_epi_excl_emg/source`）。已更新 `data/part2_heterogeneity_87nights.xlsx` 中 Power_*/Source_* 相关表与 H1b/H1c/H4/S1 图。
    - 结果：电极级相对 CV 中位（226 导）delta 0.078 / theta 0.196 / alpha 0.598 / sigma 0.690 / beta 0.979；源空间相对 CV 中位 delta 0.071 / theta 0.174 / alpha 0.401 / sigma 0.469 / beta 0.767；源稳定性 rel_profile r=0.993、abs_raw 0.948、abs_spatial 0.943、rel_spatial 0.856。
 4. [x] **正文数字同步（desktop 已完成，2026-12-22）**：已按更新后的 `data/part2_heterogeneity_87nights.xlsx` 同步 Results §3.5/§3.8/§3.9 与 Table 5a、Table 7 数字及图引用（H1b/H1c 注明 226 导+30 重导灰点），Discussion 相关数字全部与 Results 一致；Methods §2.2 / Part II 引言 / §2.12 / §2.15 / §2.16 补侧颞–面颊肌电回归+逐 epoch 插值清洗与「全脑 CV 统计/作图、源定位平均参考排除 30 肌电重导（226 导）」口径
-   - 注：§3.9 drift（delta ρ = −0.398 / beta ρ = +0.392）与 §3.5 状态条件地形图 r（0.887 等）不在本次更新表内，未改动，如需按清洗数据重算需计算端确认
+   - 注：§3.9 drift（delta ρ = −0.398 / beta ρ = +0.392）不在本次更新表内，未改动；§3.5 状态条件地形图 r 已于 2026-12-25 按清洗后 PSD + 226 导重算并同步 Results/Discussion
 5. [ ] **Discussion 全篇复核（laptop）**
    - 下一步：对照「关键结论口径」通读 `my_manuscript_discussion.md`，确认无旧"绝对/相对相反"表述残留、引用数字与 Results 一致
 
@@ -85,6 +85,7 @@
 
 ## 最近改动（倒序，收工时追加一行）
 
+- 2026-12-25 | compute-e | state-conditioned 跨夜 Spearman r 按清洗后 PSD + 226 导重算并同步：YASA delta/theta/alpha/sigma/beta = 0.893/0.871/0.811/0.769/0.599，k-means = 0.901/0.891/0.815/0.785/0.617；区间 0.60–0.90，最大分区间差 0.020；Methods §2.12 改为 226 导，Results §3.5 与 Discussion §4.1/4.4/4.9 数字更新
 - 2026-12-25 | compute-e | fig1 5×5 地形图（fig1_topography_yasa/kmeans）改用 226 导插值 + 30 肌电重导灰点（与 H1b/H1c 一致）；Methods §2.12 删除“仍计算 256 导”的存储说明句并注明 5×5 图按 226 导显示；notes 记录
 - 2026-12-23 | compute-e | 正文口径修订：ear-region → lateral temporal–facial（Method/Results/Discussion/notes）；CV 定义提前为新 §2.4 并顺延章节（§2.4–2.17；原 §2.11 引用改为 §2.12）；空间模式复现明确仅源空间 ROI 矩阵并简化为 2 个变体（rel_profile、abs_raw），Results §3.8/Table 7/Discussion 同步
 - 2026-12-23 | compute-e | `my_manuscript_method.md` §2.7 特征表移出正文：Table 1 → Supplementary Table S1（新建 `my_manuscript_supplementary.md`），正文改为概述段落并引用 Supplementary Table S1（同时消除与 Results Table 1 的编号冲突）
