@@ -48,6 +48,13 @@
 
 - 原句：Because the ratio uses the extreme anterior and posterior quartiles, the sigma value quantifies the gradient across the montage rather than the location of the centro-parietal spindle maximum.
 
+## §3.5 频带设定不一致记录（2026-12-25 核对）
+
+- 电极级五频带：delta 0.5–4.5、theta 4.5–8、alpha 8–12、sigma 12–16、beta 16–30 Hz；相对功率分母 = 五带之和（0.5–30 Hz），各通道五带相对值之和为 1。
+- 源空间（m5_source_localization.py）：delta 0.5–4、theta 4–8、alpha 8–12、sigma 12–16、beta 16–30 Hz；相对功率分母 = 区域总功率 0.5–40 Hz，五带相对值之和 ≈ 0.973（Table 5a）。
+- PAC（§2.13）：delta 0.5–4 Hz、sigma 12–16 Hz。
+- 说明：这些差异已按现状在 Results §3.5 新段落中报告，并在 Methods §2.15 将源空间频带与分母改为实际值。
+
 ## §3.8 Source-space power and the stability of spatial patterns
 
 - 原句（局限性）：These estimates rest on a template head model, a diagonal noise covariance, and a roughly 10% subsample of each night except in the three multi-segment nights, which were inverted in full; the source-space re-filtering uses slightly different band edges. They are therefore exploratory.

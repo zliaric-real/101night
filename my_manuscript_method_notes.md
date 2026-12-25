@@ -74,7 +74,7 @@
 
 - ... so the quantities mix wake and all sleep stages.
 - ... so residual ocular and movement artefacts remain.
-- ... and therefore uses slightly different band edges.
+- ... and therefore uses slightly different band edges.（源空间实际为 delta 0.5–4 Hz、theta 4–8 Hz、alpha 8–12、sigma 12–16、beta 16–30 Hz，总功率分母 0.5–40 Hz；与电极级 delta 0.5–4.5 / theta 4.5–8、分母 0.5–30 Hz 不同）
 
 ## 2.12 Whole-Brain Spectral Power Topography
 

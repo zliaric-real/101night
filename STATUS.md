@@ -85,6 +85,7 @@
 
 ## 最近改动（倒序，收工时追加一行）
 
+- 2026-12-25 | compute-e | Results §3.5 报告频带设定不一致：电极级 delta 0.5–4.5/theta 4.5–8/分母 0.5–30；源空间 delta 0.5–4/theta 4–8/分母 0.5–40（五带和 0.973）；PAC delta 0.5–4/sigma 12–16。同步修正 Methods §2.15 源空间频带与分母、Results §3.8 与 Table 5a units，记入 results notes
 - 2026-12-25 | compute-e | Methods §2.12 删除“Four of the ten target markers derive directly from this tensor”整段（记入 method notes）；Results 核查并更正绝对 beta CV 空间格局（226 导：max 2.212 在 E110 后部单导、其余 0.221–1.105，非左颞热点；相对 beta 0.489–1.698）；Results 清除防御性/局限性写作，移入新建 `my_manuscript_results_notes.md`
 - 2026-12-25 | compute-e | Methods §2.12 通道数一致性核对：PSD 句与 tensor 形状由 256 改为 226 导（与排除 30 肌电重导后的分析口径一致）；明确平均参考在缓存 256 导数据上完成、30 重导不参与所有已报告 scalp 统计/地形图；其余 256 导表述（采集、预处理、坏导上限、SSSM）保留
 - 2026-12-25 | compute-e | state-conditioned 跨夜 Spearman r 按清洗后 PSD + 226 导重算并同步：YASA delta/theta/alpha/sigma/beta = 0.893/0.871/0.811/0.769/0.599，k-means = 0.901/0.891/0.815/0.785/0.617；区间 0.60–0.90，最大分区间差 0.020；Methods §2.12 改为 226 导，Results §3.5 与 Discussion §4.1/4.4/4.9 数字更新
