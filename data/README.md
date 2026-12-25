@@ -86,6 +86,8 @@
 
 **2026-12-22 更新**：`Power_*` 与 `Source_*` 相关表（`CV_Scalp` 的 Power 行、`Nightly_Scalp` 的 Power 列、`CV_Source`、`Nightly_Source`、`Source_Stability`、`Summary` 对应行）已改用侧颞–面颊（lateral temporal–facial）肌电清洗后数据（12–40 Hz 回归 + 逐 epoch 插值）。全脑电极级 CV 的统计/作图与源定位排除清洗前 87 夜中位 rel_beta > 0.016 的 30 个肌电重导（E62…E98、E162…E202；源定位 88 夜以剩余 226 导平均参考重算 dSPM）；`CV_Scalp` / `Nightly_Scalp` 仍保留 256 导原始值，H1b/H1c 只对 226 导插值。其余特征（SpindleDensity/PAC/Laterality/APGradient）未在本次更新范围；新旧对照见 `heterogeneity_cv_compare_emgclean.csv`。`Source_Stability` / `Summary_Stability` / `Summary` 中仍保留 `Stability_abs_spatial` 与 `Stability_rel_spatial` 两个逐带跨区归一化诊断值，但正文（2026-12-23 起）只报告 `Stability_rel_profile` 与 `Stability_abs_raw`。
 
+**2026-12-25 更新（频带统一）**：Part II 全研究统一频带为 delta 0.5–4、theta 4–8、alpha 8–12、sigma 12–16、beta 16–30 Hz，相对功率分母统一为五带之和（0.5–30 Hz）。电极级 PSD 以新频带重新清洗/计算（`heterogeneity_reg_epi_4hz/psd`，88 夜，复用原逐 epoch 插值 flags）；源空间绝对功率不变（原源频带已是 delta 0.5–4 / theta 4–8），相对功率按逐 epoch 五带和归一化后取中位数重算。`Power_*` / `Source_*` 相关表、`heterogeneity_cv_compare_emgclean.csv`、H1b/H1c/H4/S1 与 fig1 5×5 图均已按新频带更新；PAC 仍为 delta 0.5–4 / sigma 12–16（与统一口径一致）。
+
 ---
 
 ## 6. 未包含的中间数据
@@ -105,4 +107,4 @@
 
 - 聚类：k-means，k = 5，`n_init = 50`，`max_iter = 500`，`random_state = 42`，无平衡采样。42 维特征经分组标准化后做 L2 归一化。
 - 稳定性已检验：8 个不同 `random_state` 下全记录一致率 0.5859–0.5861（SD = 0.0001），inertia 恒为 4.6511 × 10⁴，即解为全局最优而非随机波动。
-- 单通道频谱特征的频带为 delta 0.5–4、theta 4–8、alpha 8–13、beta 13–30、gamma 30–45 Hz，各带功率以该窗口总功率为分母；全脑分析的频带为 delta 0.5–4.5、theta 4.5–8、alpha 8–12、sigma 12–16、beta 16–30 Hz（绝对功率）。两者不同源，不可混用。
+- 单通道频谱特征的频带为 delta 0.5–4、theta 4–8、alpha 8–13、beta 13–30、gamma 30–45 Hz，各带功率以该窗口总功率为分母；全脑/源空间分析的频带为 delta 0.5–4、theta 4–8、alpha 8–12、sigma 12–16、beta 16–30 Hz（2026-12-25 起统一；相对功率分母为五带之和 0.5–30 Hz）。两者 alpha/beta 定义不同源，不可混用。

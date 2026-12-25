@@ -34,7 +34,7 @@ plt.rcParams.update({
 })
 
 BANDS = ["delta", "theta", "alpha", "sigma", "beta"]
-NICE = {"delta": "Delta (0.5–4.5 Hz)", "theta": "Theta (4.5–8 Hz)",
+NICE = {"delta": "Delta (0.5–4 Hz)", "theta": "Theta (4–8 Hz)",
         "alpha": "Alpha (8–12 Hz)", "sigma": "Sigma (12–16 Hz)",
         "beta": "Beta (16–30 Hz)"}
 

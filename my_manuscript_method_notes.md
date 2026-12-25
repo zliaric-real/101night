@@ -74,7 +74,7 @@
 
 - ... so the quantities mix wake and all sleep stages.
 - ... so residual ocular and movement artefacts remain.
-- ... and therefore uses slightly different band edges.（源空间实际为 delta 0.5–4 Hz、theta 4–8 Hz、alpha 8–12、sigma 12–16、beta 16–30 Hz，总功率分母 0.5–40 Hz；与电极级 delta 0.5–4.5 / theta 4.5–8、分母 0.5–30 Hz 不同）
+- ... and therefore uses slightly different band edges. [2026-12-25 更新：全研究已统一为 delta 0.5–4、theta 4–8、alpha 8–12、sigma 12–16、beta 16–30 Hz；源空间相对功率分母改为五带之和（0.5–30 Hz），与电极级一致；旧源空间分母 0.5–40 Hz 已弃用]
 
 ## 2.12 Whole-Brain Spectral Power Topography
 
@@ -93,7 +93,7 @@
 
 ## 2.13 Phase–Amplitude Coupling between Slow and Spindle Bands
 
-- ... delta band (0.5–4 Hz, slightly narrower than the 0.5–4.5 Hz power band) ...
+- ... delta band (0.5–4 Hz) ... [2026-12-25：全研究 delta 已统一为 0.5–4 Hz，不再是例外]
 
 ## 2.14 Hemispheric Asymmetry and Antero-Posterior Gradient
 

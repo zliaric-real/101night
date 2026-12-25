@@ -48,12 +48,12 @@
 
 - 原句：Because the ratio uses the extreme anterior and posterior quartiles, the sigma value quantifies the gradient across the montage rather than the location of the centro-parietal spindle maximum.
 
-## §3.5 频带设定不一致记录（2026-12-25 核对）
+## §3.5 频带统一记录（2026-12-25 已解决）
 
-- 电极级五频带：delta 0.5–4.5、theta 4.5–8、alpha 8–12、sigma 12–16、beta 16–30 Hz；相对功率分母 = 五带之和（0.5–30 Hz），各通道五带相对值之和为 1。
-- 源空间（m5_source_localization.py）：delta 0.5–4、theta 4–8、alpha 8–12、sigma 12–16、beta 16–30 Hz；相对功率分母 = 区域总功率 0.5–40 Hz，五带相对值之和 ≈ 0.973（Table 5a）。
-- PAC（§2.13）：delta 0.5–4 Hz、sigma 12–16 Hz。
-- 说明：这些差异已按现状在 Results §3.5 新段落中报告，并在 Methods §2.15 将源空间频带与分母改为实际值。
+- 原不一致：电极级 delta 0.5–4.5 / theta 4.5–8、分母 0.5–30；源空间 delta 0.5–4 / theta 4–8、分母 0.5–40；PAC delta 0.5–4。
+- 2026-12-25 按用户决定统一：全研究（电极级 PSD 与源空间）统一为 delta 0.5–4、theta 4–8、alpha 8–12、sigma 12–16、beta 16–30 Hz；相对功率分母均为五带之和（0.5–30 Hz）。
+- 重算口径：电极级重新清洗+PSD（新目录 `heterogeneity_reg_epi_4hz/psd`，复用原插值 flags）；源空间绝对功率不变（原源频带已是统一频带），相对功率由逐 epoch 五带和归一化后取中位数重算。
+- Part I 单通道频谱特征仍为其历史口径（delta 0.5–4、theta 4–8、alpha 8–13、beta 13–30、gamma 30–45 Hz，见 data/README 与 feature_101night_analy.py），未重算；Supplementary Table S1 已改为如实描述该口径。
 
 ## §3.8 Source-space power and the stability of spatial patterns
 
