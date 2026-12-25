@@ -85,6 +85,7 @@
 
 ## 最近改动（倒序，收工时追加一行）
 
+- 2026-12-25 | compute-e | Methods §2.12 通道数一致性核对：PSD 句与 tensor 形状由 256 改为 226 导（与排除 30 肌电重导后的分析口径一致）；明确平均参考在缓存 256 导数据上完成、30 重导不参与所有已报告 scalp 统计/地形图；其余 256 导表述（采集、预处理、坏导上限、SSSM）保留
 - 2026-12-25 | compute-e | state-conditioned 跨夜 Spearman r 按清洗后 PSD + 226 导重算并同步：YASA delta/theta/alpha/sigma/beta = 0.893/0.871/0.811/0.769/0.599，k-means = 0.901/0.891/0.815/0.785/0.617；区间 0.60–0.90，最大分区间差 0.020；Methods §2.12 改为 226 导，Results §3.5 与 Discussion §4.1/4.4/4.9 数字更新
 - 2026-12-25 | compute-e | fig1 5×5 地形图（fig1_topography_yasa/kmeans）改用 226 导插值 + 30 肌电重导灰点（与 H1b/H1c 一致）；Methods §2.12 删除“仍计算 256 导”的存储说明句并注明 5×5 图按 226 导显示；notes 记录
 - 2026-12-23 | compute-e | 正文口径修订：ear-region → lateral temporal–facial（Method/Results/Discussion/notes）；CV 定义提前为新 §2.4 并顺延章节（§2.4–2.17；原 §2.11 引用改为 §2.12）；空间模式复现明确仅源空间 ROI 矩阵并简化为 2 个变体（rel_profile、abs_raw），Results §3.8/Table 7/Discussion 同步
