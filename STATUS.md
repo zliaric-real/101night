@@ -85,6 +85,7 @@
 
 ## 最近改动（倒序，收工时追加一行）
 
+- 2026-12-26 | compute-e | Discussion 修订：§4.1 首段明确主目标为跨夜异质性与空间分辨标记稳定性、单导联聚类降为次要；§4.2 精简（保留 0.569/κ=0.432、分期 recall 与两条限制）；§4.6(1) 重写 PAC/MI 段（承认未做 NREM 分层是设计缺陷，明确所需 NREM 分层+正负对照，不再以“全夜稀释”辩解）；§4.7 扩写文献联系（现有文献 + 新增 17 篇 [31]–[47]：个体指纹、最少夜数、慢波/纺锤地形、偏侧化、EMG、季节漂移、PAC）；同步 `my_manuscript_references.md`（31–47）
 - 2026-12-25 | compute-e | 全研究 Part II 频带统一为 delta 0.5–4 / theta 4–8 / alpha 8–12 / sigma 12–16 / beta 16–30，相对功率分母均为五带之和（0.5–30）。重算 88 夜电极 PSD（`heterogeneity_reg_epi_4hz/psd`，复用原插值 flags）、源空间相对功率（源绝对功率不变）、全部 CV/xlsx/compare、H1b/H1c/H4/S1/fig1 5×5 与 state-conditioned r；同步 Methods/Results/Discussion/notes/S1/data README
 - 2026-12-25 | compute-e | Methods §2.12 删除“Four of the ten target markers derive directly from this tensor”整段（记入 method notes）；Results 核查并更正绝对 beta CV 空间格局（226 导：max 2.212 在 E110 后部单导、其余 0.221–1.105，非左颞热点；相对 beta 0.489–1.698）；Results 清除防御性/局限性写作，移入新建 `my_manuscript_results_notes.md`
 - 2026-12-25 | compute-e | Methods §2.12 通道数一致性核对：PSD 句与 tensor 形状由 256 改为 226 导（与排除 30 肌电重导后的分析口径一致）；明确平均参考在缓存 256 导数据上完成、30 重导不参与所有已报告 scalp 统计/地形图；其余 256 导表述（采集、预处理、坏导上限、SSSM）保留
