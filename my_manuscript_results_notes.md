@@ -43,6 +43,7 @@
 ## §3.6 Phase–amplitude coupling between slow and spindle bands
 
 - 原句：A negative control (statistically independent phase and amplitude) was not implemented.
+- 2026-12-27 更新：§3.6 整节改写为清洗后 226 导、87 夜口径，并新增 YASA 分期分层 MI（Table 5c）、正对照 0.078、随机时间滞后替代与配对超额。旧 §3.6 数字（whole-night MI 0.001335 ± 0.000121、median 0.001327、IQR [0.001244,0.001421]、max 0.004026、范围 3.03×、CV 0.089、MI–CV ρ = +0.613、正对照 0.0025）已被替换；旧全夜值为未清洗 256 导口径。新全夜值：0.001376 ± 0.000128（median 0.001358, IQR [0.001242,0.001472], max 0.005989, 范围 4.41×, CV 0.093, MI–CV ρ = 0.439）。
 
 ## §3.7 Hemispheric asymmetry and antero-posterior gradient
 

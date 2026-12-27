@@ -123,6 +123,11 @@
 
 - ... was added because whole-night 256-channel processing approaches the available 32 GB of system memory.
 
+## 2.13 Phase–Amplitude Coupling between Slow and Spindle Bands
+
+- 2026-12-27：按用户要求补充 NREM 分期分层 MI。PAC 改在肌电清洗后 226 导、87 夜上计算（与 Part II 其他标记一致；旧版未清洗 256 导数字废弃）。正对照明确为 1 Hz 慢波 + 0.3×14 Hz 受 1 Hz 相位调制（深度 0.9）的复合信号，经同一滤波/Hilbert/18-bin 链得 MI = 0.078（旧版记 0.0025 与所写定义不符，已更正）。负对照为 epoch 内 sigma 幅度 8 次随机循环移位（3–27 s）；统计为跨夜配对 Wilcoxon 符号秩检验。
+- 设计理由：慢–纺锤耦合具有分期与相位特异性 [11,12]，仅做全夜平均会掩盖阶段差异；但 30 s epoch 中位数 MI 仍受估计器底线与替代零分布阶段偏差影响，只能作为可行性探针，不能当作稳定个体标记。
+
 ## Editorial notes
 
 - [cz2] 须详细了解

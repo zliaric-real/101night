@@ -120,7 +120,7 @@ Evaluation addressed two separate questions. Internal cohesion was summarised by
 
 ## Part II — Whole-Brain and Source-Space Analyses
 
-The whole-montage analyses below differ from the single-channel analyses in three respects. First, no sleep staging enters: every 30-second epoch of every night is included. The state-conditioned analyses are the exception: they apply the same tensor to the epochs of a given stage or cluster; stage labels are otherwise used only to set the Wake versus non-Wake threshold of the EMG correction (§2.12). Second, beyond the bad-channel step above and the lateral temporal–facial EMG correction (§2.12), no ocular or movement artefact rejection is applied. Third, band power is defined on the five bands above; the source-space analysis below re-filters the data and uses slightly different band edges.
+The whole-montage analyses below differ from the single-channel analyses in three respects. First, sleep staging does not enter except in two places: the state-conditioned analyses, which apply the same tensor to the epochs of a given stage or cluster, and the stage-stratified phase–amplitude coupling analysis (§2.13); elsewhere stage labels are used only to set the Wake versus non-Wake threshold of the EMG correction (§2.12). Second, beyond the bad-channel step above and the lateral temporal–facial EMG correction (§2.12), no ocular or movement artefact rejection is applied. Third, band power is defined on the five bands above; the source-space analysis below re-filters the data and uses slightly different band edges.
 
 ## 2.12 Whole-Brain Spectral Power Topography
 
@@ -140,7 +140,9 @@ For each state and band, the per-night maps were correlated pairwise across the 
 
 ## 2.13 Phase–Amplitude Coupling between Slow and Spindle Bands
 
-The temporal coupling between slow waves and spindles was quantified with the modulation index (MI) of Tort et al. [24]. For each channel, the delta band (0.5–4 Hz) was extracted as the phase-giving signal and the sigma band (12–16 Hz) as the amplitude-giving signal, using fourth-order Butterworth filters applied zero-phase. Analytic signals were obtained via the Hilbert transform, yielding instantaneous delta phase φ(t) and sigma amplitude A(t).
+The temporal coupling between slow waves and spindles was quantified with the modulation index (MI) of Tort et al. [24], using the lateral temporal–facial EMG-corrected, average-referenced data and the 226 retained electrodes of §2.12 (87 nights; Nathalie-3 excluded as in all whole-brain analyses).
+
+For each channel, the delta band (0.5–4 Hz) was extracted as the phase-giving signal and the sigma band (12–16 Hz) as the amplitude-giving signal, using fourth-order Butterworth filters applied zero-phase. Filtering and the Hilbert transform were performed on 50-epoch blocks (25 min) flanked by 10 epochs (5 min) of cleaned signal on each side (reflection padding at the night edges), and the central 50 epochs were retained, so that epoch-level phase and amplitude were not affected by block edges. Analytic signals yielded instantaneous delta phase φ(t) and sigma amplitude A(t).
 
 MI was computed within each 30-second epoch. Phase was binned into 18 bins of 20° each; the mean sigma amplitude was computed for each bin and normalised to a probability distribution P(j) over bins; and MI was defined as
 
@@ -148,7 +150,9 @@ MI = (log N − H)/log N, where
 
 H = −Σ_{j=1}^{N} P(j) log P(j) and N = 18,
 
-so that MI = 0 indicates a uniform (uncoupled) distribution of amplitude across delta phase. Epoch-level MI values were summarised per channel by their median, giving a whole-brain map of coupling between the slow and spindle bands for each night.
+so that MI = 0 indicates a uniform (uncoupled) distribution of amplitude across delta phase. Per-channel values were summarised by the median across epochs. The whole-night value used all 30-second epochs of a night; stage-stratified values used the epochs assigned by YASA (Wake, N1, N2, N3, REM; NREM = N1–N3), requiring at least ten 30-second epochs (5 min) in a stage–night cell, as in the state-conditioned analyses. Cells below this threshold were treated as missing; 85–87 nights contributed per stage.
+
+**Controls.** A positive control was generated as a synthetic signal combining a 1 Hz slow oscillation with a 14 Hz oscillation whose amplitude was modulated at 1 Hz (modulation depth 0.9), s(t) = sin(2π·1·t) + 0.3·sin(2π·14·t)[1 + 0.9·sin(2π·1·t)], and processed through the identical filtering, Hilbert-transform and binning chain; its median MI was 0.078. For the negative control, sigma amplitude was circularly shifted within each epoch by 8 random lags drawn uniformly from 3–27 s (300–2,700 samples at 100 Hz), with lags redrawn for each epoch; the mean surrogate MI was recorded per epoch and channel. The paired excess MI was defined as observed MI minus surrogate MI, and its significance across nights was assessed with a two-sided Wilcoxon signed-rank test on the per-night median across electrodes of the paired excess.
 
 ## 2.14 Hemispheric Asymmetry and Antero-Posterior Gradient
 

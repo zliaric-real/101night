@@ -2,7 +2,7 @@
 
 本目录收录计算慢波（delta）相位与纺锤波（sigma）幅度耦合强度的代码。
 
-对应稿件 §3.9（Slow wave–spindle coupling）与 Table 5b 中的 `Coupling_PAC` 行。
+对应稿件 §2.13（Methods）、§3.6 与 Table 5b/5c（Results）、§4.6(1) 与 §4.7（Discussion）。
 
 ---
 
@@ -10,136 +10,136 @@
 
 | 文件 | 作用 |
 |---|---|
-| `m3_coupling.py` | 逐夜计算 256 导的 Tort 调制指数（模块 M3） |
+| `m3_coupling.py` | **旧版**（2026-11）：逐夜 256 导、未清洗数据的 Tort 调制指数（模块 M3）；仅作历史存档，其数值已被新版取代 |
+| `m3b_pac_stages.py` | **新版**（2026-12-27）：在与 Part II 其他标记相同的口径上（肌电清洗后数据、226 个保留导、87 夜）计算逐 epoch MI，并保存 8 次随机时间滞后替代值；供分阶段汇总 |
+| `m3c_pac_stage_summary.py` | 汇总 `{night}_pac_ep.npz`：按 YASA 分期（Wake/N1/N2/N3/REM/NREM）与全夜统计 MI、替代 MI、配对超额、CV、Wilcoxon 检验 |
 
-原文件位于 `E:\zhaochenhao\101night_analy\101night-master\m3_coupling.py`，本副本仅改动工作目录默认值并补充修改记录，计算逻辑未动。
+`m3_coupling.py` 原文件位于 `E:\zhaochenhao\101night_analy\101night-master\m3_coupling.py`，仓库副本仅改动工作目录默认值。
 
 ---
 
-## 二、方法
+## 二、方法（新版 m3b_pac_stages.py）
 
-**度量**：Tort 调制指数（Tort et al., 2010）
+**与 Part II 一致的前处理**（逐 epoch，与 `psd_4hz_worker.py` 相同）：
 
-```
-MI = (log N − H) / log N
-H  = −Σ P(j) · log P(j)
-P(j) = 第 j 个相位 bin 的平均幅度 / 各 bin 平均幅度之和
-```
+- 输入：`heterogeneity_formal/preprocessed/{night}_eeg.fif`（88 夜合并文件，含 Nathalie-27/34/95）
+- 12–40 Hz 侧颞–面颊参考导（32 导）前 12 PC 逐 epoch 自适应回归（留一法）→ 按既有 `epoch_flags` 插值超阈导 → 256 导平均参考
+- 仅保留 226 个非肌电重导（排除 30 导：E62…E98、E162…E202）
+- 分析夜数 87（排除 Nathalie-3）
 
-MI = 0 表示幅度与相位无关（均匀分布），MI 越大表示相位–幅度依赖越强。
-
-**参数**
+**PAC 参数**：
 
 | 项 | 取值 |
 |---|---|
 | 相位来源 | delta 0.5–4 Hz |
 | 幅度来源 | sigma 12–16 Hz |
-| 滤波 | 4 阶 Butterworth 带通，`filtfilt` 零相位双向 |
-| 相位/幅度 | Hilbert 变换（`angle` / `abs`） |
+| 滤波 | 4 阶 Butterworth 带通，零相位（`sosfiltfilt`） |
+| 相位/幅度 | 解析信号（`scipy.fft` 单精度 FFT） |
 | 相位 bin 数 | 18（Tort 标准） |
 | epoch 长度 | 30 s |
-| 每通道聚合 | 跨 epoch 取**中位数**（抗离群） |
-| 通道分块 | 32 导/块，控制内存 |
-| 数据加载 | `preload=False` 分块读（避免一次载入 256 导全夜约 6.5 GB） |
+| 滤波/Hilbert 分块 | 每 50 epoch（25 min）为一块，左右各留 10 epoch（5 min）清洗后上下文；夜晚边缘用镜像填充；每块只保留中间 50 epoch 的结果 |
+| 每通道聚合 | 该阶段（或全夜）epoch 的**中位数** |
+| 分阶段 | YASA 标签（`data/epoch_labels_kmeans_k5.csv`）；NREM = N1–N3；每个 stage–night 单元至少 10 个 30-s epoch；贡献夜数 85–87 |
 
-**为何取中位数**：逐 epoch 的 MI 在伪迹或低幅度 epoch 上不稳定，中位数比均值更能代表该通道的典型耦合强度，与稿件其他标记的聚合口径一致。
+**对照**：
+
+- **正对照**：合成信号 `s(t) = sin(2π·1·t) + 0.3·sin(2π·14·t)·[1 + 0.9·sin(2π·1·t)]`（1 Hz 慢波 + 14 Hz 纺锤波，受 1 Hz 相位调制、深度 0.9），经同一滤波、Hilbert、18-bin、30 s epoch 流程，**MI = 0.078**。
+- **负对照**：在每个 30 s epoch 内将 sigma 幅度做 8 次循环移位，滞后从 3–27 s（300–2700 采样点）均匀随机抽取，每个 epoch 重新抽取；记录替代 MI 的均值与 SD。配对超额 = 观测 MI − 替代 MI；对每夜跨导中位数的配对超额做双侧 Wilcoxon 符号秩检验。
+
+**与 2026-11 旧版的差异**：
+
+1. 旧的 positive control 记录为 MI = 0.0025；按 README 所写的 `sin(2π·14t)[1+0.9·sin(2π·1t)]` 定义复算无法得到该值（该定义缺少独立的 delta 相位分量，delta 滤波输出为数值噪声）。2026-12-27 起改用上式的复合合成信号，理论值与实测值均约 0.078，并统一更新 Methods/Results/Discussion。
+2. 旧版全夜 MI 用未清洗 256 导；新版统一为清洗后 226 导，与 Part II 其他标记一致，因此旧值（mean 0.001335、CV 0.089 等）已被替换。
 
 ---
 
 ## 三、输入与输出
 
-**输入**：`{HET_DIR}/preprocessed/{night}_eeg.fif`
+**输入**：
 
-预处理后的连续数据（100 Hz、256 导、Cz 硬件参考、2 GB/夜）。**该数据不在 `data/` 中**。
+- `E:\zhaochenhao\101night_analy\101night-master\heterogeneity_formal\preprocessed\{night}_eeg.fif`（约 2 GB/夜；大文件不在 Git）
+- `heterogeneity_reg_epi\logs\epoch_flags\{night}_flags.npz`（逐 epoch 插值 flags）
+- `data/epoch_labels_kmeans_k5.csv`（YASA 分期标签；`gepoch` 由脚本按夜合并文件顺序拼接）
 
-**输出**：`{HET_DIR}/coupling/{night}_pac.npz`
+**输出**（计算端，不在 Git）：
+
+`E:\zhaochenhao\101night_analy\101night-master\heterogeneity_reg_epi_4hz\pac_nrem\{night}_pac_ep.npz`
 
 ```
-mi_delta_sigma   (256,)   float32，每通道的 Tort MI（跨 epoch 中位数）
-ch_names         (256,)   通道名
+mi_epoch        (n_ep, 226) float32   逐 epoch 观测 MI
+mi_surr_epoch   (n_ep, 226) float32   8 次随机滞后替代的 MI 均值
+mi_surr_std     (n_ep, 226) float32   替代 MI 的 SD
+stage           (n_ep,) int8          0 Wake, 1 N1, 2 N2, 3 N3, 4 REM, -1 缺标签
+ch_names        (226,) <U4
+n_ep            int32
+```
+
+**运行**：
+
+```powershell
+$env:NUMBA_CACHE_DIR="C:\Users\z\AppData\Local\Temp\101night_scratch\numba"
+python code/PAC/m3b_pac_stages.py --worker 0/4
+# 可并行多个 --worker i/4；已存在的 {night}_pac_ep.npz 自动跳过
+```
+
+汇总：
+
+```powershell
+python code/PAC/m3c_pac_stage_summary.py `
+  --dir "E:\zhaochenhao\101night_analy\101night-master\heterogeneity_reg_epi_4hz\pac_nrem" `
+  --npz "C:\...\pac_nrem_agg.npz" --csv "C:\...\pac_nrem_stage_summary.csv"
 ```
 
 ---
 
-## 四、运行
+## 四、稿件中的数值（2026-12-27，87 夜 × 226 导）
 
-```bash
-conda activate eeg_101night
-
-# 默认工作目录 = paper/data/source_work
-set HET_DIR=E:\zhaochenhao\101night_analy\101night-master\heterogeneity
-python m3_coupling.py
-```
-
-工作目录需同时包含 `preprocessed/`（输入）与 `coupling/`（输出，脚本自动创建）。已存在的 `{night}_pac.npz` 会被跳过，可安全中断重跑。
-
----
-
-## 五、稿件中的数值（87 夜 × 256 导）
+### 1. 全夜（Table 5b 的 `Coupling_PAC` 行）
 
 | 量 | 值 |
 |---|---|
-| 平均 MI（典型电极） | 0.001335 ± 0.000121 |
-| 中位数 | 0.001327 |
-| 四分位距 | [0.001244, 0.001421] |
-| 最大值 | 0.004026 |
-| 全域范围 | 3.03 × 中位数 |
-| 跨夜 CV | 0.089（全表最低，但**不可读作稳定性**） |
-| 正对照 MI | 0.0025（14 Hz 振荡被 1 Hz 相位以 depth 0.9 调制，经同一处理链） |
+| 典型电极 MI（跨夜均值 ± SD，导间中位） | 0.001376 ± 0.000128 |
+| 全域中位数 | 0.001358 |
+| 全域 IQR | [0.001242, 0.001472] |
+| 全域最大值 | 0.005989 |
+| 全域范围 / 中位数 | 4.41 × |
+| 跨夜 CV 中位 / 最大 | 0.093 / 0.369 |
+| 替代 MI（典型电极） | 0.001357 |
+| 配对超额（夜×导中位） | 1.0 × 10⁻⁵（64% 夜 > 0；Wilcoxon p = 2.7 × 10⁻⁵） |
+| 导均值 vs CV Spearman | ρ = 0.439, p = 4.3 × 10⁻¹² |
 
-**正对照的构造**：合成信号 `sin(2π·14t) · [1 + 0.9·sin(2π·1t)]`，按相同滤波、Hilbert、18-bin、30 s epoch 流程计算。观测值约为正对照的一半，说明真实耦合处于极窄的动态范围内。
+### 2. 分阶段（Table 5c）
+
+| Stage | Nights | Epochs/night (median) | Observed MI (typical electrode) | Surrogate MI | Excess MI (median) | Nights excess > 0 | Wilcoxon p | Median CV |
+|---|---|---|---|---|---|---|---|---|
+| Wake | 87 | 127 | 0.001320 ± 0.000204 | 0.001306 | −5.1 × 10⁻⁶ | 39% | 0.063 | 0.158 |
+| N1 | 85 | 48 | 0.001258 ± 0.000227 | 0.001246 | −4.6 × 10⁻⁶ | 46% | 0.178 | 0.180 |
+| N2 | 86 | 364 | 0.001263 ± 0.000120 | 0.001257 | 6.3 × 10⁻⁶ | 64% | 4.7 × 10⁻³ | 0.094 |
+| N3 | 85 | 245 | 0.001532 ± 0.000163 | 0.001505 | 1.71 × 10⁻⁵ | 72% | 2.8 × 10⁻⁷ | 0.105 |
+| REM | 85 | 102 | 0.001193 ± 0.000165 | 0.001192 | −1.27 × 10⁻⁵ | 26% | 1.1 × 10⁻⁵ | 0.139 |
+| NREM | 87 | 672 | 0.001362 ± 0.000126 | 0.001351 | 5.1 × 10⁻⁶ | 63% | 4.3 × 10⁻³ | 0.092 |
+| Whole-night | 87 | — | 0.001376 ± 0.000128 | 0.001357 | 1.0 × 10⁻⁵ | 64% | 2.7 × 10⁻⁵ | 0.093 |
+
+配对比较（每夜跨导中位配对超额，双侧 Wilcoxon）：N3 超额 > Wake (p = 3.0 × 10⁻⁴)、N1 (p = 4.5 × 10⁻⁷)、N2 (p = 9.9 × 10⁻⁵)、REM (p = 6.5 × 10⁻¹²)。
+
+**正对照**：MI = 0.078（深度 0.9 的 1 Hz + 14 Hz 复合合成信号）。因此 N3 的 MI 约为正对照的 2%（约 1/50），N3 超出替代的超额约为正对照的 0.02%（约 1/4500）。
 
 ---
 
-## 六、解释上的两个限制（与 §3.9 一致）
+## 五、解释限制（与 §4.6(1)、§4.7 一致）
 
-**① 无负对照。** 未实现「相位与幅度统计独立」的合成信号，因此 0.0013 这个数值无法判定是真实耦合还是估计量的方法学地板。
-
-**② 低 CV 不等于稳定。** 受压缩动态范围支配的指标必然方差小。全导 CV 与 MI 本身正相关（ρ = +0.613），即「最稳定」的通道恰是那些 MI 贴近地板的通道。稿件中该行在 Table 5b 标为 `no — floor effect`，不参与跨标记 CV 排序。
-
----
-
-## 七、下游
-
-PAC 的跨夜变异与其它 7 个标记一起汇总在
-`../data/part2_heterogeneity_87nights.xlsx` 的 `Summary` / `CV_Scalp` / `Nightly_Scalp` 工作表（后者含 `Coupling_PAC` 逐夜逐导值）。
-
-汇总代码为 `m6_heterogeneity_cv.py`（全标记脚本，覆盖 8 个标记，未单独复制到本目录）。
+1. 阶段分层后，N3 的 MI 最高、REM 最低，但随机移位替代重现了大部分阶段差异；超越替代的只有 N3 一个很小但跨夜一致的超额（约 N3 MI 的 1.1%），N2/NREM 更弱。
+2. 替代 MI 在 REM 与 N1 高于观测 MI，说明循环移位零分布本身存在阶段依赖偏差；因此不能把阶段间 MI 差异直接解释为耦合强度差异。
+3. 动态范围仍极窄：N3 的跨夜 CV（0.105）低，但相对强耦合正对照仍小两个数量级；不能作为稳定的个体耦合标记。
+4. 更合适的后续分析：SWS 内事件相关（慢波触发平均）或相位分辨耦合，并配合正/负对照；目前的 30 s epoch 中位 MI 只作为可行性探针。
 
 ---
 
-## 八、结果数据位置与复现
+## 六、下游数据
 
-**数据已复制到 `../../data/pac/`**：
-
-| 文件 | 内容 | 规模 |
-|---|---|---|
-| `*_pac.npz`（92 个） | 逐夜每导 MI（`mi_delta_sigma` 256 维 + `ch_names`） | 0.16 MB |
-| `pac_mi_long.csv` | 长表：`night_file, channel, MI_delta_sigma` | 23,552 行（92 夜 × 256 导） |
-| `pac_mi_per_night_channelstats.csv` | 逐夜跨导统计（median/mean/std/min/max） | 92 行 |
-
-### 「典型电极」的口径（重要）
-
-稿件 §3.9 的 `0.001335 ± 0.000121` **不是**全域 87×256 个值的均值 ± SD（那是 0.001339 ± 0.000147），而是：
-
-1. 对每个电极，算它跨 87 夜（排除 Nathalie-3）的均值与 SD → 得到 256 组 (mean, SD)
-2. 取这 256 个 mean 的**中位数** → 0.001335
-3. 取这 256 个 SD 的**中位数** → 0.000121
-
-即「一个典型电极自身的水平及其自身的跨夜波动」。
-
-### 复现核验（2026-11-27）
-
-用 `data/part2_heterogeneity_87nights.xlsx` 的 `Nightly_Scalp[Coupling_PAC]` 重算：
-
-| 量 | 复算值 | 稿件 |
-|---|---|---|
-| 每导跨夜 CV 的中位数 | 0.0889 | 0.089 ✓ |
-| 典型电极均值（256 导中位） | 0.001335 | 0.001335 ✓ |
-| 典型电极跨夜 SD（256 导中位） | 0.000121 | 0.000121 ✓ |
-| 全域中位数 | 0.001327 | 0.001327 ✓ |
-| 最大值 | 0.004026 | 0.004026 ✓ |
-| 全域范围比 | 3.03 × | 3.03 × ✓ |
-| 全域 IQR | [0.001244, 0.001421] | 同 ✓ |
-
-七项全部一致，说明 `data/pac/` 与稿件数字同源。
+| 文件 | 内容 |
+|---|---|
+| `data/pac/pac_nrem_stage_per_night_channel.csv` | 87 夜 × 226 导 × 6 阶段 + 全夜的观测/替代 MI（19,662 行 × 16 列，4.2 MB；`*_obs` / `*_sur`） |
+| `data/pac/pac_nrem_stage_summary.csv` | Table 5c 的汇总表 |
+| `data/part2_heterogeneity_87nights.xlsx` | `Summary`/`CV_Scalp`/`Nightly_Scalp` 的 `Coupling_PAC` 已更新为清洗后 226 导全夜口径；新增 `PAC_Stage` 工作表 |
+| `data/pac/*_pac.npz`、`pac_mi_long.csv`、`pac_mi_per_night_channelstats.csv` | 2026-11 旧版（256 导、未清洗、92 夜）结果，保留作历史对照，不再对应稿件数字 |

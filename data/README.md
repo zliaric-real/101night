@@ -88,6 +88,8 @@
 
 **2026-12-25 更新（频带统一）**：Part II 全研究统一频带为 delta 0.5–4、theta 4–8、alpha 8–12、sigma 12–16、beta 16–30 Hz，相对功率分母统一为五带之和（0.5–30 Hz）。电极级 PSD 以新频带重新清洗/计算（`heterogeneity_reg_epi_4hz/psd`，88 夜，复用原逐 epoch 插值 flags）；源空间绝对功率不变（原源频带已是 delta 0.5–4 / theta 4–8），相对功率按逐 epoch 五带和归一化后取中位数重算。`Power_*` / `Source_*` 相关表、`heterogeneity_cv_compare_emgclean.csv`、H1b/H1c/H4/S1 与 fig1 5×5 图均已按新频带更新；PAC 仍为 delta 0.5–4 / sigma 12–16（与统一口径一致）。
 
+**2026-12-27 更新（PAC 分阶段与清洗口径）**：PAC 改为与 Part II 其他标记相同的口径（`heterogeneity_reg_epi_4hz/pac_nrem`，87 夜、肌电清洗后 226 导）；新增按 YASA 分期（Wake/N1/N2/N3/REM/NREM，NREM = N1–N3，每 stage–night ≥10 个 30-s epoch）的 MI、随机时间滞后替代 MI 与配对超额；正对照更正为 0.078（旧 0.0025 与合成定义不符，见 `code/PAC/README.md`）。`data/pac/` 新增 `pac_nrem_stage_per_night_channel.csv`（87 夜 × 226 导 × 分期观测/替代 MI，19,662 行 × 16 列）与 `pac_nrem_stage_summary.csv`（Table 5c 源数据）；`part2_heterogeneity_87nights.xlsx` 的 `Summary` / `CV_Scalp` / `Nightly_Scalp` 中 `Coupling_PAC` 已更新为清洗后 226 导全夜口径（30 个肌电重导对应单元格置空），并新增 `PAC_Stage` 工作表。旧的 92 夜 × 256 导 PAC 文件（`data/pac/*_pac.npz`、`pac_mi_long.csv`、`pac_mi_per_night_channelstats.csv`）保留作历史对照，不再对应正文数字。
+
 ---
 
 ## 6. 未包含的中间数据

@@ -149,14 +149,14 @@ Table 5b. Cross-night variability of ratio and index markers (87 nights).
 
 | Marker           | Type             | Units            | Mean ± SD           | Median CV | Max CV across locations | Interpretable     |
 | :--------------- | :--------------- | :--------------- | :------------------ | :-------- | :---------------------- | :---------------- |
-| Coupling_PAC     | scalp topography | modulation index | 0.001335 ± 0.000121 | 0.089     | 0.215                   | no — floor effect |
+| Coupling_PAC     | scalp topography | modulation index | 0.001376 ± 0.000128 | 0.093     | 0.369                   | no — floor effect; stage-stratified values in Table 5c |
 | APGradient_delta | global scalar    | ratio            | 1.397 ± 0.660       | 0.473     | —                       | yes               |
 | APGradient_theta | global scalar    | ratio            | 0.642 ± 0.108       | 0.169     | —                       | yes               |
 | APGradient_alpha | global scalar    | ratio            | 0.688 ± 0.083       | 0.120     | —                       | yes               |
 | APGradient_sigma | global scalar    | ratio            | 0.379 ± 0.041       | 0.108     | —                       | yes               |
 | APGradient_beta  | global scalar    | ratio            | 0.439 ± 0.086       | 0.195     | —                       | yes               |
 
-Note. AP, antero-posterior; PAC, phase–amplitude coupling. Entries marked "no" are excluded from the cross-marker comparison. Median CV is taken across spatial locations, and the preceding column gives the maximum across those locations.
+Note. AP, antero-posterior; PAC, phase–amplitude coupling. Entries marked "no" are excluded from the cross-marker comparison. Median CV is taken across spatial locations, and the preceding column gives the maximum across those locations. PAC is based on the EMG-corrected data at the 226 retained electrodes; stage-stratified values are reported in Table 5c.
 
 ### State-conditioned topographies
 
@@ -164,11 +164,23 @@ The same analysis was repeated within each YASA stage and within each k-means cl
 
 ## 3.6 Phase–amplitude coupling between slow and spindle bands
 
-The Tort modulation index (MI) is dimensionless. It was uniform and low: mean MI = 0.001335 ± 0.000121 for a typical electrode (median 0.001327, interquartile range [0.001244, 0.001421], maximum 0.004026; CV = 0.089), with the full montage range amounting to 3.03× the median.
+PAC was computed on the EMG-corrected, average-referenced data at the 226 retained electrodes (87 nights; §2.13). Whole-night, epoch-median MI was 0.001376 ± 0.000128 at a typical electrode (median across electrodes of the per-electrode cross-night mean and SD; median 0.001358, interquartile range [0.001242, 0.001472], maximum 0.005989, montage range 4.41× the median), with a median cross-night CV of 0.093 (maximum 0.369). The corresponding time-shift surrogate MI was 0.001357; the paired excess (observed − surrogate) was 1.0 × 10⁻⁵ at the median electrode-night (mean 1.4 × 10⁻⁵; positive in 64% of nights; Wilcoxon p = 2.7 × 10⁻⁵). Across electrodes, the channel-mean MI and its cross-night CV were positively correlated (Spearman ρ = 0.439, p = 4.3 × 10⁻¹²).
 
-To calibrate this, a synthetic 14 Hz oscillation with strong amplitude modulation (depth 0.9) by a 1 Hz phase, processed through the identical chain, yielded MI = 0.0025, roughly twice the observed level.
+Stage stratification showed a stage-dependent MI (Table 5c). MI was highest in N3 (0.001532 ± 0.000163) and lowest in REM (0.001193 ± 0.000165); NREM lay between (0.001362 ± 0.000126). The surrogate showed a similar stage ordering and magnitude (N3 0.001505; REM 0.001192), so most of the raw stage difference was reproduced by shifted data with the same marginal phase and amplitude distributions. After subtraction of the surrogate, a positive excess remained in N3 (median 1.71 × 10⁻⁵ at the median electrode-night, 1.1% of the N3 MI; positive in 72% of nights; p = 2.8 × 10⁻⁷) and, more weakly, in N2 (6.3 × 10⁻⁶; p = 4.7 × 10⁻³) and NREM (5.1 × 10⁻⁶; p = 4.3 × 10⁻³); Wake and N1 showed no significant excess, and REM fell below its surrogate (−1.27 × 10⁻⁵; p = 1.1 × 10⁻⁵). Paired across nights, the N3 excess exceeded that of Wake, N1, N2 and REM (all p ≤ 3.0 × 10⁻⁴). A synthetic positive control processed through the same chain yielded MI = 0.078.
 
-Whole-night, stage-agnostic coupling was spatially near-uniform. Across channels, MI CV correlated positively with MI (ρ = +0.613), so the channels with low CV were those where the index sat near the floor.
+Table 5c. Stage-stratified slow–spindle coupling (modulation index; 87 nights, 226 electrodes).
+
+| Stage | Nights | Epochs per night (median) | Observed MI (typical electrode) | Surrogate MI | Excess MI (median) | Nights with excess > 0 | Paired Wilcoxon p | Median CV |
+| :---- | :----- | :------------------------ | :----------------------------- | :----------- | :----------------- | :--------------------- | :----------------- | :-------- |
+| Wake | 87 | 127 | 0.001320 ± 0.000204 | 0.001306 | −5.1 × 10⁻⁶ | 39% | 0.063 | 0.158 |
+| N1 | 85 | 48 | 0.001258 ± 0.000227 | 0.001246 | −4.6 × 10⁻⁶ | 46% | 0.178 | 0.180 |
+| N2 | 86 | 364 | 0.001263 ± 0.000120 | 0.001257 | 6.3 × 10⁻⁶ | 64% | 4.7 × 10⁻³ | 0.094 |
+| N3 | 85 | 245 | 0.001532 ± 0.000163 | 0.001505 | 1.71 × 10⁻⁵ | 72% | 2.8 × 10⁻⁷ | 0.105 |
+| REM | 85 | 102 | 0.001193 ± 0.000165 | 0.001192 | −1.27 × 10⁻⁵ | 26% | 1.1 × 10⁻⁵ | 0.139 |
+| NREM | 87 | 672 | 0.001362 ± 0.000126 | 0.001351 | 5.1 × 10⁻⁶ | 63% | 4.3 × 10⁻³ | 0.092 |
+| Whole-night | 87 | — | 0.001376 ± 0.000128 | 0.001357 | 1.0 × 10⁻⁵ | 64% | 2.7 × 10⁻⁵ | 0.093 |
+
+Note. MI, modulation index; NREM = N1–N3. Observed and surrogate MI are the median across electrodes of the per-electrode cross-night mean ± SD. Excess MI is the median across nights of the per-night median across electrodes of paired (observed − surrogate) MI. A stage–night cell required at least ten 30-second epochs. P values are from two-sided Wilcoxon signed-rank tests on the per-night paired excess. The positive control (1 Hz slow oscillation plus 14 Hz oscillation amplitude-modulated at 1 Hz, depth 0.9) gave MI = 0.078.
 
 ## 3.7 Hemispheric asymmetry and antero-posterior gradient
 
@@ -207,9 +219,9 @@ The per-region relative spectral profile correlated at r = 0.994 (min 0.913) and
 
 ## 3.9 Cross-marker comparison and temporal drift
 
-Among the power-based markers (Table 5a), the lowest median CV belonged to source-relative delta (0.066, on a mean of 0.807), with the electrode-level relative delta close behind (0.083, on a mean fraction of 0.782), and the highest to electrode-level relative beta (0.980, on a mean fraction of 0.008), followed by source-relative beta (0.794, on a mean of 0.014); among the ratio and index markers (Table 5b), the sigma antero-posterior gradient was the most stable (0.108, on a mean ratio of 0.379). PAC (0.089) was excluded from the comparison as a floor effect (Table 5b).
+Among the power-based markers (Table 5a), the lowest median CV belonged to source-relative delta (0.066, on a mean of 0.807), with the electrode-level relative delta close behind (0.083, on a mean fraction of 0.782), and the highest to electrode-level relative beta (0.980, on a mean fraction of 0.008), followed by source-relative beta (0.794, on a mean of 0.014); among the ratio and index markers (Table 5b), the sigma antero-posterior gradient was the most stable (0.108, on a mean ratio of 0.379). PAC (0.093) was excluded from the comparison as a floor effect (Table 5b; stage-stratified values in §3.6 and Table 5c).
 
-Two markers also drifted monotonically across the recording period (night index vs marker, Spearman): delta power declined (ρ = −0.398, p = 1.3 × 10⁻⁴) and beta power increased (ρ = +0.392, p = 1.7 × 10⁻⁴). PAC (ρ = +0.030) showed no such trend. A linear trend accounted for at most 15% of each marker's cross-night variance.
+Two markers also drifted monotonically across the recording period (night index vs marker, Spearman): delta power declined (ρ = −0.398, p = 1.3 × 10⁻⁴) and beta power increased (ρ = +0.392, p = 1.7 × 10⁻⁴). PAC showed no such trend (ρ = +0.15, p = 0.16). A linear trend accounted for at most 15% of each marker's cross-night variance.
 
 ## 3.10 Stability of an estimate as a function of the number of nights
 

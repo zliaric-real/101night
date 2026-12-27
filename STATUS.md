@@ -85,6 +85,7 @@
 
 ## 最近改动（倒序，收工时追加一行）
 
+- 2026-12-27 | compute-e | 新增 NREM 分期分层 PAC（MI）：按 Part II 口径（肌电清洗后 226 导、87 夜）重算逐 epoch MI + 8 次随机时间滞后替代；新脚本 `code/PAC/m3b_pac_stages.py`、`m3c_pac_stage_summary.py`；N3 最高（0.001532 ± 0.000163）、REM 最低（0.001193 ± 0.000165），替代重现大部分阶段差异，仅 N3 超额小但一致（1.71 × 10⁻⁵，约 1.1% MI，p = 2.8 × 10⁻⁷）；正对照更正为 0.078（旧 0.0025 有误）；更新 Methods §2.13、Results §3.6 + Table 5b/5c、Discussion §4.6(1)/§4.7、data/pac、xlsx（新增 PAC_Stage）、code/PAC 与 data README
 - 2026-12-26 | compute-e | Discussion 修订：§4.1 首段明确主目标为跨夜异质性与空间分辨标记稳定性、单导联聚类降为次要；§4.2 精简（保留 0.569/κ=0.432、分期 recall 与两条限制）；§4.6(1) 重写 PAC/MI 段（承认未做 NREM 分层是设计缺陷，明确所需 NREM 分层+正负对照，不再以“全夜稀释”辩解）；§4.7 扩写文献联系（现有文献 + 新增 17 篇 [31]–[47]：个体指纹、最少夜数、慢波/纺锤地形、偏侧化、EMG、季节漂移、PAC）；同步 `my_manuscript_references.md`（31–47）
 - 2026-12-25 | compute-e | 全研究 Part II 频带统一为 delta 0.5–4 / theta 4–8 / alpha 8–12 / sigma 12–16 / beta 16–30，相对功率分母均为五带之和（0.5–30）。重算 88 夜电极 PSD（`heterogeneity_reg_epi_4hz/psd`，复用原插值 flags）、源空间相对功率（源绝对功率不变）、全部 CV/xlsx/compare、H1b/H1c/H4/S1/fig1 5×5 与 state-conditioned r；同步 Methods/Results/Discussion/notes/S1/data README
 - 2026-12-25 | compute-e | Methods §2.12 删除“Four of the ten target markers derive directly from this tensor”整段（记入 method notes）；Results 核查并更正绝对 beta CV 空间格局（226 导：max 2.212 在 E110 后部单导、其余 0.221–1.105，非左颞热点；相对 beta 0.489–1.698）；Results 清除防御性/局限性写作，移入新建 `my_manuscript_results_notes.md`
