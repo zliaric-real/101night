@@ -90,6 +90,15 @@
 
 **2026-12-27 更新（PAC 分阶段与清洗口径）**：PAC 改为与 Part II 其他标记相同的口径（`heterogeneity_reg_epi_4hz/pac_nrem`，87 夜、肌电清洗后 226 导）；新增按 YASA 分期（Wake/N1/N2/N3/REM/NREM，NREM = N1–N3，每 stage–night ≥10 个 30-s epoch）的 MI、随机时间滞后替代 MI 与配对超额；正对照更正为 0.078（旧 0.0025 与合成定义不符，见 `code/PAC/README.md`）。`data/pac/` 新增 `pac_nrem_stage_per_night_channel.csv`（87 夜 × 226 导 × 分期观测/替代 MI，19,662 行 × 16 列）与 `pac_nrem_stage_summary.csv`（Table 5c 源数据）；`part2_heterogeneity_87nights.xlsx` 的 `Summary` / `CV_Scalp` / `Nightly_Scalp` 中 `Coupling_PAC` 已更新为清洗后 226 导全夜口径（30 个肌电重导对应单元格置空），并新增 `PAC_Stage` 工作表。旧的 92 夜 × 256 导 PAC 文件（`data/pac/*_pac.npz`、`pac_mi_long.csv`、`pac_mi_per_night_channelstats.csv`）保留作历史对照，不再对应正文数字。
 
+**2026-12-28 更新（残余肌电敏感性分析）**：新增 `data/emg_sensitivity/` 目录：
+- `emg_proxy_nightly.csv`：87 夜逐夜 EMG 代理（30 个被排除肌电重导的清洗后残余相对 beta；插值 flags 负荷）与逐夜 beta 指标（相对/绝对水平、电极间空间 CV、相对 87 夜中位图的偏差）；
+- `emg_stage_beta_summary.csv`：Wake/N1/N2/N3/REM 各状态内五频带相对功率跨夜 CV（中位/最大）、beta 绝对 CV、beta 空间相似性 r（共同 83 夜）；
+- `emg_stage_electrode_maps.csv`：各状态逐电极（226 导）mean / CV 相对 beta（含 Table 5a 口径与 epoch-mean 口径），用于 H7 地形图；
+- `emg_electrode_beta_proxy.csv`：226 导逐电极相对 beta 与两种 EMG 代理的跨夜 Spearman 相关；
+- `emg_stage_proxy_correlations.csv`：各状态内逐夜 beta 与代理的相关（夜水平与逐电极中位）。
+
+对应脚本 `code/heterogeneity_formal/emg_sensitivity_analysis.py`（分析）与 `h7_h8_emg_sensitivity_figures.py`（作图）；图件 `fig/heterogeneity_formal/H7_emg_beta_stage_sensitivity.{png,pdf}`、`H8_emg_proxy_beta_correlations.{png,pdf}`；正文 Results §3.5「Residual-EMG sensitivity of beta variability」与 Discussion §4.7 肌电段。预处理 0.1–40 Hz 低通，故未使用 30–45 Hz 功率代理。
+
 ---
 
 ## 6. 未包含的中间数据

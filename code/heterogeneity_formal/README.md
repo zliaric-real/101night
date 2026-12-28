@@ -15,6 +15,9 @@
 | 同上 | `H5_source_stability.png` | 4 种稳定性度量 + 88×88 跨夜相关矩阵 |
 | 同上 | `H6_spindle_detectors.png` | SSSM vs YASA 双检测器对比 |
 | `diagnose_cv_hotspot.py` | `CV_hotspot_diagnosis.png` | 头顶 CV 热点的成因诊断（含/不含 Nathalie-3 对照） |
+| `emg_sensitivity_analysis.py` | `data/emg_sensitivity/*.csv` | 残余肌电敏感性分析：分期 beta CV/空间格局 + 逐夜 EMG 代理（30 个被排除重导残余相对 beta、flags 插值负荷）与 beta 水平/偏差/空间 CV 的相关 |
+| `h7_h8_emg_sensitivity_figures.py` | `H7_emg_beta_stage_sensitivity.png/.pdf` | 分期 beta 相对/绝对 CV、空间相似性与逐状态 beta CV 地形图（226 导 + 30 重导灰点） |
+| 同上 | `H8_emg_proxy_beta_correlations.png/.pdf` | 逐夜 EMG 代理 vs beta 水平/空间 CV、逐电极相关分布与地形图、逐状态代理–beta 相关 |
 
 ---
 
@@ -52,6 +55,8 @@ python diagnose_cv_hotspot.py --formal
 | 依赖 | 状态 |
 |---|---|
 | `data/part2_heterogeneity_87nights.xlsx`（87 夜正式口径，5 个工作表） | ✅ 已备 |
+| `data/emg_sensitivity/*.csv`（残余肌电敏感性分析输出） | ✅ 已备（2026-12-28） |
+| 计算端 `heterogeneity_reg_epi_4hz/psd`、`heterogeneity_reg_epi/logs/epoch_flags`（H7/H8 分析输入） | 仅计算端有 |
 | `data/source_work/heterogeneity_results.xlsx`（88 夜含 N-3，仅诊断图作对照） | ✅ 已备（3.6 MB） |
 | MNE 标准 montage | ✅ 内置 |
 | `results_pkl/*_results.pkl`（88 个，649 MB） | ❌ **未复制** |

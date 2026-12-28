@@ -119,7 +119,11 @@
 - Because the windows are specified by the data rather than drawn at random, the procedure requires no resampling.
 - These values are scoped to this individual and are not a prescription for how many nights a future study should record.
 
-## 2.17 Software and Reproducibility
+## 2.17 Residual-EMG Sensitivity Analyses
+
+- 2026-12-28：新增两项残余肌电敏感性分析（状态内 beta CV/空间格局 + 逐夜 EMG 代理相关），用于 §4.7 肌电段。预处理 0.1–40 Hz 低通，故不能用 30–45 Hz 功率；改用（i）30 个被排除肌电重导的清洗后残余相对 beta；（ii）插值 flags 的逐夜负担。状态内相对 beta CV 采用与 Table 5a 相同的“先跨 epoch 中位数绝对功率再五带归一”口径；§2.12 的 epoch-mean 相对功率地形图口径用于状态空间相似性 r。
+
+## 2.18 Software and Reproducibility
 
 - ... was added because whole-night 256-channel processing approaches the available 32 GB of system memory.
 
