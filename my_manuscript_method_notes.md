@@ -121,7 +121,7 @@
 
 ## 2.17 Residual-EMG Sensitivity Analyses
 
-- 2026-12-28：新增两项残余肌电敏感性分析（状态内 beta CV/空间格局 + 逐夜 EMG 代理相关），用于 §4.7 肌电段。预处理 0.1–40 Hz 低通，故不能用 30–45 Hz 功率；改用（i）30 个被排除肌电重导的清洗后残余相对 beta；（ii）插值 flags 的逐夜负担。状态内相对 beta CV 采用与 Table 5a 相同的“先跨 epoch 中位数绝对功率再五带归一”口径；§2.12 的 epoch-mean 相对功率地形图口径用于状态空间相似性 r。
+- 2026-12-28：新增两项残余肌电敏感性分析（状态内 beta CV/空间格局 + 逐夜直接 EMG 频带相关），用于 §4.7 肌电段。**直接指标**：原始 `.mff` 记录为 250 Hz（Nyquist 125 Hz）全带宽；直接解析 `signal1.bin` 块，取 32 个侧颞–面颊导（LEFT_REF+RIGHT_REF）每 30 s epoch 的 30–45 Hz Welch 功率中位数（µV²），同时保存 30–40、40–45 与原始 16–30 Hz 作为敏感性指标；未使用 flags/被排除导残余 beta 作为代理（该早期版本已废弃）。状态内相对 beta CV 采用与 Table 5a 相同的“先跨 epoch 中位数绝对功率再五带归一”口径；§2.12 的 epoch-mean 相对功率地形图口径用于状态空间相似性 r。
 
 ## 2.18 Software and Reproducibility
 

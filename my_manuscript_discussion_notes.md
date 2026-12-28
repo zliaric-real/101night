@@ -32,7 +32,7 @@
 压缩为两句并入 §4.3（sensor–source reversal 属 form 而非 space；五个相对分数和为 1，CV 相互耦合）。
 
 ### §4.7 EMG 段（2026-12-28 compute-e 更新）
-原段落的 "Two observations nevertheless argue against a purely myogenic account..." 已替换为两项残余肌电敏感性分析的结果（H7/H8；详见 Results §3.5 "Residual-EMG sensitivity of beta variability"、Methods §2.17）：分期分层未把 beta 不稳定局限于高肌张力状态；逐夜 EMG 代理（30 个被排除重导的清洗后残余相对 beta；插值 flags 负荷）与 beta 幅度强相关并跨阶段存在，但与相对 beta 空间离散/形态偏差基本无关。原句存档于此供对照。
+原段落的 "Two observations nevertheless argue against a purely myogenic account..." 已替换为两项残余肌电敏感性分析的结果（H7/H8；详见 Results §3.5 "Residual-EMG sensitivity of beta variability"、Methods §2.17）。**2026-12-28 修订**：按用户要求改用原始 250 Hz 数据直接提取的 30–45 Hz EMG 频带功率（32 个侧颞–面颊导），不再使用 flags/被排除导残余 beta 代理。结果：直接 EMG 功率在 Wake 2.02 → N3 0.67 / REM 0.73 µV²（约 3 倍下降），但 beta 相对 CV 在 N1/N3 仍最高（0.539/0.462）、N3 空间相似性最低（0.521）；逐夜直接 EMG 与 beta 相对水平仅中等相关（ρ=+0.314）、与空间 CV 无关（ρ=+0.100），逐电极为中位 r=+0.290，分期内在 N1/N3 弱相关、REM 不相关。旧的代理版结果（ρ=+0.919 等）已删除。原句存档于此供对照。
 
 ### §4.6(1)/(2)/(3)/(4) 压缩时略去的细节
 - PAC：删去各阶段均值 ± SD、NREM/N2 超额、positive control 倍数换算、REM/N1 surrogate 偏差的逐项展开（结果仍在 Results §3.6、Table 5c）。
