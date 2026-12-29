@@ -2,8 +2,6 @@
 
 Two sets of analyses are reported. The first is a single-channel analysis — automatic sleep staging from one EEG derivation plus one EOG channel (E21 and E248 respectively), the stage-transition structure, single-channel characteristic-wave detection, and a data-driven classification of individual epochs from multi-domain features of that same channel. The second asks whether adding spatial information — 256-channel spectral topography, state-conditioned topographies, coupling, asymmetry, and source-space estimates — changes the picture, and is reported alongside the single-channel results. A final analysis returns to the single-channel metrics to ask how many nights are required for a stable estimate.
 
-All single-channel statistics, including the convergence analysis at the end, are computed over the sleep period only, on 88 nights assembled from 92 files; the rule that defines the sleep period, the merging of segmentally recorded nights, and the resulting sample sizes and trimmed durations are set out below.
-
 ## 3.1 Database, quality control and exclusions
 
 Of the 101 recordings in the public archive, 94 retained a complete raw signal file. Two of these (Nathalie-43 and Nathalie-45) were unreadable and excluded, leaving 92 analysable records. Three of those records are segmental re-recordings of the same night (Nathalie-27, -34 and -95 each contributed more than one file), so the 92 records correspond to 88 independent nights. Segmentally recorded nights were assembled into single nights before analysis, so every statistic below is computed per night rather than per file; the recording period spanned 2 September to 11 December 2017.
