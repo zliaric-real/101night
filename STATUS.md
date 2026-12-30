@@ -31,6 +31,7 @@
   （本机已设为 `laptop`；SSH key 或 GitHub 登录凭据按提示配置）
 - 日常：开工 `git pull` → 读本文件 → 干活 → 更新本文件「最近改动」→ `git add -A && git commit && git push`
 - 并行改动：优先「不同设备改不同文件/章节」；改同一文件前在下方「正在编辑」认领一行，用完删掉
+- Word 手稿：`101night_manuscript.docx` 以 2026-12-30 用户在 Word 中修改后的版本为当前基准，三台设备不得用 md 重新生成覆盖；正文内容修改仍先在对应 `my_manuscript_*.md` 修改，再同步进 docx（保留其中的 Word 公式与排版）；补充材料见 `101night_supplementary.docx`（细则见 `.trae/rules/project_rules.md` 第 8 条）
 - 被 `.gitignore` 排除的大数据目录（`data/pkl`、`data/psd`、`data/source_work`、`data/fsaverage`）不进 Git；
   在工作区可用目录联接指向同步目录（PowerShell）：
   `New-Item -ItemType Junction -Path D:\zhaochenhao\101night\data\psd -Target "D:\BaiduSyncdisk\当前任务\文章\paper\data\psd"`
@@ -85,6 +86,7 @@
 
 ## 最近改动（倒序，收工时追加一行）
 
+- 2026-12-30 | laptop | 以用户修改版 `101night_manuscript.docx` 为基准增量更新：① 主文新增/合并主图 Fig 3（88 夜睡眠分期热图）、Fig 4（A 各期绝对时长 + B 三夜 hypnogram 合并）、Fig 5（特征波逐夜计数）、Fig 6（elbow，置于 Methods §2.10）、Figure 1 续图（11c k-means 聚类组成收敛）；② H7 移出主文并改引 `Supplementary Fig. H7`（Results/Discussion md 与 docx 同步）；③ 修复 F7（标题上移、两夜及各子图标注 Night 36/22）与 H7（图例重叠）并重绘；④ 新建 `101night_supplementary.docx`（Table S1、摘要方法说明 S1–S6、补充结果与图 S1–S6 + H7：04/05/9.1/9.2/F7/F8/H7）；⑤ `.trae/rules/project_rules.md` 增第 8 条（Word 以用户修改版为准、后续先改 md 再同步 docx，三机通用）
 - 2026-12-28 | laptop | 新建 `101night_manuscript.docx`：合并 Introduction/Methods/Results/Discussion/References 为单一 Word 手稿（A4、页码、标题层级、10 张结果表转 Word 表格），并在 Results 对应位置插入 14 张结果图（Fig. 12A/B、H1b/H1c、状态条件化 5×5 地形图与 Figure 2 相似矩阵、H7/H8、H4/S1、Figure 1 收敛图），逐图附简要图注
 - 2026-12-28 | laptop | Results §3.1：精简 Recording artefacts 段；消除 Nathalie-3 “excluded from all epoch-level and whole-brain” 与单通道纳入的表述冲突（改为 whole-brain excluded，并注明单通道保留；明确 epoch-level whole-brain analyses 为全记录、wake-inclusive、87 夜 84,401 epoch）；Discussion 删除末尾“References [31]–[47]…”说明句
 - 2026-12-28 | laptop | Methods 修订：预处理第 6 条改写参考方案（average reference 属重参考，改为缓存保留 vertex 参考、仅在地形图/源定位使用点应用平均参考）；删除 Part II 导语“three respects”整段与 §2.17 “Because raw recordings…proxy”句；Results 删除开篇“sleep period only…”句（睡眠期含觉醒）；Discussion §4.3 重写实践意义段（删除“more promising/for this participant/N=1 局限”，改为 shape 与 amplitude 回答不同问题、可重复性≠实用性）

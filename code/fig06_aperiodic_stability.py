@@ -158,7 +158,7 @@ print(f"  示例夜: A=n{exA}(经典 {int(cand.iloc[-1].n_classical)} 个) "
 
 fig = plt.figure(figsize=(180 / 25.4, 104 / 25.4))
 gs = fig.add_gridspec(4, 1, height_ratios=[1, 3.1, 1, 3.1], hspace=0.72,
-                      left=0.075, right=0.985, top=0.93, bottom=0.095)
+                      left=0.075, right=0.985, top=0.88, bottom=0.095)
 cmap = ListedColormap([SCOL[k] for k in SORD])
 norm = BoundaryNorm(np.arange(-0.5, 5.5, 1), cmap.N)
 for r, (night, lab) in enumerate(((exA, "A"), (exB, "B"))):
@@ -172,9 +172,8 @@ for r, (night, lab) in enumerate(((exA, "A"), (exB, "B"))):
     axh.set_yticks([])
     axh.set_ylabel("Stage", fontsize=6.5)
     axh.set_xlim(0, t[-1] + EPOCH_S / 3600.0)
-    if r == 0:
-        axh.set_title(f"{lab}  Night {night}   YASA hypnogram (WAKE / N1 / N2 / N3 / REM)",
-                      fontsize=7, loc="left")
+    axh.set_title(f"{lab}  Night {night}   YASA hypnogram (WAKE / N1 / N2 / N3 / REM)",
+                  fontsize=7, loc="left")
     axs = fig.add_subplot(gs[2 * r + 1, 0])
     axs.plot(t, z, lw=0.9, color="#0072B2")
     pks, _ = find_peaks(z, prominence=PROM, height=0.0)     # ★突出度判据★
@@ -191,11 +190,10 @@ for r, (night, lab) in enumerate(((exA, "A"), (exB, "B"))):
     axs.set_ylim(-2.9, 2.6)
     axs.set_ylabel("z(slope)", fontsize=6.5)
     axs.set_xlim(0, t[-1] + EPOCH_S / 3600.0)
-    if r == 0:
-        axs.set_title(f"{lab}  z-scored aperiodic slope (20-min smoothing) — "
-                      f"{n_cy} cycles detected", fontsize=7, loc="left")
+    axs.set_title(f"{lab}  Night {night}   z-scored aperiodic slope (20-min smoothing) — "
+                  f"{n_cy} cycles detected", fontsize=7, loc="left")
     axs.set_xlabel("Time from sleep onset (h)", fontsize=7)
-fig.text(0.075, 0.965, "F7  Fractal cycles in two example nights",
+fig.text(0.075, 0.962, "F7  Fractal cycles in two example nights",
          fontsize=7.5, fontweight="bold")
 save(fig, "F7_fractal_cycles_examples")
 

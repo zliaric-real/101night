@@ -14,6 +14,7 @@
 5. **绝不执行 `git clean`、`git reset --hard` 或强制覆盖他人提交**；计算端有不在仓库中的额外分析代码（在 `E:\zhaochenhao\101night_analy\101night-master`），不得删除/覆盖。
 6. **结论口径以 STATUS.md 为准**：不要凭本地记忆另起一套；有变化先在 STATUS.md 记录再改正文。
 7. **计算端分工**：需要原始数据或重算（ICA / 源定位 / PSD）的任务只交给计算端（compute-e）；其他设备只改文字与画图（读中间产物）。
+8. **Word 手稿与 md 同步**：`101night_manuscript.docx` 以 2026-12-30 用户在 Word 中修改后的版本为当前基准，三台设备都不得再用 md 重新生成并覆盖它（保留其中手动输入的公式与排版）。后续正文内容修改仍先在对应的 `my_manuscript_*.md`（intro / method / results / discussion / references）中进行，再同步到 `101night_manuscript.docx`；补充材料以 `101night_supplementary.docx` 为准。
 
 ## 关键文档
 - 进度与口径：[STATUS.md](../../STATUS.md)

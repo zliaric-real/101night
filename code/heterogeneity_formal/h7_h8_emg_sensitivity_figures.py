@@ -80,8 +80,8 @@ def make_h7():
     maps_wide = {st: maps[maps["Stage"] == st].set_index("Channel") for st in STAGES}
     state_n = [int(summ.loc[s, "n_nights"]) for s in STAGES]
 
-    fig = plt.figure(figsize=(18.5, 8.8))
-    gs = GridSpec(2, 20, height_ratios=[1.0, 1.22], hspace=0.38, wspace=2.2, figure=fig)
+    fig = plt.figure(figsize=(18.5, 9.4))
+    gs = GridSpec(2, 20, height_ratios=[1.0, 1.22], hspace=0.62, wspace=2.2, figure=fig)
     ax_a = fig.add_subplot(gs[0, 0:4])
     ax_b = fig.add_subplot(gs[0, 5:9])
     ax_c = fig.add_subplot(gs[0, 10:14])
@@ -97,9 +97,10 @@ def make_h7():
     ax_a.set_xticks(x); ax_a.set_xticklabels(STAGES)
     ax_a.set_ylabel("Cross-night CV (median across 226 electrodes)")
     ax_a.set_title("(a) Relative-power CV across states")
-    ax_a.set_ylim(0, 0.82)
+    ax_a.set_ylim(0, 1.10)
     ax_a.grid(alpha=0.25, ls=":")
-    ax_a.legend(loc="upper center", ncol=3, frameon=False, handlelength=1.2,
+    ax_a.legend(loc="upper center", ncol=3, frameon=True, framealpha=0.95,
+                facecolor="white", edgecolor="none", handlelength=1.2,
                 columnspacing=0.8, fontsize=7.3)
 
     # (b) beta relative vs absolute CV median per stage
@@ -120,7 +121,7 @@ def make_h7():
     ax_b.set_ylabel("Cross-night CV (median across electrodes)")
     ax_b.set_title("(b) Beta CV: relative vs absolute")
     ax_b.set_ylim(0, 0.75)
-    ax_b.legend(loc="upper right", frameon=False, ncol=1)
+    ax_b.legend(loc="upper center", bbox_to_anchor=(0.5, -0.16), frameon=False, ncol=2)
     ax_b.grid(axis="y", alpha=0.25, ls=":")
 
     # (c) beta spatial-pattern similarity (common nights)
