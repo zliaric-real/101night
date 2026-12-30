@@ -86,6 +86,7 @@
 
 ## 最近改动（倒序，收工时追加一行）
 
+- 2026-12-30 | laptop | 补充材料按建议重构：① 拆为 Supplementary Methods（S1–S6 精简为方法式表述）/ Supplementary Tables（新增 Table S2 电极集 32 参考导+30 重导、Table S3 全流程样本量与排除、Table S4 分期 beta/EMG 汇总；保留 Table S1）/ Supplementary Results and Figures；② 补充图统一重编号 S1–S8（原 H7/H8 → S7/S8，F7/F8 图内去掉 F7/F8 前缀重绘），主文 Results/Discussion md+docx 引用同步为 `Supplementary Fig. S7/S8`；③ 主文 `S1 (lateral/medial view)` 图注改 `H4 (...)` 消除与补充 Figure S1 冲突；④ 待 compute-e 确认数字清单记入 `my_manuscript_results_notes.md`（fractal 口径、04 vs Table 2、9.1 Acc/ARI、Fig1 19 vs twelve、epoch 76,744 vs 78,766）
 - 2026-12-30 | laptop | 主文/补充材料再更新：H8 移出主文进入 `101night_supplementary.docx`（Results/Discussion md 与 docx 引用改为 `Supplementary Fig. H8` / `H8e`）；两份文档所有图片统一补充详细图注（内容、坐标、颜色/单位、关键标注与样本量）；补充材料新增 S5 段与 Figure H8（共 8 图）；主文 17 图/40 页，补充材料 8 图/7 页
 - 2026-12-30 | laptop | 以用户修改版 `101night_manuscript.docx` 为基准增量更新：① 主文新增/合并主图 Fig 3（88 夜睡眠分期热图）、Fig 4（A 各期绝对时长 + B 三夜 hypnogram 合并）、Fig 5（特征波逐夜计数）、Fig 6（elbow，置于 Methods §2.10）、Figure 1 续图（11c k-means 聚类组成收敛）；② H7 移出主文并改引 `Supplementary Fig. H7`（Results/Discussion md 与 docx 同步）；③ 修复 F7（标题上移、两夜及各子图标注 Night 36/22）与 H7（图例重叠）并重绘；④ 新建 `101night_supplementary.docx`（Table S1、摘要方法说明 S1–S6、补充结果与图 S1–S6 + H7：04/05/9.1/9.2/F7/F8/H7）；⑤ `.trae/rules/project_rules.md` 增第 8 条（Word 以用户修改版为准、后续先改 md 再同步 docx，三机通用）
 - 2026-12-28 | laptop | 新建 `101night_manuscript.docx`：合并 Introduction/Methods/Results/Discussion/References 为单一 Word 手稿（A4、页码、标题层级、10 张结果表转 Word 表格），并在 Results 对应位置插入 14 张结果图（Fig. 12A/B、H1b/H1c、状态条件化 5×5 地形图与 Figure 2 相似矩阵、H7/H8、H4/S1、Figure 1 收敛图），逐图附简要图注

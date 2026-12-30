@@ -193,7 +193,7 @@ for r, (night, lab) in enumerate(((exA, "A"), (exB, "B"))):
     axs.set_title(f"{lab}  Night {night}   z-scored aperiodic slope (20-min smoothing) — "
                   f"{n_cy} cycles detected", fontsize=7, loc="left")
     axs.set_xlabel("Time from sleep onset (h)", fontsize=7)
-fig.text(0.075, 0.962, "F7  Fractal cycles in two example nights",
+fig.text(0.075, 0.962, "Fractal cycles in two example nights",
          fontsize=7.5, fontweight="bold")
 save(fig, "F7_fractal_cycles_examples")
 
@@ -230,7 +230,7 @@ axB.set_ylabel("Fractal cycle duration (min, night mean)", fontsize=7)
 axB.text(0.04, 0.94, f"Spearman r = {r_an.statistic:+.3f}\np = {r_an.pvalue:.2f}  (n = {len(sub)} nights)",
          transform=axB.transAxes, fontsize=6.5, va="top")
 axB.set_title("B  Night-to-night association", fontsize=7.5, loc="left")
-fig.text(0.075, 0.955, f"F8  Fractal vs classical sleep cycles (n = 1 participant, {len(pn)} nights)",
+fig.text(0.075, 0.955, f"Fractal vs classical sleep cycles (n = 1 participant, {len(pn)} nights)",
          fontsize=7.5, fontweight="bold")
 save(fig, "F8_fractal_vs_classical")
 

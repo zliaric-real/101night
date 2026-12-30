@@ -70,3 +70,12 @@
 
 - 原句：Because part of the dispersion in the cross-marker comparison is non-stationary, "how many nights are needed" cannot be answered from a single CV.
 - 原句：These figures are scoped to this individual and this recording period: they illustrate a design dependence, not a portable design rule.
+
+## 待 compute-e 确认/统一的数字口径（2026-12-30，供补充材料定稿）
+
+1. **分型周期（fractal cycle）**：Results §3.3 正文仍为 2.31 cycles/夜、median 91.2 min、surrogate 4.53、无夜显著、duration ρ = 0.17 (p = 0.17)；但当前 `data/aperiodic/summary.json`、`per_night.csv`、`cycles.csv` 与 F7/F8 图给出：85 夜、214 个 fractal cycles（均值 2.52/夜）、fractal 周期时长中位 86.5 min（classical 85.0）、null 均值 3.20、Wilcoxon p = 0.82、1/85 夜 p < 0.05、`n_both` = 68、duration Spearman ρ = +0.139 (p = 0.26)。需确认哪一版为最终口径并同步 Main Results、Supplementary Table S3、F7/F8 与 captions。
+2. **过渡矩阵 04 图 vs Table 2**：`fig/04_transition_matrix.png` 显示 Wake→Wake 74.3%，而 `data/part1_sleep_period_transitions.csv` 计算为 78.3%，与主文 Table 2 的 0.783 一致；需按主口径重绘 04（并检查 05 的 25 panels 是否基于同一数据），或确认 Table 2 用哪版。
+3. **聚类混淆矩阵 9.1 标题 vs Results**：9.1 图标题 `Acc = 0.590, ARI = 0.326`，Results §3.4 为 `agreement = 0.569, Cohen's κ = 0.432`；需说明二者定义（per-night 平均 vs pooled；ARI vs κ）或统一，补充图注目前避免复述冲突数字。
+4. **Figure 1 指标数**：`11_cv_cumulative_convergence.png` 含 19 个指标（`_fig_shared` / AI_HANDOFF 记录），Results §3.10 写 “twelve metrics”；需确认图和正文哪边为准，并统一 11c 的对应表述。
+5. **睡眠期 epoch 总数**：Results §3.1 写“retains 76,744 of 87,347 epochs”，但聚类拟合集写 78,766 sleep-period epochs（88 nights，`data/epoch_labels_kmeans_k5.csv` 实测 78,766 行）；需核对两处口径（是否含/不含插入段、不同过滤步骤）并统一。
+6. **补充材料编号/主文引用**：H7/H8 已按 `Supplementary Fig. S7/S8` 处理；主文 caption 的 `S1 (lateral/medial view)` 已改为 `H4 (lateral/medial view)` 以避免与补充 Figure S1 冲突，如另有图号方案请告知。
