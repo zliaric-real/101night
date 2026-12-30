@@ -81,5 +81,4 @@ Over three months of 256-channel hd-EEG in a single individual, the *regional sp
 Methodologically — and this is the part of our contribution that does not depend on the single-participant design — the results carry one main methodological caution: dispersion measures should be reported alongside controls that establish the dynamic range of the underlying index, without which a low CV cannot be distinguished from a floor effect.
 
 The broader implication for individual-level sleep phenotyping — offered as a hypothesis rather than a conclusion, given N = 1 — is that shape-normalised spatial markers are the more defensible target. A single night captured *where* this individual's sleep oscillations were expressed almost exactly; capturing *how much* required, in this participant, either a large number of nights or the deliberate removal of the global amplitude component that drives most of the night-to-night variance.
-
-References [31]–[47] are cited for the first time in this Discussion section and are included in the reference list.
+
